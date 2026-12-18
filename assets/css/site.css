@@ -216,3 +216,176 @@ strong {
     box-shadow: 0 0 0 6px transparent;
   }
 }
+
+/* ------------------------------------------------------------------ header (sticky) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  padding: 18px var(--gutter) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--rose);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rose);
+  flex: none;
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.brand-name {
+  font-family: var(--display);
+  font-size: 19px;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+.brand-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--rose);
+}
+
+/* Header pills (the only rounded shapes on the page) */
+.pill {
+  display: flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  border-radius: 999px;
+  transition: filter 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.pill:hover {
+  filter: brightness(1.1);
+}
+.pill-ghost {
+  gap: 10px;
+  border: 1px solid var(--line);
+  padding: 10px 18px 10px 10px;
+  font-weight: 600;
+}
+.pill-ghost:hover {
+  border-color: var(--rose);
+}
+.pill-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--panel2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pill-rose {
+  gap: 12px;
+  background: var(--rose);
+  color: var(--on-rose);
+  padding: 10px 10px 10px 20px;
+  font-weight: 700;
+  box-shadow: 0 0 28px var(--rose-glow);
+}
+.pill-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Pill nav */
+.nav {
+  align-self: center;
+  margin-bottom: 18px;
+}
+.nav-list {
+  list-style: none;
+  padding: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.navlink {
+  display: block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  line-height: 1.65;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.navlink:hover,
+.navlink.is-active {
+  background-color: var(--panel2);
+  color: var(--rose);
+}
+.nav-extra,
+.menu-btn {
+  display: none;
+}
+
+/* Progress line: the reference's gradient, filled as the page scrolls (--p set by site.js; full without JS) */
+.progress {
+  position: relative;
+  height: 2px;
+  background: linear-gradient(90deg, var(--rose), var(--ruby) 70%, transparent);
+  opacity: 1;
+}
+.js .progress {
+  background: var(--line);
+}
+.progress-bar {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--rose), var(--ruby) 70%, transparent);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 1));
+}

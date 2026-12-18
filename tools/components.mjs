@@ -1,0 +1,165 @@
+// Render functions ("components") for the oxblood design. They take content objects and return HTML strings.
+// No dependencies. Escaping happens here, so content files hold raw text.
+import { existsSync, statSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { site, sections } from '../content/site.mjs';
+
+export const root = resolve(import.meta.dirname, '..');
+const v = (rel) => statSync(join(root, rel)).mtimeMs.toFixed(0);
+
+// ---------------------------------------------------------------- helpers
+export const esc = (s) =>
+  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const NEW_TAB = '<span class="visually-hidden"> (opens in a new tab)</span>';
+export const extAttrs = 'target="_blank" rel="noopener noreferrer"';
+export const cvExists = !!site.cv && existsSync(join(root, site.cv.path));
+export const cvAttrs = () => (cvExists ? `href="${esc(site.cv.path)}" download="${esc(site.cv.filename)}" type="application/pdf"` : '');
+
+/** Heading made of runs; accent runs are rose. */
+export const runs = (list) => list.map((r) => (r.accent ? `<span class="rose">${esc(r.text)}</span>` : esc(r.text))).join('');
+
+/** Section number derived from position in the sections array: "01", "02", … */
+export const sectionNo = (id) => String(sections.findIndex((s) => s.id === id) + 1).padStart(2, '0');
+
+// ---------------------------------------------------------------- icons (24px stroke icons from the reference)
+const svg = (inner, { size = 20, stroke = 1.8, cls = '' } = {}) =>
+  `<svg${cls ? ` class="${cls}"` : ''} aria-hidden="true" focusable="false" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+
+export const icon = {
+  mark: (size = 22) => svg('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>', { size, stroke: 1.6 }),
+  doc: () => svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>', { size: 14, stroke: 2 }),
+  arrowUpRight: (size = 14) => svg('<path d="M7 17 17 7M8 7h9v9"/>', { size, stroke: 2.2 }),
+  arrowRight: () => svg('<path d="M5 12h14M13 6l6 6-6 6"/>', { size: 14, stroke: 2.2 }),
+  eye: () => svg('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', { size: 16, stroke: 2 }),
+  target: () => svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>', { size: 16, stroke: 1.8 }),
+  pulseLine: () => svg('<path d="M3 12h4l3-8 4 16 3-8h4"/>', { size: 16, stroke: 2 }),
+  github: (size = 20) =>
+    svg(
+      '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.2-.3-3.8 1.4a13 13 0 0 0-7 0C6.4 1.3 5.2 1.6 5.2 1.6a4.8 4.8 0 0 0-.1 3.6A5.2 5.2 0 0 0 3.7 8.8c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.6V22"/>',
+      { size },
+    ),
+  linkedin: (size = 20) =>
+    svg('<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>', { size }),
+  email: (size = 20) => svg('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>', { size }),
+  pin: () => svg('<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>', { size: 15, stroke: 2, cls: 'rose' }),
+  menu: () => svg('<path d="M4 7h16M4 12h16M4 17h16"/>', { size: 20, stroke: 2 }),
+  close: () => svg('<path d="M6 6l12 12M18 6 6 18"/>', { size: 20, stroke: 2 }),
+  // domain icons
+  database: () => svg('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>', { size: 22 }),
+  code: () => svg('<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>', { size: 22 }),
+  shield: () => svg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>', { size: 22 }),
+  spark: () => svg('<path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="4"/>', { size: 22 }),
+  card: () => svg('<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/>', { size: 22 }),
+  search: () => svg('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11h6M11 8v6"/>', { size: 22 }),
+};
+
+// ---------------------------------------------------------------- small components
+/**
+ * Button. variant: primary | ghost | ghost-bl | pill.
+ * @param {{href: string, label: string, variant?: string, iconBefore?: string, iconAfter?: string, external?: boolean, attrs?: string, srSuffix?: string, cls?: string}} o
+ */
+export function Button({ href, label, variant = 'primary', iconBefore = '', iconAfter = '', external = false, attrs = '', srSuffix = '', cls = '' }) {
+  const href_ = attrs.includes('href=') ? '' : `href="${esc(href)}" `;
+  return `<a class="btn btn-${variant}${cls ? ' ' + cls : ''}" ${href_}${attrs}${external ? ' ' + extAttrs : ''}>${iconBefore}${esc(label)}${srSuffix ? `<span class="visually-hidden">${esc(srSuffix)}</span>` : ''}${iconAfter}${external ? NEW_TAB : ''}</a>`;
+}
+
+/** Chip list. fill: bg | panel2 */
+export const Chips = (items, label, fill = 'bg') =>
+  `<ul class="chips chips-${fill}" aria-label="${esc(label)}">${items.map((t) => `<li class="chip">${esc(t)}</li>`).join('')}</ul>`;
+
+/** "＋ 0X / TITLE" label */
+export const SectionLabel = (id) => {
+  const s = sections.find((x) => x.id === id);
+  return `<p class="section-label"><span class="section-plus" aria-hidden="true">+</span>${sectionNo(id)} / ${esc(s.label)}</p>`;
+};
+
+/** Michroma h2 */
+export const SectionHeading = (id, headingRuns) => `<h2 class="h2" id="${id}-title">${runs(headingRuns)}</h2>`;
+
+/** Section wrapper. Sections at odd positions (02, 04, …) get the blueprint grid. */
+export function Section(id, inner, { cls = '', bleed = false } = {}) {
+  const grid = (sections.findIndex((s) => s.id === id) + 1) % 2 === 0 ? ' grid-bg' : '';
+  return `<section id="${id}" class="section${grid}${cls ? ' ' + cls : ''}" aria-labelledby="${id}-title">
+  ${bleed ? inner : `<div class="wrap section-inner">\n${inner}\n  </div>`}
+</section>`;
+}
+
+// ---------------------------------------------------------------- header
+export function Header({ home }) {
+  const base = home ? '' : '/';
+  const navItems = sections.map((s) => `<li><a class="navlink" href="${base}#${s.id}" data-spy="${s.id}">${esc(s.nav.toUpperCase())}</a></li>`).join('');
+  const cvPill = cvExists
+    ? `<a class="pill pill-ghost" ${cvAttrs()}><span class="pill-icon">${icon.doc()}</span>CV / RESUME</a>`
+    : '';
+  const talk = `<a class="pill pill-rose" href="${base}#contact">LET’S TALK<span class="pill-circle">${icon.arrowUpRight()}</span></a>`;
+  return `<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <div class="header-row">
+      <a class="brand" href="${home ? '#top' : '/'}">
+        <span class="brand-mark">${icon.mark()}</span>
+        <span class="brand-text"><span class="brand-name">${esc(site.shortName.toUpperCase())}</span><span class="brand-tag">${esc(site.tagline)}</span></span>
+        ${home ? '' : '<span class="visually-hidden">, home</span>'}
+      </a>
+      <div class="header-actions">
+        <span class="status"><span class="dot pulse" aria-hidden="true"></span>AVAILABLE FOR WORK</span>
+        ${cvPill}
+        ${talk}
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="menu-open">${icon.menu()}</span><span class="menu-close">${icon.close()}</span><span class="menu-label">MENU</span>
+      </button>
+    </div>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <ul class="nav-list">${navItems}</ul>
+      <div class="nav-extra">${cvPill}${talk}</div>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
+</header>`;
+}
+
+// ---------------------------------------------------------------- page shell
+export function layout({ path, title, description, body, footer, jsonld = null, ogType = 'website', home = false, noindex = false }) {
+  const url = site.origin + path;
+  return `<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(url)}">`}
+<meta name="author" content="${esc(site.name)}">
+<meta name="theme-color" content="#0A0204">
+<meta property="og:type" content="${ogType}">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(url)}">
+<meta property="og:image" content="${esc(site.origin)}/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(site.shortName)}: backend systems, built to be right.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${esc(site.origin)}/assets/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/Michroma-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=${v('assets/css/site.css')}">
+<script src="/assets/js/site.js?v=${v('assets/js/site.js')}" defer></script>
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n` : ''}</head>
+<body${home ? ' class="home"' : ''}>
+<a class="skip-link" href="#main">Skip to content</a>
+${Header({ home })}
+<main id="main" tabindex="-1">
+${body}
+</main>
+${footer}
+</body>
+</html>
+`;
+}
