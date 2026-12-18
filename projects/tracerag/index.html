@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceRAG: case study · Stacy Gathigia Macharia</title>
+<meta name="description" content="TraceRAG case study: a document-grounded RAG system over NIST and OWASP guidance, with page-accurate citations. What is built, what is planned, and why.">
+<link rel="canonical" href="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/projects/tracerag/">
+<meta name="author" content="Stacy Gathigia Macharia">
+<meta name="theme-color" content="#12233F">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Stacy Gathigia Macharia">
+<meta property="og:title" content="TraceRAG: case study · Stacy Gathigia Macharia">
+<meta property="og:description" content="TraceRAG case study: a document-grounded RAG system over NIST and OWASP guidance, with page-accurate citations. What is built, what is planned, and why.">
+<meta property="og:url" content="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/projects/tracerag/">
+<meta property="og:image" content="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stacy Gathigia Macharia, Full-Stack Software Developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TraceRAG: case study · Stacy Gathigia Macharia">
+<meta name="twitter:description" content="TraceRAG case study: a document-grounded RAG system over NIST and OWASP guidance, with page-accurate citations. What is built, what is planned, and why.">
+<meta name="twitter:image" content="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/assets/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/IBMPlexSans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=1797628747290">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">Stacy Gathigia Macharia</a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/Stacy-Gathigia-Macharia-CV.pdf" download="Stacy-Gathigia-Macharia-CV.pdf" type="application/pdf">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<article class="case container">
+  <p class="crumb"><a href="/#projects"><span aria-hidden="true">←</span> All projects</a></p>
+  <header class="case-head">
+    <h1>TraceRAG</h1>
+    <p class="case-summary">A retrieval-augmented question-answering system over NIST and OWASP security guidance, built so that every answer can be traced to a page.</p>
+    <ul class="badges" aria-label="Project status and type"><li class="badge badge-status status-in-development"><span class="status-icon" aria-hidden="true"></span>In development</li><li class="badge badge-kind">Personal</li></ul>
+    <ul class="tags" aria-label="TraceRAG stack"><li>Python</li><li>pypdf</li><li>sentence-transformers</li><li>Pydantic Settings</li><li>pytest</li></ul>
+    <ul class="case-links"><li><a href="https://github.com/Trixiemacharia/tracerag" target="_blank" rel="noopener noreferrer">Source code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
+  </header>
+  
+  <div class="case-body">
+    <section class="case-section" aria-labelledby="context">
+      <h2 id="context">Context and problem</h2>
+      <p>Security guidance such as the NIST Cybersecurity Framework 2.0, NIST SP 800-61 (revisions 2 and 3) and the OWASP cheat sheets is long, and a useful answer has to say exactly where it came from. TraceRAG is my attempt at a RAG system that cites page numbers people can check.</p>
+      <p>The project plans hybrid retrieval, reranking, enforced citations and a faithfulness quality gate. It is early: ingestion and chunking are built and tested, embeddings are in progress, and retrieval and generation are planned. The lists further down are kept separate on purpose.</p>
+    </section>
+    <section class="case-section" aria-labelledby="role">
+      <h2 id="role">My role</h2>
+      <p>Personal project, built solo.</p>
+    </section>
+    <section class="case-section" aria-labelledby="architecture">
+      <h2 id="architecture">Architecture</h2>
+      <figure class="diagram">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="TraceRAG diagram, scrollable"><img src="/assets/diagrams/tracerag.svg" width="1212" height="323" alt="TraceRAG pipeline diagram showing built and planned stages. Described in the text below." loading="lazy" decoding="async"></div>
+        <figcaption>Solid boxes are built, the blue dashed box is in progress, and grey dashed boxes are planned.</figcaption>
+      </figure>
+      <p class="diagram-text">Built so far: the corpus of NIST PDFs and OWASP Markdown goes through ingestion (page labels and header/footer stripping), then token-based chunking at 500 tokens with 100 overlap. Embeddings with bge-small-en-v1.5 are in progress. Planned: a Chroma vector store, hybrid BM25 and reciprocal-rank-fusion retrieval, a cross-encoder reranker, cited answers generated with Qwen 2.5 via Ollama, and RAGAS evaluation as a quality gate.</p>
+    </section>
+    <section class="case-section" aria-labelledby="decisions">
+      <h2 id="decisions">Key engineering decisions</h2>
+      <div class="decision">
+        <h3>Keep the physical page number and the printed label</h3>
+        <p>NIST PDFs print their own page labels, and they don’t match the physical page: physical page 10 of one document is labelled “2”. Each chunk stores the physical 1-based page index, which is never renumbered, and the printed label when one is found at the page edge. A citation can then show both, for example “p. 10, printed 2”.</p>
+        
+      </div>
+      <div class="decision">
+        <h3>Strip repeated headers and footers before chunking</h3>
+        <p>Running headers and printed page numbers were showing up in the extracted text, and repeated text pollutes both embeddings and BM25 scores. A conservative frequency heuristic removes lines that repeat at page edges.</p>
+        <p class="tradeoff"><strong>Trade-off:</strong> The heuristic could remove legitimate text that repeats at page edges on half or more of the pages, so documents under four text pages are left alone and the behaviour is covered by tests. This is recorded in ADR 001 in the repository.</p>
+      </div>
+      <div class="decision">
+        <h3>Measure chunks in tokens with the embedding model’s tokenizer</h3>
+        <p>Chunk size and overlap are measured in tokens, not characters, using the embedding model’s own tokenizer. The settings validator rejects an overlap that isn’t smaller than the chunk size, or a chunk that wouldn’t fit the model’s 512-token input once special tokens are reserved.</p>
+        
+      </div>
+      <div class="decision">
+        <h3>Put every tunable in one validated settings object</h3>
+        <p>Chunking, embedding model, vector store path and retrieval depth live in a single Pydantic settings class that can be overridden with RAG_* environment variables, so nothing is hard-coded deep in the pipeline.</p>
+        
+      </div>
+    </section>
+    
+    
+    <section class="case-section" aria-labelledby="testing">
+      <h2 id="testing">Testing and quality</h2>
+      <ul class="bullets"><li>55 pytest unit test functions across ingestion, chunking, page-furniture stripping, embeddings and settings. Unit tests use fakes, with no network and no real models.</li><li>The repository tracks every component as Implemented, Tested and Verified separately. Ingestion is verified by hand against a real NIST page.</li><li>Retrieval quality hasn’t been measured yet. A human-verified golden question set and RAGAS evaluation are planned.</li></ul>
+    </section>
+    <section class="case-section" aria-labelledby="scope">
+      <h2 id="scope">Implemented vs planned</h2>
+      <div class="scope">
+        <div class="scope-col scope-done">
+          <h3><span class="scope-mark" aria-hidden="true">✓</span> Implemented</h3>
+          <ul class="scope-list"><li>Project scaffold with validated settings and structured logging</li><li>Ingestion of PDF and Markdown, with physical page numbers, printed page labels and header/footer stripping</li><li>Token-based chunking with configurable size and overlap</li></ul>
+        </div>
+        <div class="scope-col scope-wip">
+          <h3><span class="scope-mark scope-mark-wip" aria-hidden="true"></span> In progress</h3>
+          <ul class="scope-list"><li>Embeddings with sentence-transformers (bge-small-en-v1.5). Code and unit tests exist, but the step isn’t marked complete yet.</li></ul>
+        </div>
+        <div class="scope-col scope-planned">
+          <h3><span class="scope-mark" aria-hidden="true">○</span> Planned, not built yet</h3>
+          <ul class="scope-list"><li>Chroma vector store and basic retrieval with cited answers</li><li>Hybrid retrieval: BM25 combined with reciprocal rank fusion</li><li>Cross-encoder reranking</li><li>Citation enforcement and a LangGraph workflow</li><li>Answer generation with Qwen 2.5 running locally via Ollama</li><li>A human-verified golden dataset, RAGAS evaluation and a quality gate in CI</li></ul>
+        </div>
+      </div>
+    </section>
+    
+    <section class="case-section" aria-labelledby="links">
+      <h2 id="links">Links</h2>
+      <ul class="bullets"><li><a href="https://github.com/Trixiemacharia/tracerag" target="_blank" rel="noopener noreferrer">Source code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
+    </section>
+  </div>
+  <nav class="case-nav" aria-label="Other projects">
+    <h2 class="case-nav-title">Other projects</h2>
+    <ul><li><a href="/projects/finguard/">FinGuard</a></li><li><a href="/projects/sentinel/">Sentinel</a></li><li><a href="/projects/paykit/">PayKit</a></li><li><a href="/projects/faceguard/">FaceGuard</a></li></ul>
+  </nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© 2026 Stacy Gathigia Macharia · Nairobi, Kenya</p>
+    <p>Static HTML and CSS, generated from a content module. <a href="https://github.com/Trixiemacharia/Personal_portfolio" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+  </div>
+</footer>
+</body>
+</html>

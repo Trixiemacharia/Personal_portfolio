@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayKit: project write-up · Stacy Gathigia Macharia</title>
+<meta name="description" content="PayKit: a Django subscription-billing platform with M-Pesa STK Push, callback logging, Celery retries and scheduled subscription expiry.">
+<link rel="canonical" href="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/projects/paykit/">
+<meta name="author" content="Stacy Gathigia Macharia">
+<meta name="theme-color" content="#12233F">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Stacy Gathigia Macharia">
+<meta property="og:title" content="PayKit: project write-up · Stacy Gathigia Macharia">
+<meta property="og:description" content="PayKit: a Django subscription-billing platform with M-Pesa STK Push, callback logging, Celery retries and scheduled subscription expiry.">
+<meta property="og:url" content="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/projects/paykit/">
+<meta property="og:image" content="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stacy Gathigia Macharia, Full-Stack Software Developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PayKit: project write-up · Stacy Gathigia Macharia">
+<meta name="twitter:description" content="PayKit: a Django subscription-billing platform with M-Pesa STK Push, callback logging, Celery retries and scheduled subscription expiry.">
+<meta name="twitter:image" content="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/assets/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/IBMPlexSans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=1797628747290">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">Stacy Gathigia Macharia</a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/Stacy-Gathigia-Macharia-CV.pdf" download="Stacy-Gathigia-Macharia-CV.pdf" type="application/pdf">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<article class="case container">
+  <p class="crumb"><a href="/#projects"><span aria-hidden="true">←</span> All projects</a></p>
+  <header class="case-head">
+    <h1>PayKit</h1>
+    <p class="case-summary">A subscription-billing backend for Kenyan businesses: plans, M-Pesa STK Push, callback handling that keeps the raw payload, and scheduled retries and expiry.</p>
+    <ul class="badges" aria-label="Project status and type"><li class="badge badge-kind">Personal</li></ul>
+    <ul class="tags" aria-label="PayKit stack"><li>Python</li><li>Django</li><li>DRF</li><li>SimpleJWT</li><li>Celery</li><li>Redis</li><li>React</li><li>M-Pesa Daraja (sandbox)</li></ul>
+    <ul class="case-links"><li><a href="https://github.com/Trixiemacharia/PayKit" target="_blank" rel="noopener noreferrer">Source code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
+  </header>
+  
+  <div class="case-body">
+    <section class="case-section" aria-labelledby="context">
+      <h2 id="context">Context and problem</h2>
+      <p>PayKit lets a business sign up, pick a plan priced in Kenyan shillings, and pay for it with M-Pesa. The interesting part is the billing lifecycle after the payment prompt is sent, because the result arrives later as a callback, and sometimes it is a failure.</p>
+    </section>
+    <section class="case-section" aria-labelledby="role">
+      <h2 id="role">My role</h2>
+      <p>Personal project, built solo: the Django backend, Celery tasks, Daraja integration and React dashboard.</p>
+    </section>
+    <section class="case-section" aria-labelledby="architecture">
+      <h2 id="architecture">Architecture</h2>
+      <figure class="diagram">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="PayKit diagram, scrollable"><img src="/assets/diagrams/paykit.svg" width="843" height="714" alt="PayKit payment callback and subscription lifecycle diagram. Described in the text below." loading="lazy" decoding="async"></div>
+        <figcaption>What happens after an STK Push is sent.</figcaption>
+      </figure>
+      <p class="diagram-text">An STK Push is sent through the Daraja sandbox and the transaction is marked pending. When the Daraja callback arrives, the raw payload is stored first. If the result code is 0, the transaction is marked successful, the M-Pesa receipt is saved, and the subscription is activated or extended. Otherwise the transaction is marked failed and a Celery task retries the payment after 5 minutes, up to 3 times, if the tenant’s plan includes retries. Separately, Celery beat runs daily jobs that expire lapsed subscriptions and notify subscriptions that are close to expiry.</p>
+    </section>
+    <section class="case-section" aria-labelledby="decisions">
+      <h2 id="decisions">Key engineering decisions</h2>
+      <div class="decision">
+        <h3>Store the raw callback before parsing it</h3>
+        <p>Every Daraja callback is saved to a webhook log before the handler reads it, so a malformed or unexpected payload can still be inspected later. The handler acknowledges every well-formed callback, and only a successful result activates or extends a subscription.</p>
+        
+      </div>
+      <div class="decision">
+        <h3>Make retries a plan feature</h3>
+        <p>Failed payments are retried by a Celery task with a 5-minute delay and at most 3 attempts, but only when the tenant’s plan includes retries. Subscription expiry and expiry reminders run as daily Celery beat jobs.</p>
+        
+      </div>
+      <div class="decision">
+        <h3>Resolve the tenant once per request</h3>
+        <p>A middleware resolves the tenant from the Django session (for the admin) or from the JWT (for the React dashboard) and attaches it to the request.</p>
+        
+      </div>
+      <figure class="artifact artifact-wide">
+        <div class="artifact-bar"><span>Callback handling (excerpt from apps/webhooks/views.py)</span><span class="mono">python</span></div>
+        <pre class="code" tabindex="0"><code># Save raw payload immediately
+WebhookLog.objects.create(event_type=&quot;stk_callback&quot;, payload=payload)
+...
+if result_code == 0:
+    transaction.status = &quot;SUCCESS&quot;
+    transaction.mpesa_receipt = receipt
+    transaction.save()
+    activate_subscription(user=transaction.user, plan=transaction.plan,
+                          transaction=transaction)
+else:
+    transaction.status = &quot;FAILED&quot;
+    transaction.save()
+    retry_failed_payment.apply_async(args=[str(transaction.id)],
+                                     countdown=300)  # 5 minutes</code></pre>
+        <figcaption>Shortened from the public repository.</figcaption>
+      </figure>
+    </section>
+    <section class="case-section" aria-labelledby="screens">
+      <h2 id="screens">Screenshots</h2>
+      <figure class="shot">
+        <picture>
+          <source type="image/avif" srcset="/assets/img/projects/paykit-signup-800.avif 800w, /assets/img/projects/paykit-signup-1200.avif 1200w" sizes="(min-width: 960px) 880px, 100vw">
+          <source type="image/webp" srcset="/assets/img/projects/paykit-signup-800.webp 800w, /assets/img/projects/paykit-signup-1200.webp 1200w" sizes="(min-width: 960px) 880px, 100vw">
+          <img src="/assets/img/projects/paykit-signup-1200.webp" width="1200" height="602" alt="PayKit sign-up screen with a four-step progress list (Account, Business, Plan, Pay) and a form offering Google sign-in or username, email and password." loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Sign-up runs through account, business, plan and payment.</figcaption>
+      </figure>
+      <figure class="shot">
+        <picture>
+          <source type="image/avif" srcset="/assets/img/projects/paykit-dashboard-800.avif 800w, /assets/img/projects/paykit-dashboard-1200.avif 1200w" sizes="(min-width: 960px) 880px, 100vw">
+          <source type="image/webp" srcset="/assets/img/projects/paykit-dashboard-800.webp 800w, /assets/img/projects/paykit-dashboard-1200.webp 1200w" sizes="(min-width: 960px) 880px, 100vw">
+          <img src="/assets/img/projects/paykit-dashboard-1200.webp" width="1200" height="320" alt="PayKit dashboard showing total revenue, revenue over the last 30 days, active subscriptions, failed payments and a 30-day revenue chart, from local sandbox testing." loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Dashboard during local sandbox testing.</figcaption>
+      </figure>
+    </section>
+    
+    
+    
+    
+    <section class="case-section" aria-labelledby="links">
+      <h2 id="links">Links</h2>
+      <ul class="bullets"><li><a href="https://github.com/Trixiemacharia/PayKit" target="_blank" rel="noopener noreferrer">Source code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
+    </section>
+  </div>
+  <nav class="case-nav" aria-label="Other projects">
+    <h2 class="case-nav-title">Other projects</h2>
+    <ul><li><a href="/projects/finguard/">FinGuard</a></li><li><a href="/projects/sentinel/">Sentinel</a></li><li><a href="/projects/tracerag/">TraceRAG</a></li><li><a href="/projects/faceguard/">FaceGuard</a></li></ul>
+  </nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© 2026 Stacy Gathigia Macharia · Nairobi, Kenya</p>
+    <p>Static HTML and CSS, generated from a content module. <a href="https://github.com/Trixiemacharia/Personal_portfolio" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+  </div>
+</footer>
+</body>
+</html>

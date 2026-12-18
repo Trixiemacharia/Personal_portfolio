@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FaceGuard: project write-up · Stacy Gathigia Macharia</title>
+<meta name="description" content="FaceGuard: a Django face-recognition access-control system with DeepFace, blink-based liveness checks and live WebSocket dashboards.">
+<link rel="canonical" href="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/projects/faceguard/">
+<meta name="author" content="Stacy Gathigia Macharia">
+<meta name="theme-color" content="#12233F">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Stacy Gathigia Macharia">
+<meta property="og:title" content="FaceGuard: project write-up · Stacy Gathigia Macharia">
+<meta property="og:description" content="FaceGuard: a Django face-recognition access-control system with DeepFace, blink-based liveness checks and live WebSocket dashboards.">
+<meta property="og:url" content="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/projects/faceguard/">
+<meta property="og:image" content="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stacy Gathigia Macharia, Full-Stack Software Developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FaceGuard: project write-up · Stacy Gathigia Macharia">
+<meta name="twitter:description" content="FaceGuard: a Django face-recognition access-control system with DeepFace, blink-based liveness checks and live WebSocket dashboards.">
+<meta name="twitter:image" content="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/assets/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/IBMPlexSans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=1797628747290">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">Stacy Gathigia Macharia</a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/Stacy-Gathigia-Macharia-CV.pdf" download="Stacy-Gathigia-Macharia-CV.pdf" type="application/pdf">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<article class="case container">
+  <p class="crumb"><a href="/#projects"><span aria-hidden="true">←</span> All projects</a></p>
+  <header class="case-head">
+    <h1>FaceGuard</h1>
+    <p class="case-summary">Face-recognition access control with blink-based liveness checks, live guard dashboards over WebSockets, and alerting.</p>
+    <ul class="badges" aria-label="Project status and type"><li class="badge badge-kind">Personal</li></ul>
+    <ul class="tags" aria-label="FaceGuard stack"><li>Python</li><li>Django</li><li>DeepFace</li><li>OpenCV</li><li>Django Channels</li><li>Celery</li><li>pytest</li></ul>
+    <ul class="case-links"><li><a href="https://github.com/Trixiemacharia/FaceGuard" target="_blank" rel="noopener noreferrer">Source code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
+  </header>
+  
+  <div class="case-body">
+    <section class="case-section" aria-labelledby="context">
+      <h2 id="context">Context and problem</h2>
+      <p>FaceGuard recognises enrolled people at an entry point, logs every access attempt per zone, and pushes events to a guard view and an admin dashboard in real time.</p>
+    </section>
+    <section class="case-section" aria-labelledby="role">
+      <h2 id="role">My role</h2>
+      <p>Personal project, built solo.</p>
+    </section>
+    
+    <section class="case-section" aria-labelledby="decisions">
+      <h2 id="decisions">Key engineering decisions</h2>
+      <div class="decision">
+        <h3>Recognition</h3>
+        <p>DeepFace with the Facenet512 model and OpenCV face detection. A match needs a cosine distance at or below 0.40, and the thresholds live in settings rather than in code.</p>
+        
+      </div>
+      <div class="decision">
+        <h3>Liveness before access</h3>
+        <p>A blink check based on eye aspect ratio, plus a motion check across frames. Each access event records whether liveness passed.</p>
+        
+      </div>
+      <div class="decision">
+        <h3>Real-time without polling</h3>
+        <p>Django Channels pushes access events to the guard and admin views over WebSockets. Redis-backed Channels and Celery are optional, so the app also runs locally without Redis.</p>
+        
+      </div>
+    </section>
+    <section class="case-section" aria-labelledby="screens">
+      <h2 id="screens">Screenshots</h2>
+      <figure class="shot">
+        <picture>
+          <source type="image/avif" srcset="/assets/img/projects/faceguard-verify-800.avif 800w, /assets/img/projects/faceguard-verify-1200.avif 1200w" sizes="(min-width: 960px) 880px, 100vw">
+          <source type="image/webp" srcset="/assets/img/projects/faceguard-verify-800.webp 800w, /assets/img/projects/faceguard-verify-1200.webp 1200w" sizes="(min-width: 960px) 880px, 100vw">
+          <img src="/assets/img/projects/faceguard-verify-1200.webp" width="1200" height="542" alt="FaceGuard verification screen with an access-token field, a camera preview with a face guide, and Start camera, Verify face and Stop buttons." loading="lazy" decoding="async">
+        </picture>
+        <figcaption>The verification screen before the camera starts.</figcaption>
+      </figure>
+    </section>
+    <section class="case-section" aria-labelledby="challenges">
+      <h2 id="challenges">Challenges</h2>
+      <ul class="bullets"><li>Long live-recognition sessions can strain memory and make inference unstable. Moving inference out of the web process into a separate worker is the fix I’d make next.</li></ul>
+    </section>
+    <section class="case-section" aria-labelledby="testing">
+      <h2 id="testing">Testing and quality</h2>
+      <ul class="bullets"><li>91 pytest test functions across 12 test files. The README documents how to run them.</li></ul>
+    </section>
+    
+    
+    <section class="case-section" aria-labelledby="links">
+      <h2 id="links">Links</h2>
+      <ul class="bullets"><li><a href="https://github.com/Trixiemacharia/FaceGuard" target="_blank" rel="noopener noreferrer">Source code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
+    </section>
+  </div>
+  <nav class="case-nav" aria-label="Other projects">
+    <h2 class="case-nav-title">Other projects</h2>
+    <ul><li><a href="/projects/finguard/">FinGuard</a></li><li><a href="/projects/sentinel/">Sentinel</a></li><li><a href="/projects/tracerag/">TraceRAG</a></li><li><a href="/projects/paykit/">PayKit</a></li></ul>
+  </nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© 2026 Stacy Gathigia Macharia · Nairobi, Kenya</p>
+    <p>Static HTML and CSS, generated from a content module. <a href="https://github.com/Trixiemacharia/Personal_portfolio" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+  </div>
+</footer>
+</body>
+</html>
