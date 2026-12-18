@@ -44,7 +44,7 @@ Unused or dead code in the current site:
 
 **Sections, in order:**
 1. **Hero.** Animated canvas particle network. Eyebrow: "Nairobi, Kenya · Open to any roles". H1: "…builds backend systems and is learning to break them, safely." Animated stat counters: "4 Featured Projects", "7 Security Labs", "15 Public Repos". A profile card with "SM" initials and the role "Backend Developer · SOC Analyst in Training".
-2. **About.** Three paragraphs in the third person, with the nickname "Trixie". The Deeptrack/Sentinel description names the prior stack (Next.js/Prisma/Auth0/Shufti) and an internal document ("Backend Engineering Doc v2.0"). A facts box includes "graduating November 2026" and "July–Sep Backend Developer, Deeptrack".
+2. **About.** Three paragraphs in the third person, with the nickname "Trixie". The Deeptrack/Sentinel description names the previous vendor stack and an internal engineering document. A facts box includes "graduating November 2026" and "July–Sep Backend Developer, Deeptrack".
 3. **Projects.** Filter buttons, then four JS-rendered cards: PayKit, FaceGuard, Moonlight Café, FitTrack. Each has an inline `<details>` case study. After the cards, a "More on GitHub" list of 6 repos plus a "more" link.
 4. **Screenshots.** 11 PNGs in `screenshots/`: paykit ×3, faceguard ×1, moonlight ×4 (only 3 are used), fittrack ×3.
 5. **Security / SOC.** 6 JS-rendered labs (SQLi, DNS tunnelling, Splunk, HTB kill chain, MITRE drills, roadmap) and one static Android Wireless ADB lab.
@@ -93,7 +93,7 @@ The CV isn't in the repo, so I couldn't check anything against it.
 | C1 | Headline title | Full-Stack Software Developer | "Software Engineer & SOC Analyst in Training" / "Backend Developer" | — |
 | C2 | Availability | Full-time, contract, grad/internship; remote + hybrid | "Open to any roles"; "Junior / internship / remote / On-site" | — |
 | C3 | Deeptrack dates | [FILL] / maybe Present | "July–Sep" (no year), written in the past tense ("was a backend developer") | — |
-| C4 | Sentinel disclosure | Architecture and responsibility only; no field-level schema | Names the previous vendor stack (Next.js/Prisma/Auth0/**Shufti**), cites the internal "Backend Engineering Doc v2.0", and lists schema tables (clients, API keys, credit ledger, flagged entities, review queue, audit log, webhook deliveries) | Private |
+| C4 | Sentinel disclosure | Architecture and responsibility only; no field-level schema | Names the previous vendor stack, cites an internal engineering document by name, and lists individual schema tables (details deliberately not repeated here) | Private |
 | C5 | Sentinel ownership | "what I owned" [FILL] | "**Led** a full migration to Convex" | — |
 | C6 | Degree status | [FILL completed / expected] | "Graduating November 2026". That date has now passed. | — |
 | C7 | PayKit backend | — | "Django/FastAPI", "PostgreSQL", "Dockerized" | `paykit/manage.py` exists: Django. **No FastAPI code** (grep found nothing). DB `ENGINE` is `django.db.backends.mysql`, not PostgreSQL. **No Dockerfile or compose file.** `requirements.txt` is **empty** (0 bytes). The GitHub description says "FastAPI … Docker containerization, and cloud deployment". |
@@ -105,7 +105,7 @@ The CV isn't in the repo, so I couldn't check anything against it.
 | C13 | Projects shown | FinGuard, Sentinel, RAG featured; PayKit and FaceGuard compact | PayKit, FaceGuard, **Moonlight Café, FitTrack** | Moonlight and FitTrack aren't in the brief. Drop them, or move them to the "More on GitHub" list? |
 | C14 | Security labs section | Not in the IA | A whole section with 7 labs | Public lab repos exist but aren't linked: `splunk-ssh-bruteforce-detection-lab`, `linux-network-scan-detection`, `Icmp-traffic-analysis`. Should these go under Education/Training, become a short "Security labs" list, or be cut? |
 | C15 | Ampitech | Title "Digital Research and Cyber Threat Data Attaché" | "Industrial Attachment"; names the client project "**CCIJ Election Watch Project**" | Can CCIJ be named publicly? |
-| C16 | Skills | Brief list | Also lists FastAPI, Next.js, Auth0, Bash, Burp, Wireshark, Splunk, Vite, Recharts | FastAPI has no repo evidence (see C7). Next.js and Auth0 come only from Sentinel's *previous* codebase. **Docker does have evidence:** `Moonlight-Website` has `docker-compose.yml` and two Dockerfiles. |
+| C16 | Skills | Brief list | Also lists FastAPI, Next.js, Auth0, Bash, Burp, Wireshark, Splunk, Vite, Recharts | FastAPI has no repo evidence (see C7). Next.js and Auth0 come only from a professional codebase described under C4. **Docker does have evidence:** `Moonlight-Website` has `docker-compose.yml` and two Dockerfiles. |
 | C17 | Numbers | Only sourced numbers | "15 Public Repos" (the API returns **23**), "7 Security Labs", "4 Featured Projects" | These would be removed under rule 5 |
 | C18 | Name usage | "Stacy Gathigia Macharia" | Also "Trixie", "stacy_macharia", third-person voice | The brief asks for first person |
 | C19 | TypeScript | [CONFIRM] | "JavaScript / TypeScript" | Public TS repos: `Bank-Onboarding` (React/Vite/Tailwind), `Frontend-Corporate-Designs` and `-2`. That's evidence at Project level. |
