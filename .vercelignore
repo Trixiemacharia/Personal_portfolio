@@ -1,0 +1,7 @@
+# Sources, tooling and internal docs are not part of the public site.
+content/
+diagrams/
+tools/
+*.md
+Dockerfile
+.dockerignore

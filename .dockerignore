@@ -1,9 +1,15 @@
+.vercel
 .git
 .gitignore
+.vercelignore
 README.md
+*.md
 Dockerfile
 docker-compose.yml
 .vscode
+content
+diagrams
+tools
 __pycache__
 *.pyc
 .env
