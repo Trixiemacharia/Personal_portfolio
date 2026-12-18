@@ -25,7 +25,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/IBMPlexSans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=1797628747290">
+<link rel="stylesheet" href="/assets/css/site.css?v=1797629177952">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -67,7 +67,7 @@
     <section class="case-section" aria-labelledby="architecture">
       <h2 id="architecture">Architecture</h2>
       <figure class="diagram">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="TraceRAG diagram, scrollable"><img src="/assets/diagrams/tracerag.svg" width="1212" height="323" alt="TraceRAG pipeline diagram showing built and planned stages. Described in the text below." loading="lazy" decoding="async"></div>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="TraceRAG diagram, scrollable"><img src="/assets/diagrams/tracerag.svg" style="--w: 1212px" width="1212" height="323" alt="TraceRAG pipeline diagram showing built and planned stages. Described in the text below." loading="lazy" decoding="async"></div>
         <figcaption>Solid boxes are built, the blue dashed box is in progress, and grey dashed boxes are planned.</figcaption>
       </figure>
       <p class="diagram-text">Built so far: the corpus of NIST PDFs and OWASP Markdown goes through ingestion (page labels and header/footer stripping), then token-based chunking at 500 tokens with 100 overlap. Embeddings with bge-small-en-v1.5 are in progress. Planned: a Chroma vector store, hybrid BM25 and reciprocal-rank-fusion retrieval, a cross-encoder reranker, cited answers generated with Qwen 2.5 via Ollama, and RAGAS evaluation as a quality gate.</p>

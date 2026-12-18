@@ -25,7 +25,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/IBMPlexSans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=1797628747290">
+<link rel="stylesheet" href="/assets/css/site.css?v=1797629177952">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -67,7 +67,7 @@
     <section class="case-section" aria-labelledby="architecture">
       <h2 id="architecture">Architecture</h2>
       <figure class="diagram">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="FinGuard diagram, scrollable"><img src="/assets/diagrams/finguard.svg" width="1271" height="395" alt="FinGuard architecture diagram. Described in the text below." loading="lazy" decoding="async"></div>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="FinGuard diagram, scrollable"><img src="/assets/diagrams/finguard.svg" style="--w: 1271px" width="1271" height="395" alt="FinGuard architecture diagram. Described in the text below." loading="lazy" decoding="async"></div>
         <figcaption>Main components and request flow.</figcaption>
       </figure>
       <p class="diagram-text">The React and Vite frontend calls the Django REST API under /api/v1 with a JWT, and opens WebSockets to Django Channels using a short-lived one-use ticket. Both run in Django on Daphne. The API writes to a relational database and uses Redis as cache, channel layer and Celery broker. A Celery worker and beat send OTP emails, reconcile pending M-Pesa payments, run scheduled savings and purge identity images. The API starts STK Push payments with M-Pesa Daraja and receives its callbacks. It can optionally send a redacted question and a finished brief to an LLM provider.</p>

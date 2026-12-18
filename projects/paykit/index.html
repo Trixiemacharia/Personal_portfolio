@@ -25,7 +25,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/IBMPlexSans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=1797628747290">
+<link rel="stylesheet" href="/assets/css/site.css?v=1797629177952">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
     <section class="case-section" aria-labelledby="architecture">
       <h2 id="architecture">Architecture</h2>
       <figure class="diagram">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="PayKit diagram, scrollable"><img src="/assets/diagrams/paykit.svg" width="843" height="714" alt="PayKit payment callback and subscription lifecycle diagram. Described in the text below." loading="lazy" decoding="async"></div>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="PayKit diagram, scrollable"><img src="/assets/diagrams/paykit.svg" style="--w: 843px" width="843" height="714" alt="PayKit payment callback and subscription lifecycle diagram. Described in the text below." loading="lazy" decoding="async"></div>
         <figcaption>What happens after an STK Push is sent.</figcaption>
       </figure>
       <p class="diagram-text">An STK Push is sent through the Daraja sandbox and the transaction is marked pending. When the Daraja callback arrives, the raw payload is stored first. If the result code is 0, the transaction is marked successful, the M-Pesa receipt is saved, and the subscription is activated or extended. Otherwise the transaction is marked failed and a Celery task retries the payment after 5 minutes, up to 3 times, if the tenant’s plan includes retries. Separately, Celery beat runs daily jobs that expire lapsed subscriptions and notify subscriptions that are close to expiry.</p>

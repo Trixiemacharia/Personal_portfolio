@@ -353,7 +353,7 @@ function projectPage(p) {
 
   const diagram = p.diagram
     ? `<figure class="diagram">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="${esc(p.name)} diagram, scrollable"><img src="${p.diagram.src}" width="${p.diagram.width}" height="${p.diagram.height}" alt="${esc(p.diagram.alt)}" loading="lazy" decoding="async"></div>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="${esc(p.name)} diagram, scrollable"><img src="${p.diagram.src}" style="--w: ${p.diagram.width}px" width="${p.diagram.width}" height="${p.diagram.height}" alt="${esc(p.diagram.alt)}" loading="lazy" decoding="async"></div>
         <figcaption>${esc(p.diagram.caption)}</figcaption>
       </figure>
       <p class="diagram-text">${esc(p.diagramText)}</p>`
