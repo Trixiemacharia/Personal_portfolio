@@ -1,240 +1,171 @@
-# AUDIT — Portfolio redesign v2 (Phase 1)
+# AUDIT: "Oxblood Interface" rebuild
 
-Branch: `redesign/v2` (created from `main` @ `68b1085`). No site code has been changed.
-Audit date: 2026-12-18.
+Phase 1 of the oxblood build prompt. Branch `redesign/oxblood`, created from `redesign/v2` at `8c9d4be`. Nothing has been built yet.
+
+The approved design is saved as [`design/portfolio-design-reference.html`](design/portfolio-design-reference.html). It's kept off the public site and out of the placeholder checks, because it still contains `[EMAIL]`, `href="#"` and similar placeholders.
+
+**Your answers so far (2026-12-19):**
+1. Redesign everything: home, case studies, 404, OG image and favicon. Keep the v2 content model, tooling and redacted CV underneath.
+2. AI Salon title: "Freelance Full-Stack Developer & Technical Support".
+3. Real numbers are allowed where they're sourced, not only 91, 18 and 3.
+4. The CV stays at the site root.
 
 ---
 
-## 1. Stack
+## 1. Framework, styling, routing, dependencies
 
-| Item | Finding | Evidence |
-|---|---|---|
-| Framework | **None.** Hand-written static site: `index.html` (22 KB), `style.css` (23 KB), `script.js` (28 KB) | `ls -la` |
-| Build tool / build step | None. There is no `package.json`. | `ls package.json` → not found |
-| Router | None. Single page with `#anchor` navigation. | `index.html` |
-| Styling | One hand-written CSS file using CSS custom properties. Dark "glass" theme with `backdrop-filter` and radial gradients. | `style.css:5-28, 70-96` |
-| Rendering | Projects, screenshots and security labs are **built at runtime by JS** from arrays in `script.js`: `projects` at line ~95 and `labs` at line ~330. Without JS those sections are empty. | `script.js` |
-| Fonts | Google Fonts CDN (Space Grotesk, IBM Plex Sans, IBM Plex Mono). Not self-hosted. | `index.html:13-15` |
-| Node / package manager | Not applicable. Node and npm are available locally (`/usr/bin/node`, `/usr/bin/npm`). | `command -v` |
-| Dependencies | None at runtime. | — |
-| Other | A `Dockerfile` (nginx:alpine serving the repo root) and `.dockerignore`. These are unrelated to Vercel. | `Dockerfile` |
-
-Unused or dead code in the current site:
-- `script.js` handles a `cvLink` placeholder, but no element has that id.
-- `script.js` contains the comment "terminal (unused placeholder retained)".
-- The `shot-placeholder` "Drop a screenshot in as …" fallback.
-- The `alert()` handlers on the LinkedIn links.
-
-## 2. Deployment
-
-| Item | Finding |
+| Item | Current state (`redesign/v2`) |
 |---|---|
-| `vercel.json` | **None.** |
-| `.vercel/project.json` | Linked to Vercel project `portfolio`. The folder is gitignored, and it holds IDs only, no build settings. |
-| Build command / output dir | None in the repo. Vercel treats this as a zero-config static site served from the repo root. I can't see any overrides in the dashboard from here. **Please confirm that "Build Command" and "Output Directory" are empty/default in Vercel → Settings → General.** |
-| Env vars | None referenced anywhere in the code. |
-| SPA rewrites | None, and none are needed today. |
-| Production domain | Unknown. Not in the repo, and the Vercel CLI isn't installed (`vercel: missing`). |
+| Framework | None. A static generator with no dependencies, `tools/build.mjs` (Node 22, about 21 KB), renders `content/*.mjs` into committed HTML. |
+| Content | `content/site.mjs`, `experience.mjs`, `projects.mjs`, `education.mjs` and `skills.mjs`, typed with JSDoc and `// @ts-check`. |
+| Styling | One hand-written stylesheet, `assets/css/site.css` (18 KB). Light theme with IBM Plex. |
+| JavaScript | None shipped. |
+| Routing | `/`, `/projects/<slug>/` (directory indexes, so a refresh works with no rewrites) and `404.html`. |
+| Dependencies | None at runtime or build time. Mermaid and axe-core are curl'd into the gitignored `tools/.vendor/` for build-time diagrams and QA. Lighthouse runs from a scratch folder. |
+| Checks | `tools/check.mjs` (structure, links, alt text, placeholders, JSON-LD) and `tools/qa-browser.mjs` (Chromium over the DevTools protocol: axe, console, overflow, keyboard, reduced motion, screenshots). |
 
-## 3. Content inventory (current site)
+**Decision: keep this setup.** The prompt names `next/font`, `@fontsource`, `src/content/site.ts` and Playwright. All of those need npm, which failed here with `ECONNRESET` last round, and none is needed to match the reference:
+- **Fonts:** I'll download the woff2 files once with curl from the fontsource CDN (I checked: all three return 200) and serve them from the site. These are font files, not packages.
+- **Components:** these become render functions in the generator, not a framework.
+- **Screenshots:** the existing DevTools-protocol tool takes them.
 
-**`<head>`:** title "Stacy Gathigia Macharia — Software Engineer & SOC Analyst in Training"; a meta description; `og:title`, `og:description` and `og:type`. There's no `og:image`, canonical, Twitter card, favicon, JSON-LD, sitemap or robots.txt.
+**One new thing: a small script.** `assets/js/site.js`, about 2 KB of plain JavaScript, handles the sticky-header scroll highlighting, the progress line and the mobile menu. The page works fully without it.
 
-**Nav:** About · Projects · Screenshots · Security · Skills · Experience · Contact, plus GitHub/LinkedIn/Email icons and a "Let's talk" button.
+## 2. Vercel configuration
 
-**Sections, in order:**
-1. **Hero.** Animated canvas particle network. Eyebrow: "Nairobi, Kenya · Open to any roles". H1: "…builds backend systems and is learning to break them, safely." Animated stat counters: "4 Featured Projects", "7 Security Labs", "15 Public Repos". A profile card with "SM" initials and the role "Backend Developer · SOC Analyst in Training".
-2. **About.** Three paragraphs in the third person, with the nickname "Trixie". The Deeptrack/Sentinel description names the previous vendor stack and an internal engineering document. A facts box includes "graduating November 2026" and "July–Sep Backend Developer, Deeptrack".
-3. **Projects.** Filter buttons, then four JS-rendered cards: PayKit, FaceGuard, Moonlight Café, FitTrack. Each has an inline `<details>` case study. After the cards, a "More on GitHub" list of 6 repos plus a "more" link.
-4. **Screenshots.** 11 PNGs in `screenshots/`: paykit ×3, faceguard ×1, moonlight ×4 (only 3 are used), fittrack ×3.
-5. **Security / SOC.** 6 JS-rendered labs (SQLi, DNS tunnelling, Splunk, HTB kill chain, MITRE drills, roadmap) and one static Android Wireless ADB lab.
-6. **Skills.** Six columns: Languages, Backend, Frontend, Data & Infra, Auth & APIs, Security Tooling.
-7. **Experience timeline.** Groups: Professional (Deeptrack, SOC training, Ampitech/CCIJ), Education (Egerton), Self-directed builds (PayKit, FaceGuard, Moonlight).
-8. **Contact.** GitHub, Email and LinkedIn buttons, plus the visible text "Email, LinkedIn, and CV links are placeholders — swap them for your real ones before sharing this."
-9. **Footer.** © year and name.
+- **Zero-config static:** no `vercel.json`, no root `package.json`, no build command. The repo root is the output directory.
+- **`.vercelignore`** excludes `content/`, `diagrams/`, `tools/`, `qa/`, `*.md` and `Dockerfile`. I'll add `design/`.
+- **No `public/` folder.** Creating one would silently become the output directory, which is why the CV stays at the root (your answer 4).
+- **Production:** `https://portfolio-eight-gamma-xfr0320nn3.vercel.app`, still serving the old site from `main`. I can't see the dashboard settings; DEPLOY.md lists what to check.
 
-**Placeholders currently live on the site (these breach rule 0.2):**
-- `mailto:your.email@example.com` ×3
-- `href="#"` with an `alert()` on the LinkedIn link ×3
-- The visible "placeholders" note
-- There is no CV anywhere.
+## 3. Content inventory of the current site (v2)
 
-**Assets:** 11 PNG screenshots, none in WebP/AVIF and none with width/height set. No images of people. No favicon.
+| Area | Content today | In the oxblood build |
+|---|---|---|
+| Hero | Name, title, intro, FinGuard request sample, CTAs | The reference hero, with the orbit graphic |
+| Experience | AI Salon, DeepTrack, Ampitech | 02, as chamfered cards |
+| Projects | FinGuard, Sentinel, TraceRAG (case studies); PayKit, FaceGuard (write-ups) | 03, the reference card layout, linking to the case studies |
+| Skills | Eight groups with levels | Replaced by 04 domains and 05 stack, from the reference |
+| Education | BSc, fellowship, SOC programme with three lab repos | 06 |
+| Contact | Email, GitHub, LinkedIn, CV | 08, plus banner and footer |
+| Not in v2 | | 01 About and 07 Services (copy from the reference) |
+| Case-study pages | Five pages | Kept, restyled in oxblood, with their sourced numbers (your answer 3) |
+| Images | PayKit and FaceGuard screenshots, three Mermaid diagrams | Kept; diagrams re-rendered in oxblood colours |
 
-## 4. Link check
+## 4. External links and HTTP status
 
-Every external URL in `index.html` and `script.js` was requested with `curl -s -o /dev/null -L -w '%{http_code}' --max-time 15`.
+Checked 2026-12-19 with curl (`-L`, browser user agent) against the current build:
 
 | Status | URL |
 |---|---|
 | 200 | https://github.com/Trixiemacharia |
 | 200 | https://github.com/Trixiemacharia?tab=repositories |
+| 200 | https://github.com/Trixiemacharia/https-github.com-Trixiemacharia-FinGuard |
+| 200 | https://github.com/Trixiemacharia/tracerag |
 | 200 | https://github.com/Trixiemacharia/PayKit |
 | 200 | https://github.com/Trixiemacharia/FaceGuard |
-| 200 | https://github.com/Trixiemacharia/Moonlight-Website |
-| 200 | https://github.com/Trixiemacharia/Fitness_project |
-| 200 | https://github.com/Trixiemacharia/CRM |
-| 200 | https://github.com/Trixiemacharia/Demo |
-| 200 | https://github.com/Trixiemacharia/egerton_laundry |
-| 200 | https://github.com/Trixiemacharia/Laundry-managent-system |
-| 200 | https://github.com/Trixiemacharia/movieApp |
-| 200 | https://github.com/Trixiemacharia/url-shortener (**the repo is empty: no commits**) |
-| 200 | fonts.googleapis.com/css2?… (stylesheet) |
-| 404 | https://fonts.googleapis.com and https://fonts.gstatic.com. These are `preconnect` origins, not navigable links, so the 404 is expected and harmless. Both go away once fonts are self-hosted. |
-| — | LinkedIn: `href="#"` (placeholder) |
-| — | Email: `your.email@example.com` (placeholder) |
+| 200 | https://github.com/Trixiemacharia/splunk-ssh-bruteforce-detection-lab |
+| 200 | https://github.com/Trixiemacharia/linux-network-scan-detection |
+| 200 | https://github.com/Trixiemacharia/Icmp-traffic-analysis |
+| 200 | https://github.com/Trixiemacharia/Personal_portfolio |
+| 200 | https://portfolio-eight-gamma-xfr0320nn3.vercel.app/ |
+| 404 | `…vercel.app/projects/{finguard,sentinel,tracerag,paykit,faceguard}/`: expected until this is deployed |
+| 999 | https://www.linkedin.com/in/stacy-macharia-3bb908412: LinkedIn blocks bots. **Not verified**; copied exactly from the CV. |
 
-## 5. Conflicts (Facts Sheet vs CV vs current site vs repos). **Your decision is needed on each one.**
+## 5. Section 2 facts that were `[FILL]`
 
-The CV isn't in the repo, so I couldn't check anything against it.
+| Field | Value I'll use | Source |
+|---|---|---|
+| Email | stacymacharia08@gmail.com | CV |
+| LinkedIn | https://www.linkedin.com/in/stacy-macharia-3bb908412 | CV |
+| CV PDF | `/Stacy-Gathigia-Macharia-CV.pdf` (redacted, 152,756 bytes), at the root | v2 build, your answer 4 |
+| Domain | portfolio-eight-gamma-xfr0320nn3.vercel.app | Current site |
+| DeepTrack | Jul 2026 – Sep 2026 | CV |
+| AI Salon | Sep 2026 – Present; title "Freelance Full-Stack Developer & Technical Support" | CV, your answer 2 |
+| Ampitech | **Unknown.** Date chip hidden. | CV says only "Industrial Attachment" |
+| BSc, Egerton | **Year unknown.** Label "DEGREE · COMPLETED". | CV says "Completed" |
+| Fellowship | 2026 (Jun – Dec 2026) | CV |
+| SOC programme | **Provider and year unknown.** Label "TRAINING", with no provider. | CV gives no provider |
+| FinGuard | In development; public repo; no live URL; no screenshot, so the architecture diagram fills the picture slot | Repo `da9f036`, README architecture section |
+| Sentinel page | Yes: the existing responsibility-level page | v2 |
+| RAG repo | Public: github.com/Trixiemacharia/tracerag | Repo `ca5bc58` |
 
-| # | Topic | Brief (Section 2) | Current site | Repo evidence |
-|---|---|---|---|---|
-| C1 | Headline title | Full-Stack Software Developer | "Software Engineer & SOC Analyst in Training" / "Backend Developer" | — |
-| C2 | Availability | Full-time, contract, grad/internship; remote + hybrid | "Open to any roles"; "Junior / internship / remote / On-site" | — |
-| C3 | Deeptrack dates | [FILL] / maybe Present | "July–Sep" (no year), written in the past tense ("was a backend developer") | — |
-| C4 | Sentinel disclosure | Architecture and responsibility only; no field-level schema | Names the previous vendor stack, cites an internal engineering document by name, and lists individual schema tables (details deliberately not repeated here) | Private |
-| C5 | Sentinel ownership | "what I owned" [FILL] | "**Led** a full migration to Convex" | — |
-| C6 | Degree status | [FILL completed / expected] | "Graduating November 2026". That date has now passed. | — |
-| C7 | PayKit backend | — | "Django/FastAPI", "PostgreSQL", "Dockerized" | `paykit/manage.py` exists: Django. **No FastAPI code** (grep found nothing). DB `ENGINE` is `django.db.backends.mysql`, not PostgreSQL. **No Dockerfile or compose file.** `requirements.txt` is **empty** (0 bytes). The GitHub description says "FastAPI … Docker containerization, and cloud deployment". |
-| C8 | PayKit Daraja | [FILL sandbox / production] | Not stated | Only `https://sandbox.safaricom.co.ke` appears, so I'll treat it as **sandbox** unless you say otherwise |
-| C9 | FinGuard Daraja | [FILL] | Not on site | `apps/payments/daraja.py` has both sandbox and production base URLs, which is config-driven. Can't tell which one ran. |
-| C10 | FaceGuard CV stack / liveness | [FILL] | "DeepFace/OpenCV" | DeepFace, model `Facenet512`, OpenCV detector, cosine threshold 0.40. Settings define **blink (EAR) liveness plus motion checks**. Please confirm that it's implemented, not just configured. |
-| C11 | FinGuard "AI financial assistant" | [FILL implemented / partial / planned] | Not on site | `apps/assistant/` exists with deterministic analysis "tools", tests, and references to an OpenAI/LLM provider. I need to know whether the LLM step is used, optional or disabled. |
-| C12 | RAG system specifics | Embedding model, store, reranker, chunking [FILL]; Qwen 2.5 via Ollama planned | Not on site | Repo `tracerag`. Its `docs/CHECKLIST.md` marks **only ingestion and chunking as implemented**, with embeddings, vector store, retrieval, reranker and generation all unchecked. Configured: `BAAI/bge-small-en-v1.5`, Chroma, chunk 500 tokens / overlap 100, top_k 5. Planned (pyproject/checklist): BM25 + RRF hybrid, cross-encoder reranker, LangGraph, RAGAS quality gate. **Ollama and Qwen don't appear anywhere in the repo.** Corpus: NIST CSF 2.0, SP 800-61r2/r3, 5 OWASP cheat sheets. |
-| C13 | Projects shown | FinGuard, Sentinel, RAG featured; PayKit and FaceGuard compact | PayKit, FaceGuard, **Moonlight Café, FitTrack** | Moonlight and FitTrack aren't in the brief. Drop them, or move them to the "More on GitHub" list? |
-| C14 | Security labs section | Not in the IA | A whole section with 7 labs | Public lab repos exist but aren't linked: `splunk-ssh-bruteforce-detection-lab`, `linux-network-scan-detection`, `Icmp-traffic-analysis`. Should these go under Education/Training, become a short "Security labs" list, or be cut? |
-| C15 | Ampitech | Title "Digital Research and Cyber Threat Data Attaché" | "Industrial Attachment"; names the client project "**CCIJ Election Watch Project**" | Can CCIJ be named publicly? |
-| C16 | Skills | Brief list | Also lists FastAPI, Next.js, Auth0, Bash, Burp, Wireshark, Splunk, Vite, Recharts | FastAPI has no repo evidence (see C7). Next.js and Auth0 come only from a professional codebase described under C4. **Docker does have evidence:** `Moonlight-Website` has `docker-compose.yml` and two Dockerfiles. |
-| C17 | Numbers | Only sourced numbers | "15 Public Repos" (the API returns **23**), "7 Security Labs", "4 Featured Projects" | These would be removed under rule 5 |
-| C18 | Name usage | "Stacy Gathigia Macharia" | Also "Trixie", "stacy_macharia", third-person voice | The brief asks for first person |
-| C19 | TypeScript | [CONFIRM] | "JavaScript / TypeScript" | Public TS repos: `Bank-Onboarding` (React/Vite/Tailwind), `Frontend-Corporate-Designs` and `-2`. That's evidence at Project level. |
+The unknowns go into CONTENT_TODO.md.
 
-## 6. Missing facts (everything still `[FILL]` / `[CONFIRM]`)
+## 6. Reference copy vs your repos: conflicts to decide
 
-**Blocking (the site can't meet the 10-second criterion without these):**
-1. Professional email
-2. LinkedIn URL
-3. CV PDF: add it to the repo, plus the "last updated" date
-4. Production domain (needed for canonical, OG, sitemap and JSON-LD)
-5. GitHub URL. I'm assuming `https://github.com/Trixiemacharia` (it returns 200). Please confirm.
+The prompt says copy is word for word, but where copy and facts disagree, **facts win**. I checked every project claim against the cloned repos. Most hold up:
+- **PayKit:** `POST /api/payments/stk-push/`, `activate_subscription()`, `retry_failed_payment` with `max_retries=3`, and the tenant and admin dashboards.
+- **FaceGuard:** DeepFace, cosine distance, the WebSocket guard feed, and 91 / 18 / 3.
+- **FinGuard:** M-Pesa, onboarding and verification, risk screening, insights categorisation, the assistant app, Celery, Redis and Channels.
 
-**Experience:**
+These don't hold up:
 
-6. Deeptrack: type, start/end dates, remote/on-site, OK to name publicly? Approval of the Sentinel disclosure level (C4/C5).
-7. AI Salon freelance: exact title (Junior or not), dates, mode, whether client names can be shown, and how it relates to the AI Salon Accelerator fellowship.
-8. Ampitech: dates, mode, OK to name publicly, CCIJ naming (C15).
+| # | Reference says | What the repo shows | My proposal |
+|---|---|---|---|
+| A | FinGuard chip **POSTGRESQL** | `django.db.backends.mysql`; the README says MySQL. (The CV says PostgreSQL.) | Chip **MYSQL** |
+| B | RAG "✓ DONE: ingestion, cleaning, chunking, **embeddings, retrieval and reranking**" | At `ca5bc58`: ingestion, page cleaning and chunking are done. Embeddings code exists but is unchecked in `docs/CHECKLIST.md`. Retrieval and reranking aren't started. | DONE: ingestion, cleaning, chunking. NEXT: embeddings, hybrid retrieval, reranking, cited answers, faithfulness evaluation. |
+| C | RAG NEXT "**Qwen 2.5 through Ollama**" | Not mentioned anywhere in the repo | Drop it, unless you confirm it's the plan |
+| D | Hero: "I've built … **document-grounded retrieval** for cybersecurity teams" | Retrieval isn't built yet | "…and I'm building document-grounded retrieval over cybersecurity documentation." |
+| E | Domain 04: "…embeddings, **retrieval and reranking**" | Same as B | "…document processing and chunking, with retrieval and reranking in progress." |
+| F | Domain 05: "STK Push, **C2B callbacks**" | No C2B code in PayKit (the CV claims it) | Drop "C2B callbacks", unless you built it elsewhere |
+| G | FaceGuard: "zones with **role-based access**" | Zones use per-person allow/deny rules (`ZoneRule`). Roles (Admin, Guard, Viewer) control staff, not zones. | "zones with allow and deny rules, staff roles," |
 
-**Education:**
+Other changes from the reference:
+- **FinGuard "VIEW PROJECT ↗"** has no live URL, so it becomes **GITHUB ↗**. "CASE STUDY" links to `/projects/finguard/`.
+- **The RAG card has no buttons in the reference,** but the repo is public. I'd add **GITHUB ↗** and **CASE STUDY**, styled like the PayKit card.
+- **Experience order:** the brief asks for reverse date order, so AI Salon (current) goes first, then DeepTrack, then Ampitech. The reference shows DeepTrack first.
 
-9. BSc status and dates (C6).
-10. AI Salon Accelerator fellowship: status, dates, certificate.
-11. SOC programme: provider name (the site mentions "Ongoza Cyber Hub"; is that the provider?), status, dates, certificate.
+**Confidentiality:** the reference names Convex, says "Designed the Convex schema and led the data migration", and mentions KYC/KYB/KYI and biometric liveness capture. These are responsibility-level, match the CV, and add no schema detail. I'll use them as approved.
 
-**Projects:**
+## 7. Component plan
 
-12. FinGuard: type, status, live demo?, Daraja environment (C9), assistant status (C11), risk screening and categorisation status. The repo name is `https-github.com-Trixiemacharia-FinGuard`. Is that the canonical link, or will you rename the repo?
-13. Sentinel: status, team size, exactly what you owned, "migrated from what", and whether you captured/processed liveness data or built the model.
-14. PayKit: type, status, demo, framework (C7), Daraja environment (C8).
-15. FaceGuard: type, status, demo, liveness implemented? (C10).
-16. RAG: confirm that `tracerag` is the repo; solo? How has retrieval been validated so far? The repo has no golden set yet. Confirm that Ollama/Qwen is the generation plan (C12).
-17. Featured project order.
+Each component is a render function in the generator, fed only from content files. Section numbers ("01 /", "02 /"…) come from each section's position in a `sections` array, not from hard-coded strings.
 
-**Other:**
-
-18. Availability statement: relocation? Remote only?
-19. Headshot: yes/no.
-20. Confirm or adjust every skill-level tag in 2.5.
-21. Positioning statement: confirm or edit.
-22. Decisions on C13 (Moonlight/FitTrack) and C14 (security labs).
-
-## 7. Repository health
-
-Shallow clones in a scratch dir. Test functions were counted **statically** (`grep -E '^\s*(async )?def test_'` in `test_*.py`, `*_test.py` and `tests.py`). I did **not** run `pytest --collect-only`: none of the repos' dependencies are installed, and installing them (TensorFlow, mysqlclient, etc.) is out of scope. **Collected counts: Not verified.**
-
-| Repo | README | Setup instructions | Last commit | Test functions (static) | CI | Notes |
-|---|---|---|---|---|---|---|
-| FinGuard (`https-github.com-Trixiemacharia-FinGuard`) | Yes, 250 lines, plus architecture/fraud/API docs | Yes | 2026-12-02 | 241 (the tree is **duplicated** in `apps/` and `fintech/apps/`, so a naive count gives 482) | None | Malformed repo name; committed `__pycache__/*.pyc`; duplicate app tree |
-| tracerag (RAG) | **None** | None (only `.env.example`) | 2026-12-16 | 55 in 5 unit test files | None | Good `docs/CHECKLIST.md` and ADR `docs/decisions/001-…` |
-| PayKit | **None** at root (frontend has a CRA-style README) | None | 2026-07-24 | 2 | None | **Empty `requirements.txt`**; committed `dump.rdb` (Redis dump) and `celerybeat-schedule`; GH description claims FastAPI/Docker/cloud deployment |
-| FaceGuard | Yes, 55 lines | Yes (venv, migrate, runserver, pytest) | 2026-06-11 | 91 in 12 files | None | Has a "Verify" section |
-| Moonlight-Website | None | None | 2026-06-24 | 0 | None | Has Docker Compose |
-| Fitness_project (FitTrack) | None | None | 2026-05-07 | 0 (3 empty `tests.py`) | None | |
-| CRM | None | None | 2025-07-27 | 22 | None | |
-| Demo | 1 line | None | 2025-09-02 | 0 | None | |
-| movieApp | None | None | 2026-04-11 | 0 | None | |
-| egerton_laundry, Laundry-managent-system | None | None | 2025 | 0 | None | "managent" typo in the repo name |
-| url-shortener | None | — | **No commits (empty repo)** | — | — | Currently linked from the site; should be removed |
-
-None of the repos has a licence file. Full recommendations will go in `REPO_RECOMMENDATIONS.md` in Phase 2. The most important for recruiters:
-1. Add a README to **tracerag** and **PayKit**.
-2. Fix PayKit's empty `requirements.txt` and its GitHub description.
-3. Rename the FinGuard repo.
-4. Remove committed binaries and caches.
-
-## 8. Routing decision for case studies
-
-The site is **plain HTML**, so I'll use **one static HTML file per case study**, served at `/projects/<slug>/` (as `projects/<slug>/index.html`).
-
-That clashes with brief §7, which asks for "all content in one typed data module". Hand-maintaining six or more HTML pages *and* a data module would duplicate content. **Proposal:**
-
-- `content/site.json`, `content/experience.json`, `content/projects/*.json` and so on are the single source of truth. Each has a JSDoc/JSON-Schema type so editors flag mistakes.
-- `build.mjs` is a **zero-dependency** Node script (only `node:fs` and template literals). It renders `index.html`, `projects/<slug>/index.html`, `404.html`, `sitemap.xml` and `robots.txt` from that content.
-- **The generated HTML is committed.** Vercel keeps serving static files from the repo root with **no build command and no output-directory change**, which satisfies §7 "keep the current build settings". The nginx Dockerfile keeps working too.
-- Clean URLs work natively: Vercel serves `projects/finguard/index.html` at `/projects/finguard/`, so **no rewrites are needed** and deep links survive a refresh. Vercel also serves `404.html` automatically.
-- Content is rendered **at build time, not in the browser**, which fixes the current empty-without-JS problem.
-
-**Diagrams.** The Mermaid sources live in `diagrams/*.mmd`. They're rendered to SVG once, locally, with `npx @mermaid-js/mermaid-cli`, and the SVGs are committed. No Mermaid ships to the browser.
-→ **Approval needed:** `@mermaid-js/mermaid-cli` as a *devDependency*. It pulls in Puppeteer, and I'll point it at the local Chromium. The alternative is hand-written SVGs with no dependency, at about 1–2 h extra per diagram.
-
-**QA tools.** Lighthouse, axe-core and Playwright are run through `npx` and are not added to `package.json`.
-→ **Approval needed** to download them. Chromium is already installed at `/usr/bin/chromium`.
-
-**Fonts.** I'll self-host IBM Plex Sans and IBM Plex Mono (SIL OFL) as WOFF2 files. Space Grotesk goes, so there's one sans plus one mono. This removes the Google Fonts dependency.
-
-No runtime dependencies are proposed.
-
-## 9. Plan
-
-**Keep:** the static, framework-free approach; the screenshots (converted to WebP/AVIF with dimensions); the GitHub links that resolve; the Android ADB lab write-up (if C14 keeps labs).
-
-**Remove:** the canvas particle network, animated counters, glassmorphism, radial-gradient background, dot-grid overlay, mouse-follow card glow, project filter bar, "Drop a screenshot" fallback, `alert()` handlers, placeholder note, Google Fonts, third-person copy, and unsourced numbers.
-
-**Files to create or touch:**
-```
-content/            site.json, experience.json, education.json, skills.json, projects/{finguard,sentinel,tracerag,paykit,faceguard}.json
-diagrams/           finguard.mmd, sentinel.mmd, tracerag.mmd, paykit.mmd (+ committed .svg)
-templates/          (inside build.mjs, or small template modules)
-build.mjs           zero-dep generator
-assets/css/site.css new design system (tokens: navy / off-white / charcoal / one blue accent; 8px grid)
-assets/fonts/       IBM Plex Sans + Mono woff2
-assets/img/         WebP/AVIF screenshots, og-image.png (1200×630), favicon set
-public CV           /Stacy-Macharia-CV.pdf (once supplied)
-index.html, projects/*/index.html, 404.html, sitemap.xml, robots.txt   (generated, committed)
-style.css, script.js   replaced (minimal JS: mobile nav toggle only)
-package.json        scripts: build, lint (html-validate / node --check), render-diagrams; devDeps only if approved
-CHANGES.md, CONTENT_TODO.md, LINKS.md, QA_REPORT.md, CLAIMS.md, REPO_RECOMMENDATIONS.md
-```
-
-**Risks:**
-- **Thin facts.** Most of Section 2 is unfilled, so the shipped site would leave out experience dates, email, LinkedIn and CV. As things stand, the 10-second success criterion **can't be met**: there's no email, LinkedIn or CV.
-- **Sentinel confidentiality.** The current *live* site already exposes schema-level detail and names a vendor (C4). I'd recommend fixing this early regardless of the rest of the redesign.
-- **RAG maturity.** Per its own checklist, tracerag is at ingestion and chunking. Its case study has to be mostly "Planned", which is honest but thin. It may work better as the third featured project than the second.
-- **Weak linked repos.** PayKit has no README and an empty requirements file, and recruiters will click through to it.
-- **Vercel settings.** I can't confirm the dashboard build settings from here (see §2).
-
-**Estimate** (once facts are supplied):
-
-| Work | Estimate |
+| Component | What it renders |
 |---|---|
-| Content modelling and copy | 3–4 h |
-| Generator and templates | 3–4 h |
-| Design system CSS | 3–4 h |
-| Diagrams | 2–3 h |
-| SEO and asset pipeline | 1–2 h |
-| QA and all reports | 3–4 h |
-| **Total** | **about 15–21 h of agent work across about 10–14 commits** |
+| `Header` | Logo, status, CV pill, Let's Talk pill, pill nav, progress line. Sticky; `site.js` adds scroll highlighting and the progress fill. |
+| `MobileNav` | A real `<button aria-expanded aria-controls>` under 768px; a full-width panel; Escape closes it and returns focus. |
+| `SectionLabel` | ＋ box and "0X / TITLE" |
+| `SectionHeading` | Michroma h2 with a rose accent span |
+| `ChamferCard` | `.cut`, the card gradient, and an optional accent bar |
+| `Button` | Variants `primary`, `ghost-tr`, `ghost-bl` and `pill` |
+| `Chip` | `bg` and `panel2` fills |
+| `ExperienceCard`, `ProjectCard` (wide/compact, optional flow/stats/done-next/figure), `DomainCard`, `EducationCard`, `ServiceRow`, `ChannelCard` | One card type per section |
+| `Marquee` | Two copies, `aria-hidden`, plus the static text list for screen readers |
+| `OrbitGraphic` | Inline SVG, `aria-hidden`, plus the badge and status box |
+| `Footer` | Four columns and the bottom bar |
+| `CaseStudyPage`, `NotFoundPage` | The existing v2 page structure, in oxblood components |
 
----
+## 8. Files I'll touch
 
-**STOP.** Waiting for approval of: the routing/generator approach (§8), the devDependency and npx QA tools, the conflict decisions (§5), and the facts in §6.
+- **Content:**
+  - `content/site.mjs`: title, hero, about, contact, footer copy
+  - `content/experience.mjs`: titles, bullets, chips
+  - `content/projects.mjs`: card fields such as category, chips, flow and done/next
+  - `content/education.mjs`
+  - new `content/domains.mjs`, `content/services.mjs` and `content/stack.mjs`, which replace `content/skills.mjs`
+- **Generator:** rewrite `tools/build.mjs`, with components split into `tools/components.mjs`.
+- **Styles and script:** rewrite `assets/css/site.css`; add `assets/js/site.js`.
+- **Fonts:** add `assets/fonts/Michroma-400.woff2`, `SpaceGrotesk-var.woff2` and `JetBrainsMono-var.woff2` (all OFL). Remove the IBM Plex files.
+- **Diagrams:** re-theme `diagrams/*.mmd` and `assets/diagrams/*.svg`.
+- **Icons and images:** a new `assets/og-image.png`, `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` (crosshair in rose on `#0A0204`).
+- **Checks:**
+  - `tools/check.mjs`: allow the one script and exclude `design/`
+  - `tools/qa-browser.mjs`: widths 360/390/768/1024/1280/1440, screenshots of the reference, mobile-menu and Escape test, scroll highlighting
+- **Generated output:** `index.html`, `404.html`, `projects/*/index.html`, `sitemap.xml`, `robots.txt`.
+- **Config and docs:** `.vercelignore`, `README.md`, `CHANGES.md`, `CONTENT_TODO.md`, `LINKS.md`, `QA_REPORT.md`, `CLAIMS.md`, `DEPLOY.md`.
+
+## 9. Risks
+
+1. **Ruby text fails contrast.** `#C81E3A` as text scores 3.62:1 on `--bg` and 3.37:1 on `--panel2`, under the 4.5:1 AA minimum. The reference uses it for company names, project categories and the "○ NEXT" label.
+   - **Fix:** a lighter tint of the same hue for text only, `--ruby-text: #E23C58` (4.91:1 on bg, 4.58:1 on panel2).
+   - Ruby stays as-is for borders, icons, the orbit and the banner, where 3:1 is enough.
+   - Every other pair passes: text 15.9–17.1:1, muted 7.7–8.3:1, rose 8.5–9.2:1, button text on rose 8.6:1, white on the ruby banner 5.7:1.
+2. **The sticky header would break as written.** The reference wrapper has `overflow: hidden`, which stops `position: sticky` from working. I'll use `overflow-x: clip` instead.
+3. **The header is tall** (two rows, about 150px at 1440px). Sections need `scroll-margin-top` so anchors don't land under it. Under 768px it collapses to one row with the menu button.
+4. **Outlined hero text.** `-webkit-text-stroke` gets a solid-colour fallback through `@supports`.
+5. **Visual diff fonts.** The reference loads Google Fonts from the network. For a fair comparison, the QA copy of the reference will use the same self-hosted font files as the build.
+6. **This is the first JavaScript on the site.** It's small, deferred and optional, so Lighthouse impact should be minimal. To be measured in Phase 3.
+7. **Placeholders in the design folder.** `design/` is excluded from deployment and from `check.mjs`, so the placeholder scan stays meaningful for the real site.
+8. **Animation.** The marquees and orbit run continuously. Everything stops under `prefers-reduced-motion`, and no content starts hidden.

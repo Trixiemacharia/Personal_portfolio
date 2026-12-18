@@ -6,3 +6,4 @@ tools/
 Dockerfile
 .dockerignore
 qa/
+design/
