@@ -389,3 +389,256 @@ strong {
   transform-origin: 0 50%;
   transform: scaleX(var(--p, 1));
 }
+
+/* ------------------------------------------------------------------ type */
+.h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(40px, 6.2vw, 92px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(36px, 4.6vw, 66px);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+/* Outlined display text, with a solid fallback where text-stroke is not supported */
+.outline {
+  color: var(--text);
+}
+@supports (-webkit-text-stroke: 1px currentColor) {
+  .outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--text);
+  }
+}
+.lead {
+  max-width: 720px;
+  font-size: 20px;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------------ buttons (chamfered) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.65;
+  transition: filter 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.btn:hover {
+  filter: brightness(1.1);
+}
+.btn-primary {
+  background: var(--rose);
+  color: var(--on-rose);
+  padding: 18px 26px;
+  clip-path: var(--cut-tr);
+}
+.btn-ghost,
+.btn-ghost-bl {
+  border: 1px solid var(--ruby);
+  padding: 17px 25px;
+}
+.btn-ghost {
+  clip-path: var(--cut-tr);
+}
+.btn-ghost-bl {
+  clip-path: var(--cut-bl);
+}
+.btn-ghost:hover,
+.btn-ghost-bl:hover {
+  border-color: var(--rose);
+}
+/* Clip-path would cut the focus ring off: draw it inside instead */
+.btn:focus-visible {
+  outline-offset: -4px;
+}
+.btn-sm {
+  font-size: 12px;
+  padding: 13px 20px;
+}
+.btn-ghost.btn-sm,
+.btn-plain.btn-sm {
+  padding: 12px 19px;
+}
+.btn-plain {
+  border: 1px solid var(--ruby);
+}
+.btn-plain:hover {
+  border-color: var(--rose);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ------------------------------------------------------------------ hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+.hero-glow {
+  position: absolute;
+  right: -120px;
+  top: 40px;
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ruby-soft), transparent 65%);
+  pointer-events: none;
+}
+.hero-inner {
+  position: relative;
+  padding: 56px var(--gutter) 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+.rule-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+.rule-label svg {
+  flex: none;
+}
+.rule-line {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  min-width: 40px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+  gap: 40px;
+  align-items: center;
+}
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--rose);
+}
+.kicker svg {
+  flex: none;
+}
+.hero-intro {
+  max-width: 600px;
+  font-size: 20px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.hero-intro strong {
+  color: var(--rose);
+}
+.icon-row {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 12px;
+}
+.icon-btn {
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, filter 0.2s ease;
+}
+.icon-btn:hover {
+  border-color: var(--rose);
+  filter: brightness(1.1);
+}
+.icon-btn.ruby {
+  color: var(--ruby);
+}
+
+/* orbit */
+.orbit {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  justify-self: center;
+}
+.orbit-svg {
+  width: 100%;
+  height: auto;
+}
+.spin {
+  transform-origin: 50% 50%;
+  transform-box: view-box;
+  animation: spin 60s linear infinite;
+}
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orbit-badge {
+  position: absolute;
+  right: 2%;
+  top: 4%;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  border: 1px solid var(--rose);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  color: var(--rose);
+}
+.orbit-status {
+  position: absolute;
+  right: 0;
+  bottom: 2%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+.orbit-status div {
+  display: flex;
+  gap: 8px;
+}
+.orbit-status dt {
+  color: var(--muted);
+}

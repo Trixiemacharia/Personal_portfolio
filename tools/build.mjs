@@ -3,8 +3,8 @@
 // The output is committed, so Vercel serves it as a zero-config static site (no build step there).
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { site } from '../content/site.mjs';
-import { root, layout } from './components.mjs';
+import { site, hero } from '../content/site.mjs';
+import { root, layout, Hero } from './components.mjs';
 
 const write = (rel, content) => {
   const full = join(root, rel);
@@ -13,7 +13,7 @@ const write = (rel, content) => {
   console.log('wrote', rel, content.length, 'bytes');
 };
 
-const homeSections = [];
+const homeSections = [Hero(hero)];
 
 write(
   'index.html',

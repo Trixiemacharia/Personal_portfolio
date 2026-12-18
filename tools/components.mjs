@@ -163,3 +163,69 @@ ${footer}
 </html>
 `;
 }
+
+// ---------------------------------------------------------------- hero
+/** The orbit graphic: inline SVG, decorative, rings rotate once a minute (CSS). */
+export function OrbitGraphic(h) {
+  return `<div class="orbit">
+          <svg class="orbit-svg" viewBox="0 0 560 560" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="sphere" cx="42%" cy="38%" r="65%"><stop offset="0%" stop-color="#C81E3A" stop-opacity="0.75"/><stop offset="70%" stop-color="#C81E3A" stop-opacity="0.22"/><stop offset="100%" stop-color="#C81E3A" stop-opacity="0.05"/></radialGradient>
+            </defs>
+            <circle cx="280" cy="280" r="240" fill="none" stroke="#C81E3A" stroke-opacity="0.18"/>
+            <circle cx="280" cy="280" r="200" fill="none" stroke="#C81E3A" stroke-opacity="0.25" stroke-dasharray="2 6"/>
+            <circle cx="280" cy="280" r="150" fill="url(#sphere)" stroke="#C81E3A" stroke-opacity="0.8" stroke-width="1.5"/>
+            <g fill="none" stroke="#C81E3A" stroke-opacity="0.55">
+              <ellipse cx="280" cy="280" rx="150" ry="55"/>
+              <ellipse cx="280" cy="280" rx="150" ry="105"/>
+              <ellipse cx="280" cy="280" rx="55" ry="150"/>
+              <ellipse cx="280" cy="280" rx="105" ry="150"/>
+            </g>
+            <g class="spin">
+              <ellipse cx="280" cy="280" rx="255" ry="95" fill="none" stroke="#C81E3A" stroke-opacity="0.5" transform="rotate(-28 280 280)"/>
+              <ellipse cx="280" cy="280" rx="235" ry="120" fill="none" stroke="#C81E3A" stroke-opacity="0.35" transform="rotate(35 280 280)"/>
+              <circle cx="490" cy="150" r="6" fill="#FF8A9B"/>
+              <circle cx="95" cy="360" r="5" fill="#FF8A9B"/>
+              <circle cx="400" cy="470" r="4" fill="#FF8A9B"/>
+              <path d="M150 130 l14 18 M430 175 l18 -12 M140 420 l18 -12" stroke="#FF8A9B" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <path d="M262 262 l36 36 M298 262 l-36 36" stroke="#FF8A9B" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="280" cy="280" r="5" fill="#FF8A9B"/>
+          </svg>
+          <p class="orbit-badge">${h.badge.map(esc).join('<br>')}</p>
+          <dl class="orbit-status">
+            ${h.status.map((s) => `<div><dt>${esc(s.k)}</dt><dd${s.rose ? ' class="rose"' : ''}>${esc(s.v)}</dd></div>`).join('\n            ')}
+          </dl>
+        </div>`;
+}
+
+export function Hero(h) {
+  const h1 = h.lines
+    .map((l) => (l.style === 'solid' ? esc(l.text) : `<span class="${l.style === 'rose' ? 'rose' : 'outline'}">${esc(l.text)}</span>`))
+    .join('<br>');
+  const intro = h.intro.map((r) => (r.strong ? `<strong>${esc(r.text)}</strong>` : esc(r.text))).join('');
+  return `<section id="top" class="hero grid-bg" aria-labelledby="hero-title">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <p class="rule-label">${icon.target()}${esc(h.rule)}<span class="rule-line" aria-hidden="true"></span></p>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="kicker">${icon.pulseLine()}${esc(h.kicker)}</p>
+        <h1 class="h1" id="hero-title">${h1}</h1>
+        <p class="hero-intro">${intro}</p>
+        <div class="btn-row">
+          ${Button({ href: '#projects', label: 'EXPLORE MY WORK ', variant: 'primary', iconAfter: icon.arrowUpRight() })}
+          ${cvExists ? Button({ href: '', label: 'VIEW MY RESUME', variant: 'ghost', iconBefore: icon.eye(), attrs: cvAttrs(), srSuffix: ' (PDF)' }) : ''}
+          ${Button({ href: '#contact', label: 'GET IN TOUCH ', variant: 'ghost-bl', iconAfter: icon.arrowRight() })}
+        </div>
+        <ul class="icon-row" aria-label="Profiles and email">
+          <li><a class="icon-btn" href="${esc(site.github)}" aria-label="GitHub (opens in a new tab)" ${extAttrs}>${icon.github()}</a></li>
+          <li><a class="icon-btn ruby" href="${esc(site.linkedin)}" aria-label="LinkedIn (opens in a new tab)" ${extAttrs}>${icon.linkedin()}</a></li>
+          <li><a class="icon-btn" href="mailto:${esc(site.email)}" aria-label="Email ${esc(site.email)}">${icon.email()}</a></li>
+        </ul>
+      </div>
+      ${OrbitGraphic(h)}
+    </div>
+  </div>
+</section>`;
+}
