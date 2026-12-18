@@ -1,0 +1,297 @@
+{
+  "base": "http://127.0.0.1:8765",
+  "date": "2026-12-18T21:32:18.561Z",
+  "routes": {
+    "/": {
+      "status": 200,
+      "console": [],
+      "failedRequests": [],
+      "axe": {
+        "violations": [],
+        "passes": 34,
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "overflow360px": 0
+    },
+    "/projects/finguard/": {
+      "status": 200,
+      "console": [],
+      "failedRequests": [],
+      "axe": {
+        "violations": [],
+        "passes": 41,
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "overflow360px": 0
+    },
+    "/projects/sentinel/": {
+      "status": 200,
+      "console": [],
+      "failedRequests": [],
+      "axe": {
+        "violations": [],
+        "passes": 34,
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "overflow360px": 0
+    },
+    "/projects/tracerag/": {
+      "status": 200,
+      "console": [],
+      "failedRequests": [],
+      "axe": {
+        "violations": [],
+        "passes": 41,
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "overflow360px": 0
+    },
+    "/projects/paykit/": {
+      "status": 200,
+      "console": [],
+      "failedRequests": [],
+      "axe": {
+        "violations": [],
+        "passes": 41,
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "overflow360px": 0
+    },
+    "/projects/faceguard/": {
+      "status": 200,
+      "console": [],
+      "failedRequests": [],
+      "axe": {
+        "violations": [],
+        "passes": 37,
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "overflow360px": 0
+    },
+    "/404.html": {
+      "status": 200,
+      "console": [],
+      "failedRequests": [],
+      "axe": {
+        "violations": [],
+        "passes": 32,
+        "incomplete": []
+      },
+      "overflow360px": 0
+    }
+  },
+  "screenshots": [
+    {
+      "name": "home-360.jpg",
+      "width": 360,
+      "height": 11350
+    },
+    {
+      "name": "home-768.jpg",
+      "width": 768,
+      "height": 7264
+    },
+    {
+      "name": "home-1280.jpg",
+      "width": 1280,
+      "height": 5980
+    },
+    {
+      "name": "home-1440.jpg",
+      "width": 1440,
+      "height": 5980
+    },
+    {
+      "name": "finguard-360.jpg",
+      "width": 360,
+      "height": 7002
+    },
+    {
+      "name": "finguard-768.jpg",
+      "width": 768,
+      "height": 4729
+    },
+    {
+      "name": "finguard-1280.jpg",
+      "width": 1280,
+      "height": 4454
+    },
+    {
+      "name": "finguard-1440.jpg",
+      "width": 1440,
+      "height": 4454
+    }
+  ],
+  "keyboard": {
+    "firstStops": [
+      {
+        "tag": "a",
+        "text": "Skip to content",
+        "href": "#main",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "Stacy Gathigia Macharia",
+        "href": "/",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "Experience",
+        "href": "/#experience",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "Projects",
+        "href": "/#projects",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "Skills",
+        "href": "/#skills",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "Contact",
+        "href": "/#contact",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "CV",
+        "href": "/Stacy-Gathigia-Macharia-CV.pdf",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "View projects",
+        "href": "#projects",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "Download CV (PDF)",
+        "href": "/Stacy-Gathigia-Macharia-CV.pdf",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "GitHub (opens in a new tab)",
+        "href": "https://github.com/Trixiemacharia",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "LinkedIn (opens in a new tab)",
+        "href": "https://www.linkedin.com/in/stacy-macharia-3bb908412",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "Email",
+        "href": "mailto:stacymacharia08@gmail.com",
+        "outline": true
+      },
+      {
+        "tag": "pre",
+        "text": "POST /api/v1/wallet/transfer/ Authorization: Bearer <access-",
+        "href": null,
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "Read the case study",
+        "href": "/projects/finguard/",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "How I worked on Sentinel →",
+        "href": "/projects/sentinel/",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "FinGuard",
+        "href": "/projects/finguard/",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "Read the case study : FinGuard →",
+        "href": "/projects/finguard/",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "Source on GitHub : FinGuard (opens in a new tab)",
+        "href": "https://github.com/Trixiemacharia/https-github.com-Trixiemacharia-FinGuard",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "Sentinel",
+        "href": "/projects/sentinel/",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "Read the case study : Sentinel →",
+        "href": "/projects/sentinel/",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "TraceRAG",
+        "href": "/projects/tracerag/",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "Read the case study : TraceRAG →",
+        "href": "/projects/tracerag/",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "Source on GitHub : TraceRAG (opens in a new tab)",
+        "href": "https://github.com/Trixiemacharia/tracerag",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "PayKit",
+        "href": "/projects/paykit/",
+        "outline": true
+      }
+    ],
+    "allVisibleFocus": true,
+    "skipLinkMovesFocusTo": "main"
+  },
+  "reducedMotion": {
+    "matches": true,
+    "scrollBehavior": "auto",
+    "arrowTransition": "0s"
+  },
+  "deepLink": {
+    "url": "/projects/tracerag/",
+    "firstLoad": 200,
+    "afterRefresh": 200
+  }
+}
