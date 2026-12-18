@@ -1,0 +1,13 @@
+flowchart TB
+  subgraph S1["Built so far"]
+    direction LR
+    A["Corpus<br/>NIST PDFs, OWASP Markdown"]:::done --> B["Ingestion<br/>page labels, header/footer stripping"]:::done --> C["Chunking<br/>500 tokens, 100 overlap"]:::done --> D["Embeddings<br/>bge-small-en-v1.5<br/>IN PROGRESS"]:::wip
+  end
+  subgraph S2["Planned"]
+    direction LR
+    E[("Chroma<br/>vector store")]:::planned --> F["Hybrid retrieval<br/>BM25 + RRF"]:::planned --> G["Cross-encoder<br/>rerank"]:::planned --> H["Cited answer<br/>Qwen 2.5 via Ollama"]:::planned --> I["RAGAS eval<br/>quality gate"]:::planned
+  end
+  S1 --> S2
+  classDef done fill:#FFFFFF,stroke:#12233F,stroke-width:2px,color:#12233F
+  classDef wip fill:#FFFFFF,stroke:#1F5FBF,stroke-width:2px,stroke-dasharray:6 3,color:#12233F
+  classDef planned fill:#F2F3F0,stroke:#6B7280,stroke-width:1px,stroke-dasharray:4 4,color:#3A3F47

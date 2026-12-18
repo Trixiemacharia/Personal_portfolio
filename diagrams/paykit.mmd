@@ -1,0 +1,14 @@
+flowchart TB
+  P["STK Push via Daraja sandbox<br/>transaction PENDING"]
+  CB["Daraja callback"]
+  LOG["Store raw payload first<br/>WebhookLog"]
+  Q{"ResultCode = 0?"}
+  OK["Transaction SUCCESS<br/>save M-Pesa receipt<br/>activate or extend subscription"]
+  F["Transaction FAILED"]
+  RT["Celery retry after 5 min<br/>up to 3 times, if the plan allows"]
+  BEAT["Celery beat, daily"]
+  EXP["Expire lapsed subscriptions<br/>notify subscriptions near expiry"]
+  P --> CB --> LOG --> Q
+  Q -->|"yes"| OK
+  Q -->|"no"| F --> RT --> P
+  BEAT --> EXP
