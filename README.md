@@ -1,17 +1,20 @@
 # Stacy Gathigia Macharia: portfolio
 
-Source for **https://portfolio-eight-gamma-xfr0320nn3.vercel.app**: a static site in plain HTML and CSS, with no JavaScript, generated from a typed content module.
+Source for **https://portfolio-eight-gamma-xfr0320nn3.vercel.app**: a static site in plain HTML and CSS (the "Oxblood Interface" design in `design/portfolio-design-reference.html`), generated from typed content modules. One small deferred script adds the sticky-header scroll highlighting, the progress line and the mobile menu; the page works fully without it.
 
 ## How it's organised
 
 ```
-content/            all copy and facts: site.mjs, experience.mjs, projects.mjs, skills.mjs, education.mjs
+content/            all copy and facts: site.mjs (identity + home-page copy, section order), experience.mjs, projects.mjs, education.mjs
+design/             the approved visual reference (not deployed)
 diagrams/*.mmd      Mermaid sources for the architecture diagrams
+tools/components.mjs  render functions: Header, SectionLabel, Button, Chips, ExperienceCard, ProjectCard, DomainCard, ServiceRow, ChannelCard, Marquee, OrbitGraphic, Footer, CaseStudyPage
 tools/build.mjs     zero-dependency generator → index.html, projects/<slug>/index.html, 404.html, sitemap.xml, robots.txt
+tools/og/           sources for the OG image and touch icon (rendered once with headless Chromium)
 tools/check.mjs     zero-dependency checks (headings, links, anchors, alt text, placeholders, JSON-LD)
 tools/render-diagrams.mjs   pre-renders diagrams/*.mmd → assets/diagrams/*.svg with headless Chromium
-tools/qa-browser.mjs        browser QA over DevTools: console, axe-core, keyboard, reduced motion, screenshots
-assets/             CSS, self-hosted IBM Plex fonts, diagrams, images, OG image
+tools/qa-browser.mjs        browser QA over DevTools: console, axe-core, keyboard, mobile menu, scroll-spy, reduced motion, screenshots of the build and the reference
+assets/             CSS, site.js, self-hosted Michroma / Space Grotesk / JetBrains Mono (OFL), diagrams, images, OG image
 ```
 
 The generated HTML is **committed**. Vercel serves the repo root as a zero-config static site, so there's no build step on Vercel.
@@ -22,7 +25,7 @@ The generated HTML is **committed**. Vercel serves the repo root as a zero-confi
 2. Run `node tools/build.mjs`, then `node tools/check.mjs`.
 3. Commit the content change together with the regenerated HTML.
 
-To add a project, add an object to `content/projects.mjs`. Its card and its `/projects/<slug>/` page are generated automatically.
+To add a project, add an object (with a `card`) to `content/projects.mjs` and its slug to `cardOrder`. Its card and its `/projects/<slug>/` page are generated automatically. Section numbers (01–08), the nav and the blueprint-grid backgrounds all follow the `sections` array in `content/site.mjs`.
 
 ## Diagrams
 

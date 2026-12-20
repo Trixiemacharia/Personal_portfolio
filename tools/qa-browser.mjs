@@ -1,6 +1,8 @@
 // Browser QA over the Chrome DevTools Protocol. Zero npm dependencies (Node 22 global WebSocket).
 // Usage: start a static server on BASE (default http://127.0.0.1:8765), then `node qa-browser.mjs`.
-// Produces qa/browser-report.json and qa/screenshots/*.jpg.
+// Produces qa/browser-report.json, qa/screenshots/*.jpg (build) and qa/screenshots/ref-*.jpg (design reference).
+// The reference is screenshotted from qa/reference-local.html: the design file with its Google Fonts link
+// swapped for the same self-hosted font files the build uses, so the comparison is like for like.
 import { spawn } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -12,8 +14,21 @@ const outDir = join(root, 'qa');
 mkdirSync(join(outDir, 'screenshots'), { recursive: true });
 const axeSrc = readFileSync(join(import.meta.dirname, '.vendor', 'axe.min.js'), 'utf8');
 const routes = ['/', '/projects/finguard/', '/projects/sentinel/', '/projects/tracerag/', '/projects/paykit/', '/projects/faceguard/', '/404.html'];
-const shotRoutes = ['/', '/projects/finguard/'];
-const widths = [360, 768, 1280, 1440];
+const shotPlan = [
+  { route: '/', widths: [360, 390, 768, 1024, 1280, 1440] },
+  { route: '/projects/finguard/', widths: [390, 1440] },
+  { route: '/qa/reference-local.html', widths: [390, 1440], name: 'ref' },
+];
+
+// Local copy of the reference with self-hosted fonts (qa/ is not deployed).
+const refSrc = readFileSync(join(root, 'design', 'portfolio-design-reference.html'), 'utf8')
+  .replace(/<link rel="preconnect"[^>]*>\s*/, '')
+  .replace(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/, `<style>
+@font-face{font-family:'Michroma';src:url(/assets/fonts/Michroma-400.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Space Grotesk';src:url(/assets/fonts/SpaceGrotesk-var.woff2) format('woff2');font-weight:300 700}
+@font-face{font-family:'JetBrains Mono';src:url(/assets/fonts/JetBrainsMono-var.woff2) format('woff2');font-weight:100 800}
+</style>`);
+writeFileSync(join(outDir, 'reference-local.html'), refSrc);
 
 const profile = join(tmpdir(), 'qa-chrome-' + process.pid);
 const chrome = spawn(process.env.CHROME_BIN || 'chromium', [
@@ -103,15 +118,19 @@ for (const r of routes) {
   console.log(r, 'status', nav.status, 'console', nav.console.length, 'failed', nav.failedRequests.length, 'axe violations', axe.violations.length, 'overflow@360', overflow360);
 }
 
-// ---- screenshots
-for (const r of shotRoutes) {
-  for (const w of widths) {
+// ---- screenshots (animations paused at their start so builds and reference are comparable)
+const PAUSE = `(() => { const st = document.createElement('style'); st.textContent = '*,*::before,*::after{animation-play-state:paused!important;animation-delay:0s!important}'; document.head.appendChild(st); return true; })()`;
+for (const plan of shotPlan) {
+  for (const w of plan.widths) {
     await setWidth(w, w < 768);
-    await navigate(BASE + r);
+    await navigate(BASE + plan.route);
+    await evaluate(PAUSE);
+    await sleep(150);
     const { cssContentSize } = await send('Page.getLayoutMetrics');
     const h = Math.ceil(cssContentSize.height);
-    const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 70, captureBeyondViewport: true, clip: { x: 0, y: 0, width: w, height: h, scale: 1 } });
-    const name = `${r === '/' ? 'home' : r.split('/').filter(Boolean).pop()}-${w}.jpg`;
+    const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 72, captureBeyondViewport: true, clip: { x: 0, y: 0, width: w, height: h, scale: 1 } });
+    const base = plan.name || (plan.route === '/' ? 'home' : plan.route.split('/').filter(Boolean).pop());
+    const name = `${base}-${w}.jpg`;
     writeFileSync(join(outDir, 'screenshots', name), Buffer.from(shot.data, 'base64'));
     report.screenshots.push({ name, width: w, height: h });
   }
@@ -130,7 +149,7 @@ const tab = async () => {
   return evaluate(describe);
 };
 const stops = [];
-for (let i = 0; i < 24; i++) stops.push(await tab());
+for (let i = 0; i < 30; i++) stops.push(await tab());
 await navigate(BASE + '/');
 await tab();
 await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
@@ -139,12 +158,55 @@ await sleep(200);
 const afterSkip = await evaluate('document.activeElement.id || document.activeElement.tagName');
 report.keyboard = { firstStops: stops, allVisibleFocus: stops.every((s) => s.outline), skipLinkMovesFocusTo: afterSkip };
 
-// ---- reduced motion
+// ---- scroll-spy and progress line
+await evaluate(`document.getElementById('projects').scrollIntoView({ behavior: 'instant', block: 'start' }); true`);
+await sleep(500);
+report.scrollSpy = await evaluate(`({ active: [...document.querySelectorAll('.navlink.is-active')].map(a => a.textContent),
+  ariaCurrent: document.querySelector('.navlink[aria-current]')?.textContent || null,
+  progress: getComputedStyle(document.getElementById('site-header')).getPropertyValue('--p').trim(),
+  headerTop: Math.round(document.getElementById('site-header').getBoundingClientRect().top) })`);
+
+// ---- mobile menu at 390 (keyboard only)
+await setWidth(390, true);
+await navigate(BASE + '/');
+const menuState = () => evaluate(`({ expanded: document.querySelector('.menu-btn').getAttribute('aria-expanded'),
+  navVisible: getComputedStyle(document.getElementById('primary-nav')).display !== 'none',
+  focus: document.activeElement.className || document.activeElement.tagName })`);
+const key = async (k, code, vk) => {
+  // Enter needs text so Chrome generates the keypress that activates a <button>, like a real keyboard.
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: k, code, windowsVirtualKeyCode: vk, ...(k === 'Enter' ? { text: '\r' } : {}) });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, windowsVirtualKeyCode: vk });
+  await sleep(80);
+};
+const mobileStops = [];
+for (let i = 0; i < 3; i++) mobileStops.push(await tab()); // skip link, brand, menu button
+const beforeOpen = await menuState();
+await key('Enter', 'Enter', 13);
+const afterOpen = await menuState();
+const inMenu = [];
+for (let i = 0; i < 10; i++) inMenu.push(await tab());
+const menuShot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 72 });
+writeFileSync(join(outDir, 'screenshots', 'menu-open-390.jpg'), Buffer.from(menuShot.data, 'base64'));
+await key('Escape', 'Escape', 27);
+const afterEscape = await menuState();
+report.mobileMenu = { firstStops: mobileStops, beforeOpen, afterOpen, stopsInsideMenu: inMenu, afterEscape };
+
+// ---- reduced motion: every animation stops
+const animState = () => evaluate(`({ matches: matchMedia('(prefers-reduced-motion: reduce)').matches,
+  scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+  marquee: getComputedStyle(document.querySelector('.marquee')).animationName,
+  marqueeRev: getComputedStyle(document.querySelector('.marquee-rev')).animationName,
+  banner: getComputedStyle(document.querySelector('.banner-track')).animationName,
+  orbit: getComputedStyle(document.querySelector('.spin')).animationName,
+  pulse: getComputedStyle(document.querySelector('.pulse')).animationName,
+  cardTransition: getComputedStyle(document.querySelector('.card')).transitionDuration,
+  running: document.getAnimations().length })`);
+await setWidth(1280);
+await navigate(BASE + '/');
+const motionDefault = await animState();
 await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
 await navigate(BASE + '/');
-report.reducedMotion = await evaluate(`({ matches: matchMedia('(prefers-reduced-motion: reduce)').matches,
-  scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
-  arrowTransition: getComputedStyle(document.querySelector('.arrow')).transitionDuration })`);
+report.reducedMotion = { default: motionDefault, reduce: await animState() };
 await send('Emulation.setEmulatedMedia', { features: [] });
 
 // ---- deep link + refresh
@@ -156,6 +218,8 @@ report.deepLink = { url: '/projects/tracerag/', firstLoad: first.status, afterRe
 
 writeFileSync(join(outDir, 'browser-report.json'), JSON.stringify(report, null, 2));
 console.log('keyboard visible focus on all stops:', report.keyboard.allVisibleFocus, '| skip link ->', afterSkip);
+console.log('scroll-spy:', JSON.stringify(report.scrollSpy));
+console.log('mobile menu:', JSON.stringify({ before: report.mobileMenu.beforeOpen, open: report.mobileMenu.afterOpen, escape: report.mobileMenu.afterEscape }));
 console.log('reduced motion:', JSON.stringify(report.reducedMotion));
 console.log('deep link:', JSON.stringify(report.deepLink));
 ws.close();

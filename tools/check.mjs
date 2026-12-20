@@ -107,14 +107,27 @@ for (const [file, src] of Object.entries(html)) {
     } catch (e) { err(file, `invalid JSON-LD: ${e.message}`); }
   }
 
-  // inline scripts other than JSON-LD (the site is meant to ship no JS)
-  const scripts = [...src.matchAll(/<script(?![^>]*application\/ld\+json)[^>]*>/g)];
-  if (scripts.length) warn.push(`${file}: ships ${scripts.length} script tag(s)`);
+  // scripts: only the one deferred enhancement script is allowed (no inline JS, no third-party JS)
+  for (const [tag] of src.matchAll(/<script(?![^>]*application\/ld\+json)[^>]*>/g)) {
+    const s2 = attr(tag, 'src') || '';
+    if (!/^\/assets\/js\/site\.js(\?|$)/.test(s2)) err(file, `unexpected script: ${tag}`);
+    else if (!/\sdefer[\s>]/.test(tag)) err(file, `site.js should be deferred: ${tag}`);
+    else if (!existsSync(join(root, s2.split('?')[0]))) err(file, `missing script ${s2}`);
+  }
+
+  // icon-only links need an accessible name
+  for (const [, inner, tag] of [...src.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/g)].map((m) => [m[0], m[2], m[1]])) {
+    const text = inner.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '').trim();
+    if (!text && !attr(tag, 'aria-label')) err(file, `link without an accessible name: ${tag}`);
+  }
 }
 
 // placeholder scan over every deployable text file
-const PLACEHOLDERS = /lorem|\bTODO\b|FIXME|example\.com|href="#"|\[FILL|\[CONFIRM|\bundefined\b|>null</i;
-const deployable = [...pages, 'sitemap.xml', 'robots.txt', 'assets/css/site.css', 'favicon.svg'];
+// (design/ holds the reference with its placeholders; it is excluded from deployment and from this scan)
+const PLACEHOLDERS = /lorem|\bTODO\b|FIXME|example\.com|href="#"|\[FILL|\[CONFIRM|\[EMAIL\]|\[CV_URL\]|\[LINKEDIN_URL\]|\[STATUS\]|\[YEAR\]|\[START\]|\[END\]|\[PROVIDER\]|\bundefined\b|>null</i;
+const deployable = [...pages, 'sitemap.xml', 'robots.txt', 'assets/css/site.css', 'assets/js/site.js', 'favicon.svg'];
+const ignore = readFileSync(join(root, '.vercelignore'), 'utf8').split('\n').map((l) => l.trim());
+for (const must of ['design/', 'tools/', 'content/', '*.md']) if (!ignore.includes(must)) err('.vercelignore', `should exclude ${must}`);
 for (const f of deployable) {
   const text = readFileSync(join(root, f), 'utf8');
   const lines = text.split('\n');
