@@ -48,7 +48,7 @@ export const hero = {
   kicker: 'BACKEND ENGINEERING / FULL-STACK',
   // h1 lines: solid, rose, outlined, outlined
   lines: [
-    { text: 'BACKEND', style: 'solid' },
+    { text: 'SOFTWARE', style: 'solid' },
     { text: 'SYSTEMS.', style: 'rose' },
     { text: 'BUILT TO', style: 'outline' },
     { text: 'BE RIGHT.', style: 'outline' },
@@ -56,7 +56,7 @@ export const hero = {
   // Intro with three rose bold phrases. Last sentence edited from the reference (AUDIT §6 D): retrieval is in progress.
   intro: [
     { text: 'I’m Stacy Gathigia Macharia, a software developer focused on ' },
-    { text: 'backend engineering', strong: true },
+    { text: 'full-stack engineering', strong: true },
     { text: ', ' },
     { text: 'AI integration', strong: true },
     { text: ' and ' },
@@ -179,7 +179,7 @@ export const footer = {
   blurb: 'Backend systems, full-stack applications and AI-powered tools, built to be correct and secure.',
   cta: {
     status: 'AVAILABLE FOR WORK',
-    title: 'Hiring a backend developer?',
+    title: 'Hiring a full-stack developer?',
     body: 'Let’s talk about what you’re building.',
     action: 'Start a conversation',
   },
