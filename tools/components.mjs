@@ -229,3 +229,152 @@ export function Hero(h) {
   </div>
 </section>`;
 }
+
+// ---------------------------------------------------------------- 01 about
+export function About(a) {
+  return Section(
+    'about',
+    `    ${SectionLabel('about')}
+    <div class="about-grid">
+      ${SectionHeading('about', a.heading)}
+      <div class="about-body">
+        ${a.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n        ')}
+        <p class="motto">${esc(a.motto)}</p>
+      </div>
+    </div>`,
+  );
+}
+
+// ---------------------------------------------------------------- 02 experience
+const bulletRuns = (b) => b.map((r) => (r.strong ? `<strong>${esc(r.text)}</strong>` : esc(r.text))).join('');
+
+export function ExperienceCard(r) {
+  const dates = r.start ? `<p class="date-chip"><span class="visually-hidden">Dates: </span>${esc(r.start)} — ${esc(r.end ?? '')}</p>` : '';
+  return `<article class="card cut exp-card">
+        <div class="exp-head">
+          ${dates}
+          <h3 class="h3">${esc(r.title)}</h3>
+          <p class="org">${esc(r.org)}</p>
+        </div>
+        <div class="exp-body">
+          <ul class="bullets">
+            ${r.bullets.map((b) => `<li>${bulletRuns(b)}</li>`).join('\n            ')}
+          </ul>
+          ${Chips(r.chips, `${r.org} technologies`, 'panel2')}
+        </div>
+      </article>`;
+}
+
+export function Experience(intro, roles) {
+  return Section(
+    'experience',
+    `    ${SectionLabel('experience')}
+    ${SectionHeading('experience', intro.heading)}
+    <div class="exp-list">
+      ${roles.map(ExperienceCard).join('\n      ')}
+    </div>`,
+    { cls: 'section-tight' },
+  );
+}
+
+// ---------------------------------------------------------------- 03 projects
+const flowFigure = (steps, label) =>
+  `<figure class="flow" aria-label="${esc(label)}">
+            ${steps
+              .map((s) =>
+                s.kind === 'pair'
+                  ? `<div class="flow-pair">${s.items.map((t) => `<div class="flow-box">${esc(t)}</div>`).join('')}</div>`
+                  : `<div class="flow-${s.kind}">${esc(s.text)}</div>`,
+              )
+              .join('\n            ')}
+          </figure>`;
+
+export function ProjectCard(p) {
+  const c = p.card;
+  const name = esc(c.title);
+  const meta = `<p class="proj-meta"><span class="ruby-text">${esc(c.category.toUpperCase())}</span><span class="muted" aria-hidden="true">·</span><span class="proj-status rose">${
+    c.pulse ? '<span class="dot dot-sm pulse" aria-hidden="true"></span>' : c.layout === 'wide' ? '<span aria-hidden="true">● </span>' : ''
+  }${esc(c.status.toUpperCase())}</span></p>`;
+  const buttons = [
+    p.repo
+      ? Button({ href: p.repo, label: 'GITHUB ↗', variant: 'primary', cls: 'btn-sm', external: true, srSuffix: `: ${c.title} source code` })
+      : '',
+    Button({ href: `/projects/${p.slug}/`, label: 'CASE STUDY', variant: 'plain', cls: 'btn-sm', srSuffix: `: ${p.name}` }),
+  ]
+    .filter(Boolean)
+    .join('\n            ');
+  const extra = [
+    c.flow ? flowFigure(c.flow, `${c.title} payment flow`) : '',
+    c.stats
+      ? `<dl class="stats">${c.stats.map((s) => `<div><dt class="visually-hidden">${esc(s.label)}</dt><dd><span class="stat-n">${esc(s.n)}</span><span class="stat-l" aria-hidden="true">${esc(s.label.toUpperCase())}</span></dd></div>`).join('')}</dl>`
+      : '',
+    c.done
+      ? `<div class="scope-mini">
+            <p><span class="scope-tag rose">✓ DONE&#160;&#160;</span>${esc(c.done)}</p>
+            <p class="muted"><span class="scope-tag ruby-text">○ NEXT&#160;&#160;</span>${esc(c.next)}</p>
+          </div>`
+      : '',
+  ].join('');
+  const titleCls = c.title.length > 12 ? 'proj-title proj-title-sm' : 'proj-title';
+
+  if (c.layout === 'wide') {
+    return `<article class="card cut proj-card proj-wide">
+        <div class="proj-wide-text">
+          ${meta}
+          <h3 class="${titleCls}">${name.toUpperCase()}</h3>
+          <p class="proj-desc proj-desc-lg">${esc(c.desc)}</p>
+          ${Chips(c.chips, `${c.title} stack`, 'bg')}
+          <p class="proj-actions">
+            ${buttons}
+          </p>
+        </div>
+        <div class="proj-slot">
+          ${flowFigure(c.arch, `${c.title} architecture`)}
+        </div>
+      </article>`;
+  }
+  return `<article class="card cut proj-card">
+        ${meta}
+        <h3 class="${titleCls}">${name.toUpperCase()}</h3>
+        <p class="proj-desc">${esc(c.desc)}</p>
+        ${c.chips.length ? Chips(c.chips, `${c.title} stack`, 'bg') : ''}
+        ${extra}
+        <p class="proj-actions proj-actions-end">
+            ${buttons}
+        </p>
+      </article>`;
+}
+
+export function Projects(intro, list) {
+  return Section(
+    'projects',
+    `    ${SectionLabel('projects')}
+    ${SectionHeading('projects', intro.heading)}
+    <div class="proj-grid">
+      ${list.map(ProjectCard).join('\n      ')}
+    </div>`,
+    { cls: 'section-tight' },
+  );
+}
+
+// ---------------------------------------------------------------- 04 expertise
+export function DomainCard(d, i) {
+  return `<article class="card cut accent-card domain-card">
+        <span class="icon-box">${icon[d.icon]()}</span>
+        <h3 class="h3 h3-sm">${esc(d.title)}</h3>
+        <p class="domain-desc">${esc(d.desc)}</p>
+        <p class="domain-no">DOMAIN / ${String(i + 1).padStart(2, '0')}</p>
+      </article>`;
+}
+
+export function Expertise(e) {
+  return Section(
+    'expertise',
+    `    ${SectionLabel('expertise')}
+    ${SectionHeading('expertise', e.heading)}
+    <p class="lead">${esc(e.lead)}</p>
+    <div class="card-grid">
+      ${e.domains.map(DomainCard).join('\n      ')}
+    </div>`,
+  );
+}

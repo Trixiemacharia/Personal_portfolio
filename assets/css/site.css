@@ -65,11 +65,8 @@
 }
 
 /* ------------------------------------------------------------------ base */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+/* No global border-box: the reference uses the default content-box sizing, so a 1240px max-width
+   excludes padding and a 44px box with a 1px border is 46px. Matching that keeps the layout identical. */
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -640,5 +637,376 @@ strong {
   gap: 8px;
 }
 .orbit-status dt {
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------------ sections */
+.section {
+  border-top: 1px solid var(--line);
+  padding: var(--section-y) var(--gutter);
+  scroll-margin-top: var(--header-h);
+}
+.section-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.section-tight .section-inner {
+  gap: 44px;
+}
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--rose);
+}
+.section-plus {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--rose);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex: none;
+}
+
+/* ------------------------------------------------------------------ cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.card:hover {
+  border-color: var(--ruby);
+}
+.accent-card {
+  position: relative;
+}
+.accent-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 56px;
+  height: 2px;
+  background: var(--rose);
+}
+.h3 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.h3-sm {
+  font-size: 24px;
+  line-height: 1.65;
+}
+.chips {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.chip {
+  border: 1px solid var(--line);
+  padding: 5px 11px;
+}
+.chips-bg .chip {
+  background: var(--bg);
+}
+.chips-panel2 .chip {
+  background: var(--panel2);
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 22px;
+  margin-top: 10px;
+}
+.icon-box {
+  width: 50px;
+  height: 50px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--rose);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ------------------------------------------------------------------ 01 about */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 56px;
+  align-items: start;
+}
+.about-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  font-size: 19px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.motto {
+  margin-top: 10px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--rose);
+}
+
+/* ------------------------------------------------------------------ 02 experience */
+.exp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 12px;
+}
+.exp-card {
+  padding: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px 52px;
+}
+.exp-head {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.exp-body {
+  flex: 2 1 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.date-chip {
+  align-self: flex-start;
+  border: 1px solid var(--rose);
+  color: var(--rose);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 5px 12px;
+  text-transform: uppercase;
+}
+.org {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ruby-text);
+  text-transform: uppercase;
+}
+.bullets {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 17px;
+  color: var(--muted);
+}
+.bullets strong {
+  color: var(--text);
+}
+
+/* ------------------------------------------------------------------ 03 projects */
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr));
+  gap: 22px;
+  margin-top: 12px;
+}
+.proj-card {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.proj-wide {
+  grid-column: 1 / -1;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 0;
+}
+.proj-wide-text {
+  padding: clamp(32px, 4vw, 52px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.proj-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.proj-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dot-sm {
+  width: 7px;
+  height: 7px;
+}
+.proj-title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.05;
+}
+.proj-wide .proj-title {
+  font-size: clamp(32px, 3.6vw, 48px);
+}
+.proj-title-sm {
+  font-size: 26px;
+  line-height: 1.2;
+}
+.proj-desc {
+  color: var(--muted);
+}
+.proj-desc-lg {
+  font-size: 18px;
+}
+.proj-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+.proj-actions-end {
+  margin-top: auto;
+  padding-top: 10px;
+}
+.proj-slot {
+  min-height: 340px;
+  background: var(--bg);
+  border-left: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px clamp(24px, 4vw, 52px);
+}
+.proj-slot .flow {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* mini flow diagram (PayKit; FinGuard architecture) */
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+.flow-in {
+  background: var(--panel2);
+  border: 1px solid var(--ruby);
+  padding: 8px 12px;
+}
+.flow-note {
+  padding-left: 13px;
+  color: var(--muted);
+}
+.flow-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+}
+.proj-slot .flow-box {
+  background: var(--panel);
+}
+.flow-dash {
+  border: 1px dashed var(--rose);
+  color: var(--rose);
+  padding: 8px 12px;
+}
+.flow-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 6px;
+}
+
+/* FaceGuard stats strip */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.stats > div {
+  flex: 1 1 90px;
+  background: var(--bg);
+  padding: 14px 16px;
+}
+.stats dd {
+  display: flex;
+  flex-direction: column;
+}
+.stat-n {
+  font-family: var(--display);
+  font-size: 24px;
+  color: var(--rose);
+  line-height: 1.2;
+}
+.stat-l {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+/* RAG done/next */
+.scope-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+}
+.scope-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+/* ------------------------------------------------------------------ 04 expertise */
+.domain-card {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.domain-desc {
+  font-size: 17px;
+  color: var(--muted);
+}
+.domain-no {
+  margin-top: auto;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
   color: var(--muted);
 }

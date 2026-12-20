@@ -1,69 +1,64 @@
 // @ts-check
-// Experience, reverse-chronological by start date. Source: CV (2026). Unknown fields are null and not rendered.
-// Confidentiality: client work is described at the level of architecture and responsibility only.
+// Experience, newest first. Dates from the CV (2026). Bullets are the approved reference copy.
+// AI Salon title chosen by Stacy (2026-12-19). Unknown dates are null and the date chip is hidden.
+// Confidentiality: client and DeepTrack work is described at the level of responsibility only.
 
 /**
  * @typedef {Object} Role
  * @property {string} id
  * @property {string} title
  * @property {string} org
- * @property {string | null} type      e.g. Freelance, Industrial attachment. null = unknown, not shown.
- * @property {string | null} start     Display string, e.g. "Sep 2026". null = unknown.
- * @property {string | null} end       "Present" or display string. null = unknown.
- * @property {string} location
- * @property {string[]} bullets        Verb + what + technology (+ outcome only if sourced).
- * @property {string | null} caseStudy Slug of a related case study.
+ * @property {string | null} start   null = unknown, chip hidden
+ * @property {string | null} end
+ * @property {{text: string, strong?: boolean}[][]} bullets   Each bullet is a list of runs.
+ * @property {string[]} chips
  */
 
 /** @type {Role[]} */
 export const experience = [
   {
     id: 'ai-salon',
-    title: 'Freelance Junior Full-Stack Developer & Technical Support',
-    org: 'AI Salon Kenya & business clients',
-    type: 'Freelance',
+    title: 'Freelance Full-Stack Developer & Technical Support',
+    org: 'AI Salon Kenya & Business Clients',
     start: 'Sep 2026',
     end: 'Present',
-    location: 'Nairobi, Kenya',
     bullets: [
-      'Build and maintain internal web applications for AI Salon Kenya staff, covering appointment scheduling and internal record tracking.',
-      'Build client-facing web applications for retail business clients, turning their commercial requirements into working features.',
-      'Develop and consume REST APIs that connect these applications to relational databases, inventory tools and external payment services.',
-      'Handle second- and third-line support: root-cause debugging of application incidents and fixing slow database queries.',
-      'Write system specifications and API guides, and support end users through user acceptance testing.',
+      [{ text: 'Built internal business applications, operational portals and retail client solutions.' }],
+      [{ text: 'REST API integrations and database-backed systems.' }],
+      [{ text: 'Git workflows, code reviews, UAT and documentation.' }],
+      [{ text: 'Troubleshooting and technical support for client teams.' }],
     ],
-    caseStudy: null,
+    chips: ['Django', 'React', 'SQL', 'Git'],
   },
   {
     id: 'deeptrack',
     title: 'Backend Developer',
     org: 'DeepTrack Inc',
-    type: null,
     start: 'Jul 2026',
     end: 'Sep 2026',
-    location: 'Nairobi, Kenya',
     bullets: [
-      'Migrated the backend of Sentinel, a compliance and identity-verification platform, to Convex, including schema design, custom queries and authenticated endpoints.',
-      'Traced and fixed the schema and type mismatches that were causing server build failures.',
-      'Implemented KYC, KYB and KYI verification logic and biometric liveness-data capture routines with the wider engineering team.',
-      'Applied data-protection controls to confidential identity records as they moved through processing pipelines.',
+      [
+        { text: 'Backend engineering on ' },
+        { text: 'Sentinel', strong: true },
+        { text: ', an enterprise compliance and identity-verification platform.' },
+      ],
+      [{ text: 'Designed the Convex schema and led the data migration.' }],
+      [{ text: 'Built authenticated endpoints for KYC, KYB and KYI verification workflows, including capture of biometric liveness data.' }],
+      [{ text: 'Data protection, debugging and secure handling of identity records.' }],
     ],
-    caseStudy: 'sentinel',
+    chips: ['Convex', 'REST APIs', 'KYC / KYB', 'Auth'],
   },
   {
     id: 'ampitech',
     title: 'Digital Research & Cyber Threat Data Attaché',
     org: 'Ampitech Solutions',
-    type: 'Industrial attachment',
     start: null,
     end: null,
-    location: 'Nairobi, Kenya',
     bullets: [
-      'Ran OSINT investigations to map attack surfaces and digital footprints.',
-      'Extracted and cleaned large log datasets in Python, normalising unstructured telemetry for analysis.',
-      'Wrote SQL queries to cross-reference records from several sources and surface entity relationships and anomalies.',
-      'Wrote up findings as structured reports and briefs for leadership.',
+      [{ text: 'OSINT investigations and threat research.' }],
+      [{ text: 'Data preprocessing in Python and analytics in SQL.' }],
+      [{ text: 'Operational security and technical reporting.' }],
     ],
-    caseStudy: null,
+    chips: ['OSINT', 'Python', 'SQL'],
   },
 ];

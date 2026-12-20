@@ -33,13 +33,36 @@
  * @property {{implemented: string[], inProgress: string[], planned: string[]} | null} scope
  * @property {string[]} next
  * @property {Shot[]} shots
+ * @property {Object} card               Home-page card (approved reference copy). See tools/components.mjs ProjectCard.
  */
+
+// Order of the cards on the home page (reference order).
+export const cardOrder = ['finguard', 'sentinel', 'paykit', 'faceguard', 'tracerag'];
 
 /** @type {Project[]} */
 export const projects = [
   // ---------------------------------------------------------------- FinGuard
   {
     slug: 'finguard',
+    card: {
+      title: 'FinGuard',
+      category: 'Fintech',
+      status: 'In development',
+      layout: 'wide',
+      desc: 'A digital wallet and finance platform: payment workflows on M-Pesa, onboarding and verification, risk-based screening, spending categorisation and an AI financial assistant.',
+      // MySQL, not PostgreSQL: fintech/settings.py uses django.db.backends.mysql (AUDIT §6 A).
+      chips: ['Django REST', 'React', 'MySQL', 'Celery · Redis', 'WebSockets', 'M-Pesa Daraja'],
+      // No screenshot yet: a flow diagram of the architecture in the README (repo da9f036) fills the picture slot.
+      arch: [
+        { kind: 'in', text: 'React + Vite client' },
+        { kind: 'note', text: '↓ JWT over /api/v1 · one-use WebSocket ticket' },
+        { kind: 'box', text: 'Django REST + Channels on Daphne' },
+        { kind: 'pair', items: ['MySQL · ledger', 'Redis · cache, channels, broker'] },
+        { kind: 'dash', text: 'celery · OTP emails, M-Pesa reconciliation' },
+        { kind: 'note', text: '↔ M-Pesa Daraja · STK Push and callbacks' },
+      ],
+      repoLabel: 'GitHub',
+    },
     name: 'FinGuard',
     summary:
       'A digital wallet with identity-checked onboarding, M-Pesa deposits, transaction risk scoring and a financial assistant that never invents figures.',
@@ -140,6 +163,14 @@ Content-Type: application/json
   // ---------------------------------------------------------------- Sentinel
   {
     slug: 'sentinel',
+    card: {
+      title: 'Sentinel',
+      category: 'Compliance',
+      status: 'Professional · DeepTrack',
+      layout: 'compact',
+      desc: 'An enterprise compliance and identity-verification platform, built as a team. My part was the Convex schema and migration, authenticated endpoints, and the KYC and KYB workflows.',
+      chips: ['Convex', 'REST', 'Identity verification'],
+    },
     name: 'Sentinel',
     summary:
       'Backend work on DeepTrack’s compliance and identity-verification platform: a migration to Convex, KYC/KYB/KYI verification logic and liveness-data capture.',
@@ -178,6 +209,18 @@ Content-Type: application/json
   // ---------------------------------------------------------------- TraceRAG
   {
     slug: 'tracerag',
+    card: {
+      title: 'Document-grounded RAG',
+      category: 'AI systems',
+      status: 'In development',
+      pulse: true,
+      layout: 'compact',
+      desc: 'Accurate retrieval over NIST and cybersecurity documentation, so that every answer can be traced back to a source passage.',
+      chips: [],
+      // Matches docs/CHECKLIST.md at ca5bc58 (AUDIT §6 B). Qwen 2.5 via Ollama is the stated plan (v2 brief §4.3).
+      done: 'Ingestion, cleaning and chunking, checked against the source documents',
+      next: 'Embeddings, hybrid retrieval and reranking, then grounded answers with Qwen 2.5 through Ollama and faithfulness evaluation',
+    },
     name: 'TraceRAG',
     summary:
       'A retrieval-augmented question-answering system over NIST and OWASP security guidance, built so that every answer can be traced to a page.',
@@ -254,6 +297,21 @@ Content-Type: application/json
   // ---------------------------------------------------------------- PayKit
   {
     slug: 'paykit',
+    card: {
+      title: 'PayKit',
+      category: 'Billing',
+      status: 'Personal project',
+      layout: 'compact',
+      desc: 'Multi-tenant subscription billing: M-Pesa STK Push and callbacks, plan lifecycle, retries in Celery, and dashboards for tenants and admins.',
+      chips: [],
+      // apps/payments/urls.py, apps/subscriptions/services.py, tasks/payment_tasks.py (max_retries=3), repo 60ec12a
+      flow: [
+        { kind: 'in', text: 'POST /api/payments/stk-push/' },
+        { kind: 'note', text: '↓ Daraja callback · record receipt' },
+        { kind: 'box', text: 'activate_subscription()' },
+        { kind: 'dash', text: 'celery · retry_failed_payment (max 3)' },
+      ],
+    },
     name: 'PayKit',
     summary:
       'A subscription-billing backend for Kenyan businesses: plans, M-Pesa STK Push, callback handling that keeps the raw payload, and scheduled retries and expiry.',
@@ -337,6 +395,21 @@ else:
   // ---------------------------------------------------------------- FaceGuard
   {
     slug: 'faceguard',
+    card: {
+      title: 'FaceGuard',
+      category: 'Security',
+      status: 'Personal project',
+      layout: 'compact',
+      // "zones with allow and deny rules, staff roles" replaces "zones with role-based access" (AUDIT §6 G).
+      desc: 'Face-recognition access control: DeepFace embeddings matched by cosine distance, zones with allow and deny rules, staff roles, and a live guard feed over WebSockets.',
+      chips: [],
+      // Backend/tests (repo d22c957): 31 + 21 + 21 + 18 test functions; users/models.py Role: Admin, Guard, Viewer.
+      stats: [
+        { n: '91', label: 'Pytest tests' },
+        { n: '18', label: 'Security tests' },
+        { n: '3', label: 'User roles' },
+      ],
+    },
     name: 'FaceGuard',
     summary:
       'Face-recognition access control with blink-based liveness checks, live guard dashboards over WebSockets, and alerting.',
@@ -373,7 +446,7 @@ else:
     challenges: [
       'Long live-recognition sessions can strain memory and make inference unstable. Moving inference out of the web process into a separate worker is the fix I’d make next.',
     ],
-    testing: ['91 pytest test functions across 12 test files. The README documents how to run them.'],
+    testing: ['91 pytest test functions across 4 test files: recognition (31), users (21), zones (21) and security (18). The README documents how to run them.'],
     scope: null,
     next: [],
     shots: [
