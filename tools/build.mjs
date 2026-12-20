@@ -16,6 +16,22 @@ const write = (rel, content) => {
   console.log('wrote', rel, content.length, 'bytes');
 };
 
+// JSON-LD Person (schema.org). Facts from content/site.mjs and content/education.mjs.
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  alternateName: site.shortName,
+  jobTitle: site.title,
+  url: site.origin + '/',
+  email: 'mailto:' + site.email,
+  image: site.origin + '/assets/og-image.png',
+  address: { '@type': 'PostalAddress', addressLocality: 'Nairobi', addressCountry: 'KE' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Egerton University' },
+  knowsAbout: ['Backend engineering', 'Django', 'REST APIs', 'M-Pesa Daraja', 'Identity verification', 'Retrieval-augmented generation'],
+  sameAs: [site.github, site.linkedin],
+};
+
 const cards = cardOrder.map((slug) => projects.find((p) => p.slug === slug));
 
 const homeSections = [
@@ -37,6 +53,7 @@ write(
     title: site.seo.title,
     description: site.seo.description,
     home: true,
+    jsonld: personLd,
     body: homeSections.join('\n'),
     footer: Banner(banner) + '\n' + Footer(footer, { home: true }),
   }),
@@ -68,3 +85,14 @@ write(
     noindex: true,
   }),
 );
+
+const today = new Date().toISOString().slice(0, 10);
+write(
+  'sitemap.xml',
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${['/', ...cards.map((p) => `/projects/${p.slug}/`)].map((u) => `  <url><loc>${site.origin}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+</urlset>
+`,
+);
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.origin}/sitemap.xml\n`);
