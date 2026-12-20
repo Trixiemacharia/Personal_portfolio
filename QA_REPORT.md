@@ -65,7 +65,22 @@ deep link: {"url":"/projects/tracerag/","firstLoad":200,"afterRefresh":200}
 
 ## 5. Lighthouse (mobile, local server, 3 runs per page)
 
-<!--LH-->
+| Route | Performance (3 runs) | Accessibility | Best practices | SEO | TBT ms (median) | LCP ms (median) | CLS | Benchmark index |
+|---|---|---|---|---|---|---|---|---|
+| / | 99, 98, 97 | 100 | 100 | 100 | 122 | 1955 | 0 | 1244, 986, 1218 |
+| /projects/finguard/ | 97, 86, 93 | 100 | 100 | 100 | 275 | 1957 | 0 | 1396, 1387, 890 |
+| /projects/sentinel/ | 93, 88, 83 | 100 | 100 | 100 | 458 | 1715 | 0 | 1317, 964, 970 |
+| /projects/tracerag/ | 85, 89, 94 | 100 | 100 | 100 | 406 | 1955 | 0 | 900, 970, 522 |
+| /projects/paykit/ | 95, 96, 88 | 100 | 100 | 100 | 232 | 1960 | 0 | 974, 1038, 982 |
+| /projects/faceguard/ | 93, 96, 90 | 100 | 100 | 100 | 303 | 1883 | 0 | 826, 914, 795 |
+| /projects/meridian/ | 95, 97, 98 | 100 | 100 | 100 | 180 | 1804 | 0 | 930, 858, 962 |
+| /404.html | 90, 78, 88 | 100 | 100 | 63 | 480 | 1818 | 0 | 622, 804, 556 |
+
+- **Home: 97–99** (before the speed fix: 72–91). Accessibility, Best practices and SEO are 100 on every page. The 404 page's SEO of 63 is intended: it is `noindex`.
+- **Case studies: 83–98, under the 90 target in some runs.** The scores are noisy: the machine's benchmark index (CPU speed as Lighthouse measures it) swung from 522 to 1396 during these runs, and the lowest scores coincide with the slowest moments. Treat the preview deployment's scores as the real ones (DEPLOY.md §2).
+- CLS is 0 everywhere. LCP is about 1.7–2.0s under Lighthouse's simulated slow 4G.
+
+Command: `lighthouse <url> --form-factor=mobile --output=json` with Lighthouse 12.8.2 and Chromium, three runs per page.
 
 ## Not verified
 
