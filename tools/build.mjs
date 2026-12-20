@@ -3,10 +3,11 @@
 // The output is committed, so Vercel serves it as a zero-config static site (no build step there).
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { site, hero, about, experienceIntro, projectsIntro, expertise } from '../content/site.mjs';
+import { site, hero, about, experienceIntro, projectsIntro, expertise, stack, educationIntro, services, contact } from '../content/site.mjs';
+import { education } from '../content/education.mjs';
 import { experience } from '../content/experience.mjs';
 import { projects, cardOrder } from '../content/projects.mjs';
-import { root, layout, Hero, About, Experience, Projects, Expertise } from './components.mjs';
+import { root, layout, Hero, About, Experience, Projects, Expertise, Stack, Education, Services, Contact } from './components.mjs';
 
 const write = (rel, content) => {
   const full = join(root, rel);
@@ -23,6 +24,10 @@ const homeSections = [
   Experience(experienceIntro, experience),
   Projects(projectsIntro, cards),
   Expertise(expertise),
+  Stack(stack),
+  Education(educationIntro, education),
+  Services(services),
+  Contact(contact),
 ];
 
 write(

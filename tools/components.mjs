@@ -378,3 +378,90 @@ export function Expertise(e) {
     </div>`,
   );
 }
+
+// ---------------------------------------------------------------- 05 stack
+/** Marquee: two identical runs scroll by half their width. Decorative, so aria-hidden; the list is given in text. */
+export const Marquee = (items, { cls = '', reverse = false } = {}) => {
+  const run = `<span class="marquee-run">${items.map((t) => `<span class="marquee-chip">${esc(t.toUpperCase())}</span>`).join('')}</span>`;
+  return `<div class="marquee-band${cls ? ' ' + cls : ''}" aria-hidden="true"><div class="marquee${reverse ? ' marquee-rev' : ''}">${run}${run}</div></div>`;
+};
+
+export function Stack(st) {
+  return Section(
+    'stack',
+    `<div class="wrap section-inner stack-head">
+    ${SectionLabel('stack')}
+    ${SectionHeading('stack', st.heading)}
+  </div>
+  ${Marquee(st.rowA, { cls: 'band-first' })}
+  ${Marquee(st.rowB, { cls: 'band-rose', reverse: true })}
+  <p class="wrap stack-list"><span class="visually-hidden">Technologies: </span>${[...st.rowA, ...st.rowB].map(esc).join(' · ')}</p>`,
+    { cls: 'section-bleed', bleed: true },
+  );
+}
+
+// ---------------------------------------------------------------- 06 education
+export const EducationCard = (e) =>
+  `<article class="card cut accent-card edu-card">
+        <p class="edu-type">${esc(e.type.toUpperCase())}${e.when ? ` · ${esc(e.when.toUpperCase())}` : ''}</p>
+        <h3 class="h3 h3-sm">${esc(e.name)}</h3>
+        <p class="muted">${esc(e.provider)}</p>
+      </article>`;
+
+export function Education(intro, list) {
+  return Section(
+    'education',
+    `    ${SectionLabel('education')}
+    ${SectionHeading('education', intro.heading)}
+    <div class="card-grid">
+      ${list.map(EducationCard).join('\n      ')}
+    </div>`,
+  );
+}
+
+// ---------------------------------------------------------------- 07 services
+export const ServiceRow = (title, i, base = '') =>
+  `<li><a class="service-row" href="${base}#contact"><span class="service-no">${String(i + 1).padStart(2, '0')}</span><span class="service-title">${esc(title)}</span><span class="service-arrow" aria-hidden="true">↗</span></a></li>`;
+
+export function Services(sv) {
+  return Section(
+    'services',
+    `    ${SectionLabel('services')}
+    ${SectionHeading('services', sv.heading)}
+    <p class="lead">${esc(sv.lead)}</p>
+    <ul class="service-grid">
+      ${sv.items.map((t, i) => ServiceRow(t, i)).join('\n      ')}
+    </ul>`,
+  );
+}
+
+// ---------------------------------------------------------------- 08 contact
+export const ChannelCard = ({ href, name, sub, iconSvg, tone, external }) =>
+  `<a class="card channel channel-${tone}" href="${esc(href)}"${external ? ' ' + extAttrs : ''}>
+        <span class="channel-top"><span class="channel-icon">${iconSvg}</span><span class="muted" aria-hidden="true">↗</span></span>
+        <span class="channel-name">${esc(name)}</span>
+        <span class="channel-sub">${esc(sub)}</span>${external ? NEW_TAB : ''}
+      </a>`;
+
+export function Contact(c) {
+  return Section(
+    'contact',
+    `    ${SectionLabel('contact')}
+    <div class="contact-grid">
+      ${SectionHeading('contact', c.heading)}
+      <div class="contact-body">
+        <p class="contact-text">${esc(c.availability)}</p>
+        <p class="btn-row">
+          ${Button({ href: `mailto:${site.email}`, label: 'SEND AN EMAIL ↗', variant: 'primary' })}
+          ${cvExists ? Button({ href: '', label: 'DOWNLOAD CV', variant: 'ghost-bl', attrs: cvAttrs(), srSuffix: ' (PDF)' }) : ''}
+        </p>
+      </div>
+    </div>
+    <div class="channel-grid">
+      ${ChannelCard({ href: site.github, name: 'GITHUB', sub: c.channels.github, iconSvg: icon.github(26), tone: 'text', external: true })}
+      ${ChannelCard({ href: site.linkedin, name: 'LINKEDIN', sub: c.channels.linkedin, iconSvg: icon.linkedin(26), tone: 'ruby', external: true })}
+      ${ChannelCard({ href: `mailto:${site.email}`, name: 'EMAIL', sub: site.email, iconSvg: icon.email(26), tone: 'rose', external: false })}
+    </div>`,
+    { cls: 'section-contact' },
+  );
+}

@@ -1,63 +1,21 @@
 // @ts-check
-// Education and training. Source: CV (2026); lab links verified against public GitHub repos.
+// Education and training. Source: CV (2026). Unknown years and providers are omitted, not guessed.
 
 /**
  * @typedef {Object} Training
  * @property {string} id
+ * @property {string} type        Label before the year, e.g. DEGREE.
+ * @property {string | null} when Year or status shown after the type. null = unknown, not shown.
  * @property {string} name
- * @property {string | null} provider
- * @property {string | null} status
- * @property {string | null} dates
- * @property {string} detail
- * @property {{label: string, href: string, note: string}[]} links
+ * @property {string} provider
  */
 
 /** @type {Training[]} */
 export const education = [
-  {
-    id: 'bsc',
-    name: 'BSc Computer Science',
-    provider: 'Egerton University, Kenya',
-    status: 'Completed',
-    dates: null,
-    detail:
-      'Coursework included data structures and algorithms, database systems, software design and testing, web development, and object-oriented analysis.',
-    links: [],
-  },
-  {
-    id: 'ai-salon-fellowship',
-    name: 'AI and Software Development Fellowship',
-    provider: 'AI Salon Accelerator',
-    status: null,
-    dates: 'Jun 2026 – Dec 2026',
-    detail:
-      'Full-stack system architecture, machine-learning integrations and AI developer tooling.',
-    links: [],
-  },
-  {
-    id: 'soc',
-    name: 'SOC Analyst Programme (Cybersecurity and Threat Detection)',
-    provider: null,
-    status: null,
-    dates: null,
-    detail:
-      'SQL injection testing with Burp Suite, DNS tunnelling analysis in Wireshark, SIEM log monitoring with Splunk, ELK and Wazuh, and secure coding practice. I write up the labs on GitHub:',
-    links: [
-      {
-        label: 'splunk-ssh-bruteforce-detection-lab',
-        href: 'https://github.com/Trixiemacharia/splunk-ssh-bruteforce-detection-lab',
-        note: 'Detecting simulated SSH brute-force activity in Splunk.',
-      },
-      {
-        label: 'linux-network-scan-detection',
-        href: 'https://github.com/Trixiemacharia/linux-network-scan-detection',
-        note: 'Investigating Nmap scans through UFW firewall logs.',
-      },
-      {
-        label: 'Icmp-traffic-analysis',
-        href: 'https://github.com/Trixiemacharia/Icmp-traffic-analysis',
-        note: 'ICMP analysis with tcpdump, Wireshark and Splunk.',
-      },
-    ],
-  },
+  // CV: "Completed a BSc in Computer Science"; graduation year not given.
+  { id: 'bsc', type: 'Degree', when: 'Completed', name: 'BSc Computer Science', provider: 'Egerton University, Kenya' },
+  // CV: "AI Salon Accelerator Fellowship (Jun 2026 – Dec 2026)".
+  { id: 'fellowship', type: 'Fellowship', when: '2026', name: 'AI & Software Development Fellowship', provider: 'AI Salon Accelerator' },
+  // CV: no provider or year given.
+  { id: 'soc', type: 'Training', when: null, name: 'SOC Analyst Programme', provider: 'Cybersecurity & threat detection' },
 ];
