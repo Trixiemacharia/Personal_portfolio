@@ -1,6 +1,7 @@
 // Progressive enhancement only: the page is complete without this file.
 // 1. Scroll progress line in the sticky header.
 // 2. Scroll-spy: highlights the nav item for the section in view.
+// 3. Mobile menu (under 960px): a real <button aria-expanded>, Escape closes it and returns focus.
 (function () {
   'use strict';
   var doc = document.documentElement;
@@ -26,6 +27,33 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
   updateProgress();
+
+  // ---- 3. mobile menu
+  var btn = header.querySelector('.menu-btn');
+  var nav = document.getElementById('primary-nav');
+  if (btn && nav) {
+    var setOpen = function (open, restoreFocus) {
+      header.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.querySelector('.menu-label').textContent = open ? 'CLOSE' : 'MENU';
+      if (!open && restoreFocus) btn.focus();
+    };
+    btn.addEventListener('click', function () {
+      setOpen(btn.getAttribute('aria-expanded') !== 'true', false);
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a')) setOpen(false, false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && header.classList.contains('is-open')) setOpen(false, true);
+    });
+    var mq = window.matchMedia('(min-width: 960px)');
+    var onMq = function () {
+      if (mq.matches) setOpen(false, false);
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onMq);
+    else if (mq.addListener) mq.addListener(onMq);
+  }
 
   // ---- 2. scroll-spy
   var links = Array.prototype.slice.call(document.querySelectorAll('.navlink[data-spy]'));

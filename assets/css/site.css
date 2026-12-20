@@ -1507,3 +1507,252 @@ strong {
   border-bottom: 0;
   padding-bottom: var(--section-y);
 }
+
+/* ------------------------------------------------------------------ responsive */
+@media (max-width: 1039px) {
+  /* the hero stacks: text first, orbit below and smaller */
+  .orbit {
+    max-width: 480px;
+  }
+}
+@media (max-width: 919px) {
+  .proj-slot {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    min-height: 0;
+  }
+  .case-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 899px) {
+  .orbit {
+    max-width: 420px;
+  }
+}
+
+/* Compact header below 960px: one row with a menu button; the nav opens as a full-width panel.
+   (The brief says 768px; between 768 and 959px the two-row sticky header would wrap to ~265px tall.) */
+@media (max-width: 959px) {
+  :root {
+    --header-h: 84px;
+  }
+  .header-inner {
+    padding: 14px var(--gutter);
+    gap: 0;
+  }
+  .header-row {
+    flex-wrap: nowrap;
+  }
+  .header-actions {
+    display: none;
+  }
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+  }
+  .nav {
+    margin: 14px 0 0;
+  }
+  .js .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    min-height: 44px;
+    padding: 0 14px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+  }
+  .js .menu-btn:hover {
+    border-color: var(--rose);
+  }
+  .menu-close,
+  .is-open .menu-open {
+    display: none;
+  }
+  .is-open .menu-close {
+    display: inline;
+  }
+  .menu-open svg,
+  .menu-close svg {
+    display: block;
+  }
+  .js .nav {
+    display: none;
+  }
+  .js .is-open .nav {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    max-height: calc(100vh - var(--header-h));
+    overflow-y: auto;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 12px var(--gutter) 24px;
+  }
+  .js .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    gap: 0;
+    font-size: 15px;
+  }
+  .js .nav-list .navlink {
+    border-radius: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 14px 4px;
+  }
+  .js .nav-extra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .brand {
+    min-width: 0;
+  }
+  .brand-name {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: 20px;
+    --section-y: 80px;
+  }
+  .hero-inner {
+    padding-top: 40px;
+    padding-bottom: 72px;
+  }
+  .hero-intro {
+    font-size: 18px;
+  }
+  .rule-label,
+  .kicker {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+  }
+  .orbit-badge {
+    width: 84px;
+    height: 84px;
+    font-size: 9px;
+  }
+  .orbit-status {
+    font-size: 10px;
+    padding: 10px 12px;
+  }
+  .section-label,
+  .case-h2 {
+    font-size: 13px;
+    letter-spacing: 0.16em;
+  }
+  .about-grid {
+    gap: 32px;
+  }
+  .about-body,
+  .contact-text {
+    font-size: 17px;
+  }
+  .lead {
+    font-size: 18px;
+  }
+  .exp-card,
+  .proj-card,
+  .domain-card,
+  .edu-card {
+    padding: 26px 22px;
+  }
+  .exp-head,
+  .exp-body {
+    flex-basis: 100%;
+  }
+  .h3 {
+    font-size: 22px;
+  }
+  .proj-wide-text {
+    padding: 28px 22px;
+  }
+  .proj-slot {
+    padding: 24px 18px;
+  }
+  .service-row {
+    padding: 20px 18px;
+    gap: 16px;
+  }
+  .service-title {
+    font-size: 18px;
+  }
+  .banner {
+    padding: 18px 0;
+  }
+  .banner-track {
+    font-size: 20px;
+  }
+  .case-hero {
+    padding-top: 48px;
+    padding-bottom: 56px;
+  }
+  .case-body {
+    padding-top: 48px;
+    gap: 56px;
+  }
+  .decision,
+  .scope-col {
+    padding: 22px 20px;
+  }
+}
+@media (max-width: 419px) {
+  :root {
+    --gutter: 16px;
+  }
+  .brand-name {
+    font-size: 15px;
+  }
+  .brand {
+    gap: 10px;
+  }
+  .btn {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .brand-tag {
+    letter-spacing: 0.08em;
+  }
+}
+
+/* ------------------------------------------------------------------ reduced motion: everything stops */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee,
+  .marquee-rev,
+  .spin,
+  .pulse {
+    animation: none;
+  }
+  .btn,
+  .pill,
+  .navlink,
+  .card,
+  .service-row,
+  .u,
+  .icon-btn,
+  .footer-cta-btn {
+    transition: none;
+  }
+}
