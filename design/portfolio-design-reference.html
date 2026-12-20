@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stacy Macharia — Portfolio (design reference)</title>
+<!-- VISUAL REFERENCE ONLY. Rebuild as components; do not ship this file as-is. -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{text-decoration:none;color:inherit}
+a:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+.grid-bg{background-image:linear-gradient(var(--gridline) 1px,transparent 1px),linear-gradient(90deg,var(--gridline) 1px,transparent 1px);background-size:64px 64px}
+.cut{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.cut-tr{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.cut-bl{clip-path:polygon(0 0,100% 0,100% 100%,14px 100%,0 calc(100% - 14px))}
+.outline{color:transparent;-webkit-text-stroke:1.5px var(--text)}
+.btn{transition:filter .2s ease,background-color .2s ease,border-color .2s ease}
+.btn:hover{filter:brightness(1.1)}
+.ghost:hover{border-color:var(--lime)}
+.navlink{transition:background-color .2s ease,color .2s ease}
+.navlink:hover{background-color:var(--panel2);color:var(--lime)}
+.card{transition:border-color .25s ease,transform .25s ease}
+.card:hover{border-color:var(--blue)}
+.row{transition:border-color .2s ease,background-color .2s ease}
+.row:hover{border-color:var(--lime);background-color:var(--panel)}
+.u{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .25s ease;padding-bottom:2px}
+.u:hover{background-size:100% 1px}
+.marquee{display:flex;width:max-content;animation:marquee 40s linear infinite}
+.marquee-rev{display:flex;width:max-content;animation:marquee 46s linear infinite reverse}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.spin{transform-origin:50% 50%;animation:spin 60s linear infinite}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--limeglow)}50%{box-shadow:0 0 0 6px transparent}}
+@media (prefers-reduced-motion: reduce){.marquee,.marquee-rev,.spin,.pulse{animation:none}.btn,.navlink,.card,.row,.u{transition:none}}
+</style>
+
+</head>
+<body>
+
+
+<div style="--bg: #0A0204; --panel: #13050A; --panel2: #1E0810; --line: #3A1019; --blue: #C81E3A; --bluesoft: rgba(200,30,58,0.22); --lime: #FF8A9B; --limeglow: rgba(255,138,155,0.35); --text: #F8E6E9; --muted: #C29AA2; --gridline: rgba(200,30,58,0.06); background: var(--bg); color: var(--text); font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.65; overflow: hidden">
+
+  <!-- ============ HEADER ============ -->
+  <header style="border-bottom: 1px solid var(--line)">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 18px 40px 0; display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+        <a href="#top" style="display: flex; align-items: center; gap: 14px">
+          <span style="width: 44px; height: 44px; border: 1px solid var(--lime); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--lime)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span>
+          <span style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-family: 'Michroma', sans-serif; font-size: 19px; letter-spacing: 0.02em; line-height: 1.1">STACY MACHARIA</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: var(--muted)">BACKEND · FULL-STACK · AI</span>
+          </span>
+        </a>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+          <span style="display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: var(--lime)"><span class="pulse" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: var(--lime)"></span>AVAILABLE FOR WORK</span>
+          <a class="btn ghost" href="[CV_URL]" style="display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px 10px 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em"><span style="width: 28px; height: 28px; border-radius: 50%; background: var(--panel2); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>CV / RESUME</a>
+          <a class="btn" href="#contact" style="display: flex; align-items: center; gap: 12px; background: var(--lime); color: #0A0E14; border-radius: 999px; padding: 10px 10px 10px 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; box-shadow: 0 0 28px var(--limeglow)">LET'S TALK<span style="width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,0.12); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        </div>
+      </div>
+      <nav aria-label="Primary" style="align-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; border: 1px solid var(--line); border-radius: 999px; padding: 5px; margin-bottom: 18px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em">
+        <a class="navlink" href="#about" style="padding: 10px 18px; border-radius: 999px">ABOUT</a>
+        <a class="navlink" href="#experience" style="padding: 10px 18px; border-radius: 999px">EXPERIENCE</a>
+        <a class="navlink" href="#projects" style="padding: 10px 18px; border-radius: 999px">PROJECTS</a>
+        <a class="navlink" href="#expertise" style="padding: 10px 18px; border-radius: 999px">EXPERTISE</a>
+        <a class="navlink" href="#stack" style="padding: 10px 18px; border-radius: 999px">STACK</a>
+        <a class="navlink" href="#education" style="padding: 10px 18px; border-radius: 999px">EDUCATION</a>
+        <a class="navlink" href="#services" style="padding: 10px 18px; border-radius: 999px">SERVICES</a>
+        <a class="navlink" href="#contact" style="padding: 10px 18px; border-radius: 999px">CONTACT</a>
+      </nav>
+    </div>
+    <div aria-hidden="true" style="height: 2px; width: 100%; background: linear-gradient(90deg, var(--lime), var(--blue) 70%, transparent)"></div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section id="top" class="grid-bg" style="position: relative">
+    <div aria-hidden="true" style="position: absolute; right: -120px; top: 40px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, var(--bluesoft), transparent 65%)"></div>
+    <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 56px 40px 96px; display: flex; flex-direction: column; gap: 34px">
+      <p style="margin: 0; display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.2em; color: var(--muted)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>SOFTWARE ENGINEERING / PORTFOLIO SM-01<span aria-hidden="true" style="flex: 1; height: 1px; background: var(--line); min-width: 40px"></span></p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 30px">
+          <p style="margin: 0; display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.2em; color: var(--lime)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>BACKEND ENGINEERING / FULL-STACK</p>
+          <h1 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: clamp(40px, 6.2vw, 92px); line-height: 1.02; letter-spacing: -0.02em">BACKEND<br><span style="color: var(--lime)">SYSTEMS.</span><br><span class="outline">BUILT TO</span><br><span class="outline">BE RIGHT.</span></h1>
+          <p style="margin: 0; max-width: 600px; font-size: 20px; line-height: 1.75; color: var(--muted)">I'm Stacy Gathigia Macharia, a software developer focused on <strong style="color: var(--lime)">backend engineering</strong>, <strong style="color: var(--lime)">AI integration</strong> and <strong style="color: var(--lime)">secure systems</strong>. I've built M-Pesa payment flows, identity verification for a compliance platform, and document-grounded retrieval for cybersecurity teams.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px">
+            <a class="btn cut-tr" href="#projects" style="display: flex; align-items: center; gap: 12px; background: var(--lime); color: #0A0E14; padding: 18px 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.12em">EXPLORE MY WORK <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="btn ghost cut-tr" href="[CV_URL]" style="display: flex; align-items: center; gap: 12px; border: 1px solid var(--blue); padding: 17px 25px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.12em"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>VIEW MY RESUME</a>
+            <a class="btn ghost cut-bl" href="#contact" style="display: flex; align-items: center; gap: 12px; border: 1px solid var(--blue); padding: 17px 25px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.12em">GET IN TOUCH <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <p style="margin: 0; display: flex; gap: 12px">
+            <a class="btn ghost" href="https://github.com/Trixiemacharia" aria-label="GitHub" style="width: 46px; height: 46px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.2-.3-3.8 1.4a13 13 0 0 0-7 0C6.4 1.3 5.2 1.6 5.2 1.6a4.8 4.8 0 0 0-.1 3.6A5.2 5.2 0 0 0 3.7 8.8c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.6V22"/></svg></a>
+            <a class="btn ghost" href="[LINKEDIN_URL]" aria-label="LinkedIn" style="width: 46px; height: 46px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--blue)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a class="btn ghost" href="mailto:[EMAIL]" aria-label="Email" style="width: 46px; height: 46px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></a>
+          </p>
+        </div>
+
+        <!-- Orbit globe -->
+        <div style="position: relative; width: 100%; max-width: 560px; justify-self: center">
+          <svg viewBox="0 0 560 560" role="img" aria-label="Decorative orbit graphic" style="display: block; width: 100%; height: auto">
+            <defs>
+              <radialGradient id="sphere" cx="42%" cy="38%" r="65%"><stop offset="0%" stop-color="#C81E3A" stop-opacity="0.75"/><stop offset="70%" stop-color="#C81E3A" stop-opacity="0.22"/><stop offset="100%" stop-color="#C81E3A" stop-opacity="0.05"/></radialGradient>
+            </defs>
+            <circle cx="280" cy="280" r="240" fill="none" stroke="#C81E3A" stroke-opacity="0.18"/>
+            <circle cx="280" cy="280" r="200" fill="none" stroke="#C81E3A" stroke-opacity="0.25" stroke-dasharray="2 6"/>
+            <circle cx="280" cy="280" r="150" fill="url(#sphere)" stroke="#C81E3A" stroke-opacity="0.8" stroke-width="1.5"/>
+            <g fill="none" stroke="#C81E3A" stroke-opacity="0.55">
+              <ellipse cx="280" cy="280" rx="150" ry="55"/>
+              <ellipse cx="280" cy="280" rx="150" ry="105"/>
+              <ellipse cx="280" cy="280" rx="55" ry="150"/>
+              <ellipse cx="280" cy="280" rx="105" ry="150"/>
+            </g>
+            <g class="spin">
+              <ellipse cx="280" cy="280" rx="255" ry="95" fill="none" stroke="#C81E3A" stroke-opacity="0.5" transform="rotate(-28 280 280)"/>
+              <ellipse cx="280" cy="280" rx="235" ry="120" fill="none" stroke="#C81E3A" stroke-opacity="0.35" transform="rotate(35 280 280)"/>
+              <circle cx="490" cy="150" r="6" fill="#FF8A9B"/>
+              <circle cx="95" cy="360" r="5" fill="#FF8A9B"/>
+              <circle cx="400" cy="470" r="4" fill="#FF8A9B"/>
+              <path d="M150 130 l14 18 M430 175 l18 -12 M140 420 l18 -12" stroke="#FF8A9B" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <path d="M262 262 l36 36 M298 262 l-36 36" stroke="#FF8A9B" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="280" cy="280" r="5" fill="#FF8A9B"/>
+          </svg>
+          <p style="position: absolute; right: 2%; top: 4%; margin: 0; width: 104px; height: 104px; border-radius: 50%; border: 1px solid var(--lime); background: var(--bg); display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; line-height: 1.5; color: var(--lime)">BACKEND /<br>AI /<br>SECURITY</p>
+          <dl style="position: absolute; right: 0; bottom: 2%; margin: 0; background: var(--bg); border: 1px solid var(--line); padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em">
+            <div style="display: flex; gap: 8px"><dt style="color: var(--muted)">STATUS /</dt><dd style="margin: 0; color: var(--lime)">OPEN TO ROLES</dd></div>
+            <div style="display: flex; gap: 8px"><dt style="color: var(--muted)">FOCUS /</dt><dd style="margin: 0">BACKEND SYSTEMS</dd></div>
+            <div style="display: flex; gap: 8px"><dt style="color: var(--muted)">BASE /</dt><dd style="margin: 0; color: var(--lime)">NAIROBI, EAT</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 01 ABOUT ============ -->
+  <section id="about" style="border-top: 1px solid var(--line); padding: 110px 40px">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+      <p style="margin: 0; display: flex; align-items: center; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.2em; color: var(--lime)"><span aria-hidden="true" style="width: 24px; height: 24px; border: 1px solid var(--lime); display: flex; align-items: center; justify-content: center; font-size: 14px">+</span>01 / ABOUT ME</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px; align-items: start">
+        <h2 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: clamp(36px, 4.6vw, 66px); line-height: 1.06; letter-spacing: -0.02em">SOFTWARE THAT <span style="color: var(--lime)">HAS TO WORK.</span></h2>
+        <div style="display: flex; flex-direction: column; gap: 22px; font-size: 19px; line-height: 1.8; color: var(--muted)">
+          <p style="margin: 0">I build backend systems and full-stack applications that solve practical business problems, combining API design, data modelling, secure architecture and AI integration.</p>
+          <p style="margin: 0">I've worked on payments, identity verification, compliance tooling, internal business systems and threat research. I'm comfortable from requirements through implementation, testing, debugging and support.</p>
+          <p style="margin: 0">I care about systems that are correct, secure and easy for the next engineer to maintain.</p>
+          <p style="margin: 10px 0 0; padding-top: 24px; border-top: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; color: var(--lime)">CORRECT FIRST. THEN FAST.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 EXPERIENCE ============ -->
+  <section id="experience" class="grid-bg" style="border-top: 1px solid var(--line); padding: 110px 40px">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
+      <p style="margin: 0; display: flex; align-items: center; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.2em; color: var(--lime)"><span aria-hidden="true" style="width: 24px; height: 24px; border: 1px solid var(--lime); display: flex; align-items: center; justify-content: center; font-size: 14px">+</span>02 / CAREER &amp; EXPERIENCE</p>
+      <h2 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: clamp(36px, 4.6vw, 66px); line-height: 1.06; letter-spacing: -0.02em">WHERE I'VE <span style="color: var(--lime)">SHIPPED.</span></h2>
+
+      <div style="display: flex; flex-direction: column; gap: 18px; margin-top: 12px">
+        <article class="card cut" style="background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); padding: 36px; display: flex; flex-wrap: wrap; gap: 22px 52px">
+          <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 10px">
+            <span style="align-self: flex-start; border: 1px solid var(--lime); color: var(--lime); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; padding: 5px 12px">[START] — [END]</span>
+            <h3 style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.25">Backend Developer</h3>
+            <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; color: var(--blue)">DEEPTRACK INC</p>
+          </div>
+          <div style="flex: 2 1 480px; display: flex; flex-direction: column; gap: 18px">
+            <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; color: var(--muted)">
+              <li>Backend engineering on <strong style="color: var(--text)">Sentinel</strong>, an enterprise compliance and identity-verification platform.</li>
+              <li>Designed the Convex schema and led the data migration.</li>
+              <li>Built authenticated endpoints for KYC, KYB and KYI verification workflows, including capture of biometric liveness data.</li>
+              <li>Data protection, debugging and secure handling of identity records.</li>
+            </ul>
+            <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600"><span style="background: var(--panel2); border: 1px solid var(--line); padding: 5px 11px">CONVEX</span><span style="background: var(--panel2); border: 1px solid var(--line); padding: 5px 11px">REST APIS</span><span style="background: var(--panel2); border: 1px solid var(--line); padding: 5px 11px">KYC / KYB</span><span style="background: var(--panel2); border: 1px solid var(--line); padding: 5px 11px">AUTH</span></p>
+          </div>
+        </article>
+
+        <article class="card cut" style="background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); padding: 36px; display: flex; flex-wrap: wrap; gap: 22px 52px">
+          <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 10px">
+            <span style="align-self: flex-start; border: 1px solid var(--lime); color: var(--lime); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; padding: 5px 12px">[START] — [END]</span>
+            <h3 style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.25">Full-Stack Developer (Freelance)</h3>
+            <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; color: var(--blue)">AI SALON KENYA &amp; BUSINESS CLIENTS</p>
+          </div>
+          <div style="flex: 2 1 480px; display: flex; flex-direction: column; gap: 18px">
+            <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; color: var(--muted)">
+              <li>Built internal business applications, operational portals and retail client solutions.</li>
+              <li>REST API integrations and database-backed systems.</li>
+              <li>Git workflows, code reviews, UAT and documentation.</li>
+              <li>Troubleshooting and technical support for client teams.</li>
+            </ul>
+            <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600"><span style="background: var(--panel2); border: 1px solid var(--line); padding: 5px 11px">DJANGO</span><span style="background: var(--panel2); border: 1px solid var(--line); padding: 5px 11px">REACT</span><span style="background: var(--panel2); border: 1px solid var(--line); padding: 5px 11px">SQL</span><span style="background: var(--panel2); border: 1px solid var(--line); padding: 5px 11px">GIT</span></p>
+          </div>
+        </article>
+
+        <article class="card cut" style="background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); padding: 36px; display: flex; flex-wrap: wrap; gap: 22px 52px">
+          <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 10px">
+            <span style="align-self: flex-start; border: 1px solid var(--lime); color: var(--lime); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; padding: 5px 12px">[START] — [END]</span>
+            <h3 style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.25">Digital Research &amp; Cyber Threat Data Attaché</h3>
+            <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; color: var(--blue)">AMPITECH SOLUTIONS</p>
+          </div>
+          <div style="flex: 2 1 480px; display: flex; flex-direction: column; gap: 18px">
+            <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; color: var(--muted)">
+              <li>OSINT investigations and threat research.</li>
+              <li>Data preprocessing in Python and analytics in SQL.</li>
+              <li>Operational security and technical reporting.</li>
+            </ul>
+            <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600"><span style="background: var(--panel2); border: 1px solid var(--line); padding: 5px 11px">OSINT</span><span style="background: var(--panel2); border: 1px solid var(--line); padding: 5px 11px">PYTHON</span><span style="background: var(--panel2); border: 1px solid var(--line); padding: 5px 11px">SQL</span></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 PROJECTS ============ -->
+  <section id="projects" style="border-top: 1px solid var(--line); padding: 110px 40px">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
+      <p style="margin: 0; display: flex; align-items: center; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.2em; color: var(--lime)"><span aria-hidden="true" style="width: 24px; height: 24px; border: 1px solid var(--lime); display: flex; align-items: center; justify-content: center; font-size: 14px">+</span>03 / PROJECTS &amp; PLATFORMS</p>
+      <h2 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: clamp(36px, 4.6vw, 66px); line-height: 1.06; letter-spacing: -0.02em">THINGS I'VE <span style="color: var(--lime)">BUILT.</span></h2>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr)); gap: 22px; margin-top: 12px">
+
+        <!-- FinGuard -->
+        <article class="card cut" style="grid-column: 1 / -1; background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr))">
+          <div style="padding: clamp(32px, 4vw, 52px); display: flex; flex-direction: column; gap: 18px">
+            <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em"><span style="color: var(--blue)">FINTECH</span><span style="color: var(--muted)">·</span><span style="color: var(--lime)">● [STATUS]</span></p>
+            <h3 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.05">FINGUARD</h3>
+            <p style="margin: 0; font-size: 18px; color: var(--muted)">A digital wallet and finance platform: payment workflows on M-Pesa, onboarding and verification, risk-based screening, spending categorisation and an AI financial assistant.</p>
+            <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600"><span style="background: var(--bg); border: 1px solid var(--line); padding: 5px 11px">DJANGO REST</span><span style="background: var(--bg); border: 1px solid var(--line); padding: 5px 11px">REACT</span><span style="background: var(--bg); border: 1px solid var(--line); padding: 5px 11px">POSTGRESQL</span><span style="background: var(--bg); border: 1px solid var(--line); padding: 5px 11px">CELERY · REDIS</span><span style="background: var(--bg); border: 1px solid var(--line); padding: 5px 11px">WEBSOCKETS</span><span style="background: var(--bg); border: 1px solid var(--line); padding: 5px 11px">M-PESA DARAJA</span></p>
+            <p style="margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 12px">
+              <a class="btn cut-tr" href="#" style="background: var(--lime); color: #0A0E14; padding: 13px 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em">VIEW PROJECT ↗</a>
+              <a class="btn ghost" href="#" style="border: 1px solid var(--blue); padding: 12px 19px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em">CASE STUDY</a>
+            </p>
+          </div>
+          <div data-picture-slot style="min-height: 340px; background: var(--bg); border-left: 1px solid var(--line); color: var(--muted); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px">FinGuard screenshot</div>
+        </article>
+
+        <!-- Sentinel -->
+        <article class="card cut" style="background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); padding: 40px; display: flex; flex-direction: column; gap: 16px">
+          <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em"><span style="color: var(--blue)">COMPLIANCE</span><span style="color: var(--muted)">·</span><span style="color: var(--lime)">PROFESSIONAL · DEEPTRACK</span></p>
+          <h3 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: 32px; line-height: 1.05">SENTINEL</h3>
+          <p style="margin: 0; color: var(--muted)">An enterprise compliance and identity-verification platform, built as a team. My part was the Convex schema and migration, authenticated endpoints, and the KYC and KYB workflows.</p>
+          <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600"><span style="background: var(--bg); border: 1px solid var(--line); padding: 5px 11px">CONVEX</span><span style="background: var(--bg); border: 1px solid var(--line); padding: 5px 11px">REST</span><span style="background: var(--bg); border: 1px solid var(--line); padding: 5px 11px">IDENTITY VERIFICATION</span></p>
+          <p style="margin: auto 0 0; padding-top: 10px"><a class="btn ghost" href="#" style="display: inline-block; border: 1px solid var(--blue); padding: 12px 19px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em">CASE STUDY</a></p>
+        </article>
+
+        <!-- PayKit -->
+        <article class="card cut" style="background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); padding: 40px; display: flex; flex-direction: column; gap: 16px">
+          <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em"><span style="color: var(--blue)">BILLING</span><span style="color: var(--muted)">·</span><span style="color: var(--lime)">PERSONAL PROJECT</span></p>
+          <h3 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: 32px; line-height: 1.05">PAYKIT</h3>
+          <p style="margin: 0; color: var(--muted)">Multi-tenant subscription billing: M-Pesa STK Push and callbacks, plan lifecycle, retries in Celery, and dashboards for tenants and admins.</p>
+          <figure style="margin: 0; display: flex; flex-direction: column; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">
+            <div style="background: var(--panel2); border: 1px solid var(--blue); padding: 8px 12px">POST /api/payments/stk-push/</div>
+            <div style="padding-left: 13px; color: var(--muted)">↓ Daraja callback · record receipt</div>
+            <div style="background: var(--bg); border: 1px solid var(--line); padding: 8px 12px">activate_subscription()</div>
+            <div style="border: 1px dashed var(--lime); color: var(--lime); padding: 8px 12px">celery · retry_failed_payment (max 3)</div>
+          </figure>
+          <p style="margin: auto 0 0; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 12px"><a class="btn cut-tr" href="https://github.com/Trixiemacharia/PayKit" style="background: var(--lime); color: #0A0E14; padding: 13px 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em">GITHUB ↗</a></p>
+        </article>
+
+        <!-- FaceGuard -->
+        <article class="card cut" style="background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); padding: 40px; display: flex; flex-direction: column; gap: 16px">
+          <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em"><span style="color: var(--blue)">SECURITY</span><span style="color: var(--muted)">·</span><span style="color: var(--lime)">PERSONAL PROJECT</span></p>
+          <h3 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: 32px; line-height: 1.05">FACEGUARD</h3>
+          <p style="margin: 0; color: var(--muted)">Face-recognition access control: DeepFace embeddings matched by cosine distance, zones with role-based access, and a live guard feed over WebSockets.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 1px; background: var(--line); border: 1px solid var(--line)">
+            <p style="flex: 1 1 90px; margin: 0; background: var(--bg); padding: 14px 16px; display: flex; flex-direction: column"><span style="font-family: 'Michroma', sans-serif; font-size: 24px; color: var(--lime); line-height: 1.2">91</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--muted)">PYTEST TESTS</span></p>
+            <p style="flex: 1 1 90px; margin: 0; background: var(--bg); padding: 14px 16px; display: flex; flex-direction: column"><span style="font-family: 'Michroma', sans-serif; font-size: 24px; color: var(--lime); line-height: 1.2">18</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--muted)">SECURITY TESTS</span></p>
+            <p style="flex: 1 1 90px; margin: 0; background: var(--bg); padding: 14px 16px; display: flex; flex-direction: column"><span style="font-family: 'Michroma', sans-serif; font-size: 24px; color: var(--lime); line-height: 1.2">3</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--muted)">USER ROLES</span></p>
+          </div>
+          <p style="margin: auto 0 0; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 12px"><a class="btn cut-tr" href="https://github.com/Trixiemacharia/FaceGuard" style="background: var(--lime); color: #0A0E14; padding: 13px 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em">GITHUB ↗</a></p>
+        </article>
+
+        <!-- RAG -->
+        <article class="card cut" style="background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); padding: 40px; display: flex; flex-direction: column; gap: 16px">
+          <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em"><span style="color: var(--blue)">AI SYSTEMS</span><span style="color: var(--muted)">·</span><span style="display: flex; align-items: center; gap: 6px; color: var(--lime)"><span class="pulse" aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: var(--lime)"></span>IN DEVELOPMENT</span></p>
+          <h3 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.2">DOCUMENT-GROUNDED RAG</h3>
+          <p style="margin: 0; color: var(--muted)">Accurate retrieval over NIST and cybersecurity documentation, so that every answer can be traced back to a source passage.</p>
+          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+            <p style="margin: 0"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--lime)">✓ DONE&#160;&#160;</span>Ingestion, cleaning, chunking, embeddings, retrieval and reranking, checked against the source documents</p>
+            <p style="margin: 0; color: var(--muted)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--blue)">○ NEXT&#160;&#160;</span>Qwen 2.5 through Ollama, grounded answers and faithfulness evaluation</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 EXPERTISE ============ -->
+  <section id="expertise" class="grid-bg" style="border-top: 1px solid var(--line); padding: 110px 40px">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+      <p style="margin: 0; display: flex; align-items: center; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.2em; color: var(--lime)"><span aria-hidden="true" style="width: 24px; height: 24px; border: 1px solid var(--lime); display: flex; align-items: center; justify-content: center; font-size: 14px">+</span>04 / ENGINEERING DOMAINS</p>
+      <h2 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: clamp(36px, 4.6vw, 66px); line-height: 1.06; letter-spacing: -0.02em">WHAT I BRING TO <span style="color: var(--lime)">A TEAM.</span></h2>
+      <p style="margin: 0; max-width: 720px; font-size: 20px; color: var(--muted)">From API design and data modelling to secure workflows and AI-powered retrieval.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 22px; margin-top: 10px">
+        <article class="card cut" style="position: relative; background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); padding: 32px; display: flex; flex-direction: column; gap: 18px"><span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 56px; height: 2px; background: var(--lime)"></span><span style="width: 50px; height: 50px; border: 1px solid var(--line); background: var(--bg); color: var(--lime); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><h3 style="margin: 0; font-size: 24px; font-weight: 700">Backend &amp; APIs</h3><p style="margin: 0; font-size: 17px; color: var(--muted)">REST APIs in Django and DRF, background jobs with Celery and Redis, WebSockets and JWT authentication.</p><p style="margin: auto 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--muted)">DOMAIN / 01</p></article>
+        <article class="card cut" style="position: relative; background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); padding: 32px; display: flex; flex-direction: column; gap: 18px"><span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 56px; height: 2px; background: var(--lime)"></span><span style="width: 50px; height: 50px; border: 1px solid var(--line); background: var(--bg); color: var(--lime); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><h3 style="margin: 0; font-size: 24px; font-weight: 700">Full-Stack Applications</h3><p style="margin: 0; font-size: 17px; color: var(--muted)">Business applications, operational portals and dashboards, with React frontends on top of Django backends.</p><p style="margin: auto 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--muted)">DOMAIN / 02</p></article>
+        <article class="card cut" style="position: relative; background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); padding: 32px; display: flex; flex-direction: column; gap: 18px"><span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 56px; height: 2px; background: var(--lime)"></span><span style="width: 50px; height: 50px; border: 1px solid var(--line); background: var(--bg); color: var(--lime); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><h3 style="margin: 0; font-size: 24px; font-weight: 700">Secure Systems</h3><p style="margin: 0; font-size: 17px; color: var(--muted)">Authentication and RBAC, KYC and KYB verification workflows, secure data handling and security testing.</p><p style="margin: auto 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--muted)">DOMAIN / 03</p></article>
+        <article class="card cut" style="position: relative; background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); padding: 32px; display: flex; flex-direction: column; gap: 18px"><span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 56px; height: 2px; background: var(--lime)"></span><span style="width: 50px; height: 50px; border: 1px solid var(--line); background: var(--bg); color: var(--lime); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="4"/></svg></span><h3 style="margin: 0; font-size: 24px; font-weight: 700">AI Integration</h3><p style="margin: 0; font-size: 17px; color: var(--muted)">Retrieval-augmented generation: document processing, chunking, embeddings, retrieval and reranking. Also face recognition with DeepFace.</p><p style="margin: auto 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--muted)">DOMAIN / 04</p></article>
+        <article class="card cut" style="position: relative; background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); padding: 32px; display: flex; flex-direction: column; gap: 18px"><span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 56px; height: 2px; background: var(--lime)"></span><span style="width: 50px; height: 50px; border: 1px solid var(--line); background: var(--bg); color: var(--lime); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><h3 style="margin: 0; font-size: 24px; font-weight: 700">Payments &amp; Fintech</h3><p style="margin: 0; font-size: 17px; color: var(--muted)">M-Pesa Daraja: STK Push, C2B callbacks, subscription billing and retrying failed payments.</p><p style="margin: auto 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--muted)">DOMAIN / 05</p></article>
+        <article class="card cut" style="position: relative; background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); padding: 32px; display: flex; flex-direction: column; gap: 18px"><span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 56px; height: 2px; background: var(--lime)"></span><span style="width: 50px; height: 50px; border: 1px solid var(--line); background: var(--bg); color: var(--lime); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11h6M11 8v6"/></svg></span><h3 style="margin: 0; font-size: 24px; font-weight: 700">Threat Research</h3><p style="margin: 0; font-size: 17px; color: var(--muted)">OSINT investigations, preprocessing data in Python, analytics in SQL and technical reporting.</p><p style="margin: auto 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--muted)">DOMAIN / 06</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 STACK ============ -->
+  <section id="stack" style="border-top: 1px solid var(--line); padding: 110px 0">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 0 40px 44px; display: flex; flex-direction: column; gap: 40px">
+      <p style="margin: 0; display: flex; align-items: center; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.2em; color: var(--lime)"><span aria-hidden="true" style="width: 24px; height: 24px; border: 1px solid var(--lime); display: flex; align-items: center; justify-content: center; font-size: 14px">+</span>05 / TECHNOLOGY STACK</p>
+      <h2 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: clamp(36px, 4.6vw, 66px); line-height: 1.06; letter-spacing: -0.02em">TOOLS I <span style="color: var(--lime)">BUILD WITH.</span></h2>
+    </div>
+    <div aria-hidden="true" style="overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; white-space: nowrap">
+      <div class="marquee" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; letter-spacing: 0.08em">
+        <span style="display: flex; gap: 14px; padding-right: 14px"><span style="border: 1px solid var(--line); padding: 10px 18px">PYTHON</span><span style="border: 1px solid var(--line); padding: 10px 18px">DJANGO</span><span style="border: 1px solid var(--line); padding: 10px 18px">DJANGO REST FRAMEWORK</span><span style="border: 1px solid var(--line); padding: 10px 18px">REACT</span><span style="border: 1px solid var(--line); padding: 10px 18px">JAVASCRIPT</span><span style="border: 1px solid var(--line); padding: 10px 18px">POSTGRESQL</span><span style="border: 1px solid var(--line); padding: 10px 18px">MYSQL</span><span style="border: 1px solid var(--line); padding: 10px 18px">CONVEX</span><span style="border: 1px solid var(--line); padding: 10px 18px">REDIS</span><span style="border: 1px solid var(--line); padding: 10px 18px">CELERY</span></span>
+        <span style="display: flex; gap: 14px; padding-right: 14px"><span style="border: 1px solid var(--line); padding: 10px 18px">PYTHON</span><span style="border: 1px solid var(--line); padding: 10px 18px">DJANGO</span><span style="border: 1px solid var(--line); padding: 10px 18px">DJANGO REST FRAMEWORK</span><span style="border: 1px solid var(--line); padding: 10px 18px">REACT</span><span style="border: 1px solid var(--line); padding: 10px 18px">JAVASCRIPT</span><span style="border: 1px solid var(--line); padding: 10px 18px">POSTGRESQL</span><span style="border: 1px solid var(--line); padding: 10px 18px">MYSQL</span><span style="border: 1px solid var(--line); padding: 10px 18px">CONVEX</span><span style="border: 1px solid var(--line); padding: 10px 18px">REDIS</span><span style="border: 1px solid var(--line); padding: 10px 18px">CELERY</span></span>
+      </div>
+    </div>
+    <div aria-hidden="true" style="overflow: hidden; border-bottom: 1px solid var(--line); padding: 22px 0; white-space: nowrap">
+      <div class="marquee-rev" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; color: var(--lime)">
+        <span style="display: flex; gap: 14px; padding-right: 14px"><span style="border: 1px solid var(--line); padding: 10px 18px">WEBSOCKETS</span><span style="border: 1px solid var(--line); padding: 10px 18px">JWT</span><span style="border: 1px solid var(--line); padding: 10px 18px">M-PESA DARAJA</span><span style="border: 1px solid var(--line); padding: 10px 18px">DEEPFACE</span><span style="border: 1px solid var(--line); padding: 10px 18px">RAG</span><span style="border: 1px solid var(--line); padding: 10px 18px">EMBEDDINGS</span><span style="border: 1px solid var(--line); padding: 10px 18px">PYTEST</span><span style="border: 1px solid var(--line); padding: 10px 18px">GIT</span><span style="border: 1px solid var(--line); padding: 10px 18px">LINUX</span><span style="border: 1px solid var(--line); padding: 10px 18px">POSTMAN</span><span style="border: 1px solid var(--line); padding: 10px 18px">VERCEL</span></span>
+        <span style="display: flex; gap: 14px; padding-right: 14px"><span style="border: 1px solid var(--line); padding: 10px 18px">WEBSOCKETS</span><span style="border: 1px solid var(--line); padding: 10px 18px">JWT</span><span style="border: 1px solid var(--line); padding: 10px 18px">M-PESA DARAJA</span><span style="border: 1px solid var(--line); padding: 10px 18px">DEEPFACE</span><span style="border: 1px solid var(--line); padding: 10px 18px">RAG</span><span style="border: 1px solid var(--line); padding: 10px 18px">EMBEDDINGS</span><span style="border: 1px solid var(--line); padding: 10px 18px">PYTEST</span><span style="border: 1px solid var(--line); padding: 10px 18px">GIT</span><span style="border: 1px solid var(--line); padding: 10px 18px">LINUX</span><span style="border: 1px solid var(--line); padding: 10px 18px">POSTMAN</span><span style="border: 1px solid var(--line); padding: 10px 18px">VERCEL</span></span>
+      </div>
+    </div>
+    <p style="max-width: 1240px; margin: 24px auto 0; padding: 0 40px; font-size: 15px; color: var(--muted)">Python · Django · Django REST Framework · React · JavaScript · PostgreSQL · MySQL · Convex · Redis · Celery · WebSockets · JWT · M-Pesa Daraja · DeepFace · RAG · Embeddings · pytest · Git · Linux · Postman · Vercel</p>
+  </section>
+
+  <!-- ============ 06 EDUCATION ============ -->
+  <section id="education" class="grid-bg" style="border-top: 1px solid var(--line); padding: 110px 40px">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+      <p style="margin: 0; display: flex; align-items: center; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.2em; color: var(--lime)"><span aria-hidden="true" style="width: 24px; height: 24px; border: 1px solid var(--lime); display: flex; align-items: center; justify-content: center; font-size: 14px">+</span>06 / EDUCATION &amp; TRAINING</p>
+      <h2 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: clamp(36px, 4.6vw, 66px); line-height: 1.06; letter-spacing: -0.02em">ALWAYS <span style="color: var(--lime)">LEARNING.</span></h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 22px; margin-top: 10px">
+        <article class="card cut" style="position: relative; background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); padding: 32px; display: flex; flex-direction: column; gap: 10px"><span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 56px; height: 2px; background: var(--lime)"></span><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--lime)">DEGREE · [YEAR]</p><h3 style="margin: 0; font-size: 24px; font-weight: 700">BSc Computer Science</h3><p style="margin: 0; color: var(--muted)">Egerton University, Kenya</p></article>
+        <article class="card cut" style="position: relative; background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); padding: 32px; display: flex; flex-direction: column; gap: 10px"><span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 56px; height: 2px; background: var(--lime)"></span><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--lime)">FELLOWSHIP · [YEAR]</p><h3 style="margin: 0; font-size: 24px; font-weight: 700">AI &amp; Software Development Fellowship</h3><p style="margin: 0; color: var(--muted)">AI Salon Accelerator</p></article>
+        <article class="card cut" style="position: relative; background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); padding: 32px; display: flex; flex-direction: column; gap: 10px"><span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 56px; height: 2px; background: var(--lime)"></span><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--lime)">TRAINING · [YEAR]</p><h3 style="margin: 0; font-size: 24px; font-weight: 700">SOC Analyst Programme</h3><p style="margin: 0; color: var(--muted)">Cybersecurity &amp; threat detection · [PROVIDER]</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 SERVICES ============ -->
+  <section id="services" style="border-top: 1px solid var(--line); padding: 110px 40px">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+      <p style="margin: 0; display: flex; align-items: center; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.2em; color: var(--lime)"><span aria-hidden="true" style="width: 24px; height: 24px; border: 1px solid var(--lime); display: flex; align-items: center; justify-content: center; font-size: 14px">+</span>07 / CAPABILITIES &amp; SERVICES</p>
+      <h2 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: clamp(36px, 4.6vw, 66px); line-height: 1.06; letter-spacing: -0.02em">HOW I CAN <span style="color: var(--lime)">HELP.</span></h2>
+      <p style="margin: 0; max-width: 720px; font-size: 20px; color: var(--muted)">For teams hiring and for clients on contract: practical engineering, delivered and documented.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 14px; margin-top: 10px">
+        <a class="row" href="#contact" style="display: flex; align-items: center; gap: 22px; border: 1px solid var(--line); padding: 26px 24px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: var(--lime)">01</span><span style="flex: 1; font-size: 21px; font-weight: 700">Backend &amp; API Engineering</span><span aria-hidden="true" style="color: var(--muted)">↗</span></a>
+        <a class="row" href="#contact" style="display: flex; align-items: center; gap: 22px; border: 1px solid var(--line); padding: 26px 24px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: var(--lime)">02</span><span style="flex: 1; font-size: 21px; font-weight: 700">Full-Stack Web Applications</span><span aria-hidden="true" style="color: var(--muted)">↗</span></a>
+        <a class="row" href="#contact" style="display: flex; align-items: center; gap: 22px; border: 1px solid var(--line); padding: 26px 24px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: var(--lime)">03</span><span style="flex: 1; font-size: 21px; font-weight: 700">M-Pesa Payment Integration</span><span aria-hidden="true" style="color: var(--muted)">↗</span></a>
+        <a class="row" href="#contact" style="display: flex; align-items: center; gap: 22px; border: 1px solid var(--line); padding: 26px 24px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: var(--lime)">04</span><span style="flex: 1; font-size: 21px; font-weight: 700">Identity Verification &amp; KYC Workflows</span><span aria-hidden="true" style="color: var(--muted)">↗</span></a>
+        <a class="row" href="#contact" style="display: flex; align-items: center; gap: 22px; border: 1px solid var(--line); padding: 26px 24px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: var(--lime)">05</span><span style="flex: 1; font-size: 21px; font-weight: 700">Database Design &amp; Migration</span><span aria-hidden="true" style="color: var(--muted)">↗</span></a>
+        <a class="row" href="#contact" style="display: flex; align-items: center; gap: 22px; border: 1px solid var(--line); padding: 26px 24px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: var(--lime)">06</span><span style="flex: 1; font-size: 21px; font-weight: 700">Authentication, RBAC &amp; Security Testing</span><span aria-hidden="true" style="color: var(--muted)">↗</span></a>
+        <a class="row" href="#contact" style="display: flex; align-items: center; gap: 22px; border: 1px solid var(--line); padding: 26px 24px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: var(--lime)">07</span><span style="flex: 1; font-size: 21px; font-weight: 700">AI Integration &amp; RAG Pipelines</span><span aria-hidden="true" style="color: var(--muted)">↗</span></a>
+        <a class="row" href="#contact" style="display: flex; align-items: center; gap: 22px; border: 1px solid var(--line); padding: 26px 24px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: var(--lime)">08</span><span style="flex: 1; font-size: 21px; font-weight: 700">Technical Support &amp; Documentation</span><span aria-hidden="true" style="color: var(--muted)">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08 CONTACT ============ -->
+  <section id="contact" class="grid-bg" style="border-top: 1px solid var(--line); padding: 110px 40px 90px">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+      <p style="margin: 0; display: flex; align-items: center; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.2em; color: var(--lime)"><span aria-hidden="true" style="width: 24px; height: 24px; border: 1px solid var(--lime); display: flex; align-items: center; justify-content: center; font-size: 14px">+</span>08 / LET'S CONNECT</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 48px; align-items: end">
+        <h2 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: clamp(36px, 4.6vw, 66px); line-height: 1.06; letter-spacing: -0.02em">GOT A SYSTEM THAT <span style="color: var(--lime)">HAS TO WORK?</span></h2>
+        <div style="display: flex; flex-direction: column; gap: 22px">
+          <p style="margin: 0; font-size: 19px; color: var(--muted)">I'm open to full-time roles, contract work and graduate programmes. I'm based in Nairobi (EAT) and work remotely or hybrid.</p>
+          <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 14px">
+            <a class="btn cut-tr" href="mailto:[EMAIL]" style="display: flex; align-items: center; gap: 12px; background: var(--lime); color: #0A0E14; padding: 18px 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.12em">SEND AN EMAIL ↗</a>
+            <a class="btn ghost cut-bl" href="[CV_URL]" style="border: 1px solid var(--blue); padding: 17px 25px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.12em">DOWNLOAD CV</a>
+          </p>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; margin-top: 10px">
+        <a class="card" href="https://github.com/Trixiemacharia" style="background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-bottom: 2px solid var(--text); padding: 28px; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between; align-items: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.2-.3-3.8 1.4a13 13 0 0 0-7 0C6.4 1.3 5.2 1.6 5.2 1.6a4.8 4.8 0 0 0-.1 3.6A5.2 5.2 0 0 0 3.7 8.8c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.6V22"/></svg><span aria-hidden="true" style="color: var(--muted)">↗</span></span><span style="margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.12em">GITHUB</span><span style="font-size: 15px; color: var(--muted)">Code, repositories and projects</span></a>
+        <a class="card" href="[LINKEDIN_URL]" style="background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-bottom: 2px solid var(--blue); padding: 28px; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between; align-items: center; color: var(--blue)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span aria-hidden="true" style="color: var(--muted)">↗</span></span><span style="margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.12em">LINKEDIN</span><span style="font-size: 15px; color: var(--muted)">Professional profile and network</span></a>
+        <a class="card" href="mailto:[EMAIL]" style="background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-bottom: 2px solid var(--lime); padding: 28px; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between; align-items: center; color: var(--lime)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span aria-hidden="true" style="color: var(--muted)">↗</span></span><span style="margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.12em">EMAIL</span><span style="font-size: 15px; color: var(--muted)">[EMAIL]</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE BANNER ============ -->
+  <div aria-hidden="true" style="background: var(--blue); color: #FFFFFF; overflow: hidden; padding: 24px 0; white-space: nowrap">
+    <div class="marquee" style="font-family: 'Michroma', sans-serif; font-size: 26px; letter-spacing: 0.02em">
+      <span style="display: flex; align-items: center; gap: 40px; padding-right: 40px"><span>CORRECT FIRST, THEN FAST</span><span style="color: var(--lime)">✳</span><span>SECURE BY DEFAULT</span><span style="color: var(--lime)">✳</span><span>BUILT TO BE MAINTAINED</span><span style="color: var(--lime)">✳</span></span>
+      <span style="display: flex; align-items: center; gap: 40px; padding-right: 40px"><span>CORRECT FIRST, THEN FAST</span><span style="color: var(--lime)">✳</span><span>SECURE BY DEFAULT</span><span style="color: var(--lime)">✳</span><span>BUILT TO BE MAINTAINED</span><span style="color: var(--lime)">✳</span></span>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="padding: 80px 40px 40px">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 44px">
+        <div style="display: flex; flex-direction: column; gap: 18px">
+          <span style="display: flex; align-items: center; gap: 14px"><span style="width: 44px; height: 44px; border: 1px solid var(--lime); display: flex; align-items: center; justify-content: center; color: var(--lime)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><span style="display: flex; flex-direction: column"><span style="font-family: 'Michroma', sans-serif; font-size: 17px">STACY MACHARIA</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: var(--muted)">SOFTWARE DEVELOPER</span></span></span>
+          <p style="margin: 0; font-size: 16px; color: var(--muted)">Backend systems, full-stack applications and AI-powered tools, built to be correct and secure.</p>
+          <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF8A9B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Nairobi, Kenya</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: var(--muted)">EXPLORE</p><a class="u" href="#about" style="align-self: flex-start; font-weight: 600">About</a><a class="u" href="#experience" style="align-self: flex-start; font-weight: 600">Experience</a><a class="u" href="#projects" style="align-self: flex-start; font-weight: 600">Projects</a><a class="u" href="#expertise" style="align-self: flex-start; font-weight: 600">Expertise</a><a class="u" href="#contact" style="align-self: flex-start; font-weight: 600">Contact</a></div>
+        <div style="display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: var(--muted)">CONNECT</p><a class="u" href="mailto:[EMAIL]" style="align-self: flex-start; font-weight: 600">[EMAIL] ↗</a><a class="u" href="https://github.com/Trixiemacharia" style="align-self: flex-start; font-weight: 600">GitHub ↗</a><a class="u" href="[LINKEDIN_URL]" style="align-self: flex-start; font-weight: 600">LinkedIn ↗</a><a class="u" href="[CV_URL]" style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: var(--lime)">DOWNLOAD CV ↗</a></div>
+        <div style="border: 1px solid var(--line); background: linear-gradient(145deg, var(--panel2), var(--panel)); padding: 26px; display: flex; flex-direction: column; gap: 14px">
+          <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--lime)"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: var(--lime)"></span>AVAILABLE FOR WORK</p>
+          <p style="margin: 0; font-family: 'Michroma', sans-serif; font-size: 20px; line-height: 1.25">Hiring a backend developer?</p>
+          <p style="margin: 0; font-size: 15px; color: var(--muted)">Let's talk about what you're building.</p>
+          <a class="btn ghost" href="mailto:[EMAIL]" style="display: flex; justify-content: space-between; border: 1px solid var(--lime); color: var(--lime); padding: 12px 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700">Start a conversation<span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 26px; border-top: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted)">
+        <span>© 2026 Stacy Gathigia Macharia. All rights reserved.</span>
+        <span>Built in Nairobi, Kenya.</span>
+        <a class="u" href="#top" style="color: var(--lime); font-weight: 700; letter-spacing: 0.1em">BACK TO TOP ↑</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

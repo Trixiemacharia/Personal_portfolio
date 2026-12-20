@@ -1,0 +1,16 @@
+{
+  "name": "portfolio-tools",
+  "private": true,
+  "type": "module",
+  "description": "Dev-only tooling. Lives in tools/ so the repo root stays a zero-config static site on Vercel.",
+  "scripts": {
+    "build": "node build.mjs",
+    "diagrams": "node render-diagrams.mjs",
+    "lint": "html-validate ../index.html ../404.html \"../projects/**/*.html\" && node check.mjs",
+    "check": "node check.mjs"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^11.4.0",
+    "html-validate": "^9.0.0"
+  }
+}

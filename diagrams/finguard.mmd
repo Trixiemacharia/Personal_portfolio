@@ -1,0 +1,20 @@
+flowchart LR
+  B["Browser<br/>React + Vite"]
+  subgraph DJ["Django on Daphne"]
+    API["DRF API<br/>wallets · payments · fraud<br/>insights · savings · assistant"]
+    WS["Channels<br/>WebSocket consumers"]
+  end
+  DB[("Relational<br/>database")]
+  R[("Redis<br/>cache · channel layer · broker")]
+  C["Celery worker + beat<br/>OTP email<br/>M-Pesa reconciliation<br/>scheduled savings<br/>identity image purge"]
+  D["M-Pesa Daraja"]
+  L["LLM provider<br/>(optional)"]
+  B -->|"REST /api/v1, JWT"| API
+  B <-->|"WebSocket, one-use ticket"| WS
+  API --> DB
+  API --> R
+  WS --- R
+  R --> C
+  API -->|"STK Push"| D
+  D -->|"callback"| API
+  API -.->|"redacted question,<br/>finished brief"| L

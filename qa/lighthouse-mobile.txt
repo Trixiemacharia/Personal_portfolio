@@ -1,0 +1,23 @@
+Lighthouse 12.8.2, mobile form factor (default throttling), local server http://127.0.0.1:8765, 2026-12-18T21:26:59Z
+route | run | performance | accessibility | best-practices | seo | LCP | CLS | TBT | benchmarkIndex
+/ | 1 | 100 | 100 | 100 | 100 | 1.5 s | 0 | 90 ms | 1344.5
+/ | 2 | 100 | 100 | 100 | 100 | 1.5 s | 0 | 70 ms | 1385
+/ | 3 | 98 | 100 | 100 | 100 | 1.5 s | 0 | 160 ms | 1038
+/projects/finguard/ | 1 | 100 | 100 | 100 | 100 | 1.5 s | 0 | 10 ms | 829.5
+/projects/finguard/ | 2 | 92 | 100 | 100 | 100 | 1.6 s | 0 | 340 ms | 741
+/projects/finguard/ | 3 | 100 | 100 | 100 | 100 | 1.6 s | 0 | 30 ms | 926
+/projects/sentinel/ | 1 | 100 | 100 | 100 | 100 | 1.4 s | 0 | 30 ms | 1298.5
+/projects/sentinel/ | 2 | 98 | 100 | 100 | 100 | 1.4 s | 0 | 180 ms | 1117.5
+/projects/sentinel/ | 3 | 86 | 100 | 100 | 100 | 1.5 s | 0 | 560 ms | 661
+/projects/tracerag/ | 1 | 100 | 100 | 100 | 100 | 1.6 s | 0 | 0 ms | 982
+/projects/tracerag/ | 2 | 100 | 100 | 100 | 100 | 1.5 s | 0 | 0 ms | 1318.5
+/projects/tracerag/ | 3 | 99 | 100 | 100 | 100 | 1.6 s | 0 | 70 ms | 1178.5
+/projects/paykit/ | 1 | 100 | 100 | 100 | 100 | 1.4 s | 0 | 0 ms | 1424
+/projects/paykit/ | 2 | 91 | 100 | 100 | 100 | 1.4 s | 0 | 380 ms | 545.5
+/projects/paykit/ | 3 | 100 | 100 | 100 | 100 | 1.5 s | 0 | 0 ms | 1397
+/projects/faceguard/ | 1 | 100 | 100 | 100 | 100 | 1.4 s | 0 | 0 ms | 1501
+/projects/faceguard/ | 2 | 100 | 100 | 100 | 100 | 1.4 s | 0 | 0 ms | 1351.5
+/projects/faceguard/ | 3 | 100 | 100 | 100 | 100 | 1.4 s | 0 | 40 ms | 886.5
+/404.html | 1 | 100 | 100 | 100 | 63 | 1.4 s | 0 | 0 ms | 1427.5
+/404.html | 2 | 96 | 100 | 100 | 63 | 1.4 s | 0 | 220 ms | 1369.5
+/404.html | 3 | 100 | 100 | 100 | 63 | 1.4 s | 0 | 60 ms | 1273

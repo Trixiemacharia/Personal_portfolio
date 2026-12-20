@@ -1,0 +1,530 @@
+{
+  "base": "http://127.0.0.1:8765",
+  "date": "2026-12-20T14:27:47.025Z",
+  "routes": {
+    "/": {
+      "status": 200,
+      "console": [],
+      "failedRequests": [],
+      "axe": {
+        "violations": [],
+        "passes": 38,
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "overflow360px": 0
+    },
+    "/projects/finguard/": {
+      "status": 200,
+      "console": [],
+      "failedRequests": [],
+      "axe": {
+        "violations": [],
+        "passes": 40,
+        "incomplete": [
+          "aria-prohibited-attr",
+          "color-contrast"
+        ]
+      },
+      "overflow360px": 0
+    },
+    "/projects/sentinel/": {
+      "status": 200,
+      "console": [],
+      "failedRequests": [],
+      "axe": {
+        "violations": [],
+        "passes": 33,
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "overflow360px": 0
+    },
+    "/projects/tracerag/": {
+      "status": 200,
+      "console": [],
+      "failedRequests": [],
+      "axe": {
+        "violations": [],
+        "passes": 40,
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "overflow360px": 0
+    },
+    "/projects/paykit/": {
+      "status": 200,
+      "console": [],
+      "failedRequests": [],
+      "axe": {
+        "violations": [],
+        "passes": 40,
+        "incomplete": [
+          "aria-prohibited-attr",
+          "color-contrast"
+        ]
+      },
+      "overflow360px": 0
+    },
+    "/projects/faceguard/": {
+      "status": 200,
+      "console": [],
+      "failedRequests": [],
+      "axe": {
+        "violations": [],
+        "passes": 36,
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "overflow360px": 0
+    },
+    "/projects/meridian/": {
+      "status": 200,
+      "console": [],
+      "failedRequests": [],
+      "axe": {
+        "violations": [],
+        "passes": 36,
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "overflow360px": 0
+    },
+    "/404.html": {
+      "status": 200,
+      "console": [],
+      "failedRequests": [],
+      "axe": {
+        "violations": [],
+        "passes": 33,
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "overflow360px": 0
+    }
+  },
+  "screenshots": [
+    {
+      "name": "home-360.jpg",
+      "width": 360,
+      "height": 17090
+    },
+    {
+      "name": "home-390.jpg",
+      "width": 390,
+      "height": 16278
+    },
+    {
+      "name": "home-768.jpg",
+      "width": 768,
+      "height": 14677
+    },
+    {
+      "name": "home-1024.jpg",
+      "width": 1024,
+      "height": 12833
+    },
+    {
+      "name": "home-1280.jpg",
+      "width": 1280,
+      "height": 10303
+    },
+    {
+      "name": "home-1440.jpg",
+      "width": 1440,
+      "height": 10371
+    },
+    {
+      "name": "finguard-390.jpg",
+      "width": 390,
+      "height": 10309
+    },
+    {
+      "name": "finguard-1440.jpg",
+      "width": 1440,
+      "height": 8405
+    },
+    {
+      "name": "meridian-1440.jpg",
+      "width": 1440,
+      "height": 6056
+    },
+    {
+      "name": "ref-390.jpg",
+      "width": 390,
+      "height": 19040
+    },
+    {
+      "name": "ref-1440.jpg",
+      "width": 1440,
+      "height": 9766
+    }
+  ],
+  "keyboard": {
+    "firstStops": [
+      {
+        "tag": "a",
+        "text": "Skip to content",
+        "href": "#main",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "STACY MACHARIA BACKEND · FULL-STACK · AI",
+        "href": "#top",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "CV / RESUME",
+        "href": "/Stacy-Gathigia-Macharia-CV.pdf",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "LET’S TALK",
+        "href": "#contact",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "ABOUT",
+        "href": "#about",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "EXPERIENCE",
+        "href": "#experience",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "PROJECTS",
+        "href": "#projects",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "EXPERTISE",
+        "href": "#expertise",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "STACK",
+        "href": "#stack",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "EDUCATION",
+        "href": "#education",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "SERVICES",
+        "href": "#services",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "CONTACT",
+        "href": "#contact",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "EXPLORE MY WORK",
+        "href": "#projects",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "VIEW MY RESUME (PDF)",
+        "href": "/Stacy-Gathigia-Macharia-CV.pdf",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "GET IN TOUCH",
+        "href": "#contact",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "GitHub (opens in a new tab)",
+        "href": "https://github.com/Trixiemacharia",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "LinkedIn (opens in a new tab)",
+        "href": "https://www.linkedin.com/in/stacy-macharia-3bb908412",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "Email stacymacharia08@gmail.com",
+        "href": "mailto:stacymacharia08@gmail.com",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "GITHUB ↗ : FinGuard source code (opens in a new tab)",
+        "href": "https://github.com/Trixiemacharia/https-github.com-Trixiemacharia-FinGuard",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "CASE STUDY : FinGuard",
+        "href": "/projects/finguard/",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "CASE STUDY : Sentinel",
+        "href": "/projects/sentinel/",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "GITHUB ↗ : PayKit source code (opens in a new tab)",
+        "href": "https://github.com/Trixiemacharia/PayKit",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "CASE STUDY : PayKit",
+        "href": "/projects/paykit/",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "GITHUB ↗ : FaceGuard source code (opens in a new tab)",
+        "href": "https://github.com/Trixiemacharia/FaceGuard",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "CASE STUDY : FaceGuard",
+        "href": "/projects/faceguard/",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "GITHUB ↗ : Document-grounded RAG source code (opens in a new",
+        "href": "https://github.com/Trixiemacharia/tracerag",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "CASE STUDY : TraceRAG",
+        "href": "/projects/tracerag/",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "GITHUB ↗ : Meridian source code (opens in a new tab)",
+        "href": "https://github.com/Trixiemacharia/Frontend-Corporate-Designs",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "CASE STUDY : Meridian",
+        "href": "/projects/meridian/",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "01 Backend & API Engineering ↗",
+        "href": "#contact",
+        "outline": true
+      }
+    ],
+    "allVisibleFocus": true,
+    "skipLinkMovesFocusTo": "main"
+  },
+  "reducedMotion": {
+    "default": {
+      "matches": false,
+      "scrollBehavior": "smooth",
+      "marquee": "marquee",
+      "marqueeRev": "marquee",
+      "banner": "marquee",
+      "orbit": "spin",
+      "pulse": "pulse",
+      "cardTransition": "0.25s, 0.25s",
+      "running": 5
+    },
+    "reduce": {
+      "matches": true,
+      "scrollBehavior": "auto",
+      "marquee": "none",
+      "marqueeRev": "none",
+      "banner": "none",
+      "orbit": "none",
+      "pulse": "none",
+      "cardTransition": "0s",
+      "running": 0
+    }
+  },
+  "deepLink": {
+    "url": "/projects/tracerag/",
+    "firstLoad": 200,
+    "afterRefresh": 200
+  },
+  "scrollSpy": {
+    "active": [
+      "PROJECTS"
+    ],
+    "ariaCurrent": "PROJECTS",
+    "progress": "0.2955",
+    "headerTop": 0
+  },
+  "anchors": {
+    "experience": {
+      "headerBottom": 160,
+      "sectionTop": 170,
+      "hiddenUnderHeader": false
+    },
+    "projects": {
+      "headerBottom": 160,
+      "sectionTop": 170,
+      "hiddenUnderHeader": false
+    },
+    "education": {
+      "headerBottom": 160,
+      "sectionTop": 170,
+      "hiddenUnderHeader": false
+    },
+    "contact": {
+      "headerBottom": 160,
+      "sectionTop": 170,
+      "hiddenUnderHeader": false
+    }
+  },
+  "navClicks": {
+    "experience": {
+      "headerBottom": 160,
+      "sectionTop": 170,
+      "off": 10
+    },
+    "education": {
+      "headerBottom": 160,
+      "sectionTop": 170,
+      "off": 10
+    },
+    "contact": {
+      "headerBottom": 160,
+      "sectionTop": 170,
+      "off": 9
+    }
+  },
+  "mobileMenu": {
+    "firstStops": [
+      {
+        "tag": "a",
+        "text": "Skip to content",
+        "href": "#main",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "STACY MACHARIA BACKEND · FULL-STACK · AI",
+        "href": "#top",
+        "outline": true
+      },
+      {
+        "tag": "button",
+        "text": "MENU",
+        "href": null,
+        "outline": true
+      }
+    ],
+    "beforeOpen": {
+      "expanded": "false",
+      "navVisible": false,
+      "focus": "menu-btn"
+    },
+    "afterOpen": {
+      "expanded": "true",
+      "navVisible": true,
+      "focus": "menu-btn"
+    },
+    "stopsInsideMenu": [
+      {
+        "tag": "a",
+        "text": "ABOUT",
+        "href": "#about",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "EXPERIENCE",
+        "href": "#experience",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "PROJECTS",
+        "href": "#projects",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "EXPERTISE",
+        "href": "#expertise",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "STACK",
+        "href": "#stack",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "EDUCATION",
+        "href": "#education",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "SERVICES",
+        "href": "#services",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "CONTACT",
+        "href": "#contact",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "CV / RESUME",
+        "href": "/Stacy-Gathigia-Macharia-CV.pdf",
+        "outline": true
+      },
+      {
+        "tag": "a",
+        "text": "LET’S TALK",
+        "href": "#contact",
+        "outline": true
+      }
+    ],
+    "afterEscape": {
+      "expanded": "false",
+      "navVisible": false,
+      "focus": "menu-btn"
+    }
+  }
+}

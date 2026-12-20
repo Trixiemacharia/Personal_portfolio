@@ -1,1 +1,6 @@
 .vercel
+tools/node_modules/
+tools/.vendor/
+
+# Original screenshots with browser chrome; only the cropped WebP/AVIF are published.
+assets/img/projects/*.png
