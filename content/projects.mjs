@@ -37,7 +37,7 @@
  */
 
 // Order of the cards on the home page (reference order).
-export const cardOrder = ['finguard', 'sentinel', 'paykit', 'faceguard', 'tracerag'];
+export const cardOrder = ['finguard', 'sentinel', 'paykit', 'faceguard', 'tracerag', 'meridian'];
 
 /** @type {Project[]} */
 export const projects = [
@@ -52,7 +52,13 @@ export const projects = [
       desc: 'A digital wallet and finance platform: payment workflows on M-Pesa, onboarding and verification, risk-based screening, spending categorisation and an AI financial assistant.',
       // MySQL, not PostgreSQL: fintech/settings.py uses django.db.backends.mysql (AUDIT §6 A).
       chips: ['Django REST', 'React', 'MySQL', 'Celery · Redis', 'WebSockets', 'M-Pesa Daraja'],
-      // No screenshot yet: a flow diagram of the architecture in the README (repo da9f036) fills the picture slot.
+      // Picture slot: Stacy's screenshot of the overview (Dec 2026, browser chrome cropped). The arch flow is the fallback.
+      shot: {
+        base: '/assets/img/projects/finguard-overview',
+        width: 1200,
+        height: 645,
+        alt: 'FinGuard overview for a demo user: a wallet balance of KSh 42,000.00, a security check panel and a list of recent transfers with masked names.',
+      },
       arch: [
         { kind: 'in', text: 'React + Vite client' },
         { kind: 'note', text: '↓ JWT over /api/v1 · one-use WebSocket ticket' },
@@ -157,7 +163,43 @@ Content-Type: application/json
       ],
     },
     next: [],
-    shots: [],
+    shots: [
+      {
+        base: '/assets/img/projects/finguard-landing',
+        width: 1200,
+        height: 645,
+        alt: 'FinGuard landing section headed “A wallet that works harder for you”, with six feature cards: financial management, financial assistant, digital payments, savings goals, financial intelligence and account security.',
+        caption: 'The landing page’s feature overview.',
+      },
+      {
+        base: '/assets/img/projects/finguard-overview',
+        width: 1200,
+        height: 645,
+        alt: 'FinGuard overview for a demo user: a wallet balance of KSh 42,000.00, a security check panel and a list of recent transfers with masked names.',
+        caption: 'Overview: balance, security status and recent activity, with demo data.',
+      },
+      {
+        base: '/assets/img/projects/finguard-insights',
+        width: 1200,
+        height: 645,
+        alt: 'FinGuard Financial Insights page for the last 30 days: totals for income, expenses, net cash flow and transactions, an income-versus-expenses bar chart and a net cash flow trend line.',
+        caption: 'Insights over a reporting period, with demo data.',
+      },
+      {
+        base: '/assets/img/projects/finguard-savings',
+        width: 1200,
+        height: 645,
+        alt: 'FinGuard Savings page: total savings balance, available wallet balance, active goals, a “Phone upgrade” goal card with progress, and an empty automatic-savings section.',
+        caption: 'Savings goals and automatic savings rules.',
+      },
+      {
+        base: '/assets/img/projects/finguard-assistant',
+        width: 1200,
+        height: 645,
+        alt: 'FinGuard AI assistant answering “Can I afford a 30,000 phone?”: a three-step plan marked completed, a “Not affordable” verdict, and a numbered explanation of the calculation.',
+        caption: 'The assistant shows its plan and its working; the figures come from the wallet’s own records.',
+      },
+    ],
   },
 
   // ---------------------------------------------------------------- Sentinel
@@ -456,6 +498,106 @@ else:
         height: 542,
         alt: 'FaceGuard verification screen with an access-token field, a camera preview with a face guide, and Start camera, Verify face and Stop buttons.',
         caption: 'The verification screen before the camera starts.',
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------- Meridian
+  // Source: github.com/Trixiemacharia/Frontend-Corporate-Designs (b844bd0, Nov 2026): README, package.json,
+  // src/lib/validation.ts, src/pages/Onboarding.tsx, src/lib/agent.ts, server.mjs, scripts/agent-smoke.mjs.
+  // Screenshots: Stacy, Dec 2026, browser chrome cropped.
+  {
+    slug: 'meridian',
+    card: {
+      title: 'Meridian',
+      category: 'Frontend',
+      status: 'Prototype',
+      layout: 'wide',
+      desc: 'An enterprise workspace prototype in React and TypeScript: a landing page, a five-step onboarding flow with validation at every step, and a workspace copilot that answers from seeded records with allowlisted tools and falls back to offline rules when no model is available.',
+      chips: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion', 'React Router'],
+      shot: {
+        base: '/assets/img/projects/meridian-hero',
+        width: 1200,
+        height: 647,
+        alt: 'Meridian landing page: the headline “Intelligent Systems. Better Business.”, Get Started and Explore Platform buttons, and a photo of office towers with sample-data cards.',
+      },
+      repoLabel: 'GitHub',
+    },
+    name: 'Meridian',
+    summary:
+      'An enterprise workspace prototype: landing page, validated five-step onboarding and a copilot grounded in seeded records.',
+    status: 'Prototype',
+    kind: 'Personal',
+    featured: false,
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion', 'React Router', 'Node.js'],
+    repo: 'https://github.com/Trixiemacharia/Frontend-Corporate-Designs',
+    demo: null,
+    metaDescription:
+      'Meridian case study: a React and TypeScript enterprise workspace prototype with validated multi-step onboarding and a copilot that uses allowlisted tools over seeded records.',
+    notice: null,
+    context: [
+      'Meridian is a prototype of an enterprise operations product. Visitors land on a marketing page, create a workspace through a five-step onboarding flow, and arrive in a workspace where a copilot answers questions about site budgets.',
+      'It is a frontend prototype: no real account is created, and the workspace runs on seeded site records rather than a live backend.',
+    ],
+    role: ['Personal project, built solo: design, React and TypeScript frontend, and the small Node server for the optional model endpoint.'],
+    diagram: null,
+    diagramText: null,
+    decisions: [
+      {
+        title: 'Validate each onboarding step before moving on',
+        body: 'The five steps are account, organisation, role, workspace preferences and confirmation. Each step has its own validation rules with a plain message per field, such as a password of at least 10 characters with a letter and a number, or an optional website that must parse as a URL.',
+        tradeoff: 'Progress is saved in the browser so a refresh does not lose it, but the password fields are stripped before saving.',
+      },
+      {
+        title: 'Let the copilot run only allowlisted tools',
+        body: 'The copilot shows a local intent plan straight away. An optional model may refine the intent, but only validated intent and tool names are accepted, and the browser runs deterministic tools over the seeded records to produce the answer, the citations and any draft messages.',
+        tradeoff: 'If the model is unavailable, times out, returns invalid JSON or is rate limited, the deterministic classifier carries on and the panel labels the answer “Offline fallback”.',
+      },
+      {
+        title: 'Keep the model key on the server',
+        body: 'The API key is read only by a small Node server, never by the Vite client bundle, and provider requests time out after nine seconds. Without a key, the copilot runs entirely offline.',
+      },
+    ],
+    excerpt: null,
+    challenges: [],
+    testing: ['A smoke script runs 10 offline intent and execution scenarios against the copilot, including comparisons, drafts, follow-ups and an out-of-scope question.'],
+    scope: null,
+    next: [],
+    shots: [
+      {
+        base: '/assets/img/projects/meridian-hero',
+        width: 1200,
+        height: 647,
+        alt: 'Meridian landing page: the headline “Intelligent Systems. Better Business.”, Get Started and Explore Platform buttons, and a photo of office towers with sample-data cards.',
+        caption: 'The landing page.',
+      },
+      {
+        base: '/assets/img/projects/meridian-capabilities',
+        width: 1200,
+        height: 647,
+        alt: 'Meridian capabilities: four cards for enterprise operations, workforce management, business intelligence, and security and compliance, above a “Why choose us” section.',
+        caption: 'Capabilities and the “Why choose us” section.',
+      },
+      {
+        base: '/assets/img/projects/meridian-account',
+        width: 1200,
+        height: 718,
+        alt: 'Meridian onboarding, step 1 of 5: a “Create your account” form with full name, work email, password and confirm password, beside a step list.',
+        caption: 'Onboarding step 1: account details.',
+      },
+      {
+        base: '/assets/img/projects/meridian-role',
+        width: 1200,
+        height: 647,
+        alt: 'Meridian onboarding, step 3 of 5: “Your role” with six options (Executive, Administrator, Operations, Finance, Human Resources, Other) and Back and Continue buttons.',
+        caption: 'Onboarding step 3: choosing a role.',
+      },
+      {
+        base: '/assets/img/projects/meridian-ready',
+        width: 1200,
+        height: 647,
+        alt: 'Meridian onboarding complete: all five steps ticked and a confirmation card saying the workspace is ready.',
+        caption: 'Confirmation: a prototype, so no real account is created.',
       },
     ],
   },

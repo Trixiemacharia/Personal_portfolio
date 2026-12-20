@@ -2,9 +2,30 @@
 // 1. Scroll progress line in the sticky header.
 // 2. Scroll-spy: highlights the nav item for the section in view.
 // 3. Mobile menu (under 960px): a real <button aria-expanded>, Escape closes it and returns focus.
+// 4. Anchor landings: sections use content-visibility (estimated heights until rendered), so render
+//    them for real before the browser scrolls to a #fragment.
 (function () {
   'use strict';
   var doc = document.documentElement;
+
+  // ---- 4. anchor landings
+  function renderAll() {
+    doc.classList.add('cv-off');
+  }
+  if (location.hash.length > 1) {
+    renderAll();
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
+  // Capture phase: runs before the link's default scroll.
+  document.addEventListener(
+    'click',
+    function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="#"]');
+      if (a && a.pathname === location.pathname && a.hash.length > 1) renderAll();
+    },
+    true,
+  );
 
   var header = document.getElementById('site-header');
   if (!header) return;

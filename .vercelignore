@@ -7,3 +7,6 @@ Dockerfile
 .dockerignore
 qa/
 design/
+
+# Original screenshots with browser chrome; only the cropped WebP/AVIF are published.
+assets/img/projects/*.png

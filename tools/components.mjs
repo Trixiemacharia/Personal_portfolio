@@ -329,8 +329,8 @@ export function ProjectCard(p) {
             ${buttons}
           </p>
         </div>
-        <div class="proj-slot">
-          ${flowFigure(c.arch, `${c.title} architecture`)}
+        <div class="proj-slot${c.shot ? ' proj-slot-shot' : ''}">
+          ${c.shot ? cardShot(c.shot) : flowFigure(c.arch, `${c.title} architecture`)}
         </div>
       </article>`;
   }
@@ -344,6 +344,16 @@ export function ProjectCard(p) {
             ${buttons}
         </p>
       </article>`;
+}
+
+// Screenshot in a wide card's picture slot: same AVIF/WebP set as the case-study gallery.
+function cardShot(s) {
+  const set = (fmt) => `${s.base}-800.${fmt} 800w, ${s.base}-1200.${fmt} 1200w`;
+  return `<picture>
+            <source type="image/avif" srcset="${set('avif')}" sizes="(min-width: 1240px) 610px, (min-width: 920px) 50vw, 100vw">
+            <source type="image/webp" srcset="${set('webp')}" sizes="(min-width: 1240px) 610px, (min-width: 920px) 50vw, 100vw">
+            <img src="${s.base}-800.webp" width="${s.width}" height="${s.height}" alt="${esc(s.alt)}" loading="lazy" decoding="async">
+          </picture>`;
 }
 
 export function Projects(intro, list) {

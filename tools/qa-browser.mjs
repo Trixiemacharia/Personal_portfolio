@@ -13,10 +13,11 @@ const root = resolve(import.meta.dirname, '..');
 const outDir = join(root, 'qa');
 mkdirSync(join(outDir, 'screenshots'), { recursive: true });
 const axeSrc = readFileSync(join(import.meta.dirname, '.vendor', 'axe.min.js'), 'utf8');
-const routes = ['/', '/projects/finguard/', '/projects/sentinel/', '/projects/tracerag/', '/projects/paykit/', '/projects/faceguard/', '/404.html'];
+const routes = ['/', '/projects/finguard/', '/projects/sentinel/', '/projects/tracerag/', '/projects/paykit/', '/projects/faceguard/', '/projects/meridian/', '/404.html'];
 const shotPlan = [
   { route: '/', widths: [360, 390, 768, 1024, 1280, 1440] },
   { route: '/projects/finguard/', widths: [390, 1440] },
+  { route: '/projects/meridian/', widths: [1440] },
   { route: '/qa/reference-local.html', widths: [390, 1440], name: 'ref' },
 ];
 
@@ -119,13 +120,14 @@ for (const r of routes) {
 }
 
 // ---- screenshots (animations paused at their start so builds and reference are comparable)
-const PAUSE = `(() => { const st = document.createElement('style'); st.textContent = '*,*::before,*::after{animation-play-state:paused!important;animation-delay:0s!important}'; document.head.appendChild(st); return true; })()`;
+const PAUSE = `(() => { const st = document.createElement('style'); st.textContent = '*,*::before,*::after{animation-play-state:paused!important;animation-delay:0s!important} .section,.banner,.site-footer{content-visibility:visible!important}'; document.head.appendChild(st); document.querySelectorAll('img[loading=lazy]').forEach(i => { i.loading = 'eager'; }); return true; })()`;
 for (const plan of shotPlan) {
   for (const w of plan.widths) {
     await setWidth(w, w < 768);
     await navigate(BASE + plan.route);
     await evaluate(PAUSE);
-    await sleep(150);
+    await evaluate(`Promise.all([...document.images].map(i => (i.complete ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; })).then(() => i.decode().catch(() => 0)))).then(() => true)`);
+    await sleep(400);
     const { cssContentSize } = await send('Page.getLayoutMetrics');
     const h = Math.ceil(cssContentSize.height);
     const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 72, captureBeyondViewport: true, clip: { x: 0, y: 0, width: w, height: h, scale: 1 } });
@@ -169,10 +171,21 @@ report.scrollSpy = await evaluate(`({ active: [...document.querySelectorAll('.na
 // ---- anchors land below the sticky header (sections use content-visibility, so check the real position)
 report.anchors = {};
 for (const id of ['experience', 'projects', 'education', 'contact']) {
-  await navigate(BASE + '/#' + id);
+  // A fresh document each time: '/' -> '/#id' is a same-document jump that never fires a load event.
+  await navigate(BASE + '/?anchor=' + id + '#' + id);
   await sleep(600);
   report.anchors[id] = await evaluate(`(() => { const h = document.getElementById('site-header').getBoundingClientRect().bottom;
     const t = document.getElementById('${id}').getBoundingClientRect().top; return { headerBottom: Math.round(h), sectionTop: Math.round(t), hiddenUnderHeader: t < h - 1 }; })()`);
+}
+
+// ---- clicked nav links land below the header too (smooth scroll through unrendered sections)
+await navigate(BASE + '/');
+report.navClicks = {};
+for (const id of ['experience', 'education', 'contact']) {
+  await evaluate(`window.scrollTo(0, 0); document.querySelector('#primary-nav a[href$="#${id}"]').click(); true`);
+  await sleep(1800);
+  report.navClicks[id] = await evaluate(`(() => { const h = document.getElementById('site-header').getBoundingClientRect().bottom;
+    const t = document.getElementById('${id}').getBoundingClientRect().top; return { headerBottom: Math.round(h), sectionTop: Math.round(t), off: Math.round(t - h) }; })()`);
 }
 
 // ---- mobile menu at 390 (keyboard only)
@@ -229,6 +242,7 @@ writeFileSync(join(outDir, 'browser-report.json'), JSON.stringify(report, null, 
 console.log('keyboard visible focus on all stops:', report.keyboard.allVisibleFocus, '| skip link ->', afterSkip);
 console.log('scroll-spy:', JSON.stringify(report.scrollSpy));
 console.log('anchors:', JSON.stringify(report.anchors));
+console.log('nav clicks:', JSON.stringify(report.navClicks));
 console.log('mobile menu:', JSON.stringify({ before: report.mobileMenu.beforeOpen, open: report.mobileMenu.afterOpen, escape: report.mobileMenu.afterEscape }));
 console.log('reduced motion:', JSON.stringify(report.reducedMotion));
 console.log('deep link:', JSON.stringify(report.deepLink));

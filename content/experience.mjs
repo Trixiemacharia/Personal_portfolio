@@ -52,8 +52,8 @@ export const experience = [
     id: 'ampitech',
     title: 'Digital Research & Cyber Threat Data Attaché',
     org: 'Ampitech Solutions',
-    start: null,
-    end: null,
+    start: 'May 2025',
+    end: 'Aug 2025',
     bullets: [
       [{ text: 'OSINT investigations and threat research.' }],
       [{ text: 'Data preprocessing in Python and analytics in SQL.' }],

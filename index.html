@@ -27,8 +27,8 @@
 <link rel="preload" href="/assets/fonts/Michroma-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/JetBrainsMono-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=1797774320952">
-<script src="/assets/js/site.js?v=1797774045310" defer></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=1797776768899">
+<script src="/assets/js/site.js?v=1797776692946" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Stacy Gathigia Macharia","alternateName":"Stacy Macharia","jobTitle":"Software Developer (Backend · Full-Stack · AI)","url":"https://portfolio-eight-gamma-xfr0320nn3.vercel.app/","email":"mailto:stacymacharia08@gmail.com","image":"https://portfolio-eight-gamma-xfr0320nn3.vercel.app/assets/og-image.png","address":{"@type":"PostalAddress","addressLocality":"Nairobi","addressCountry":"KE"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Egerton University"},"knowsAbout":["Backend engineering","Django","REST APIs","M-Pesa Daraja","Identity verification","Retrieval-augmented generation"],"sameAs":["https://github.com/Trixiemacharia","https://www.linkedin.com/in/stacy-macharia-3bb908412"]}</script>
 </head>
 <body class="home">
@@ -166,7 +166,7 @@
       </article>
       <article class="card cut exp-card">
         <div class="exp-head">
-          
+          <p class="date-chip"><span class="visually-hidden">Dates: </span>May 2025 — Aug 2025</p>
           <h3 class="h3">Digital Research &amp; Cyber Threat Data Attaché</h3>
           <p class="org">Ampitech Solutions</p>
         </div>
@@ -198,15 +198,12 @@
             <a class="btn btn-plain btn-sm" href="/projects/finguard/" >CASE STUDY<span class="visually-hidden">: FinGuard</span></a>
           </p>
         </div>
-        <div class="proj-slot">
-          <figure class="flow" aria-label="FinGuard architecture">
-            <div class="flow-in">React + Vite client</div>
-            <div class="flow-note">↓ JWT over /api/v1 · one-use WebSocket ticket</div>
-            <div class="flow-box">Django REST + Channels on Daphne</div>
-            <div class="flow-pair"><div class="flow-box">MySQL · ledger</div><div class="flow-box">Redis · cache, channels, broker</div></div>
-            <div class="flow-dash">celery · OTP emails, M-Pesa reconciliation</div>
-            <div class="flow-note">↔ M-Pesa Daraja · STK Push and callbacks</div>
-          </figure>
+        <div class="proj-slot proj-slot-shot">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/projects/finguard-overview-800.avif 800w, /assets/img/projects/finguard-overview-1200.avif 1200w" sizes="(min-width: 1240px) 610px, (min-width: 920px) 50vw, 100vw">
+            <source type="image/webp" srcset="/assets/img/projects/finguard-overview-800.webp 800w, /assets/img/projects/finguard-overview-1200.webp 1200w" sizes="(min-width: 1240px) 610px, (min-width: 920px) 50vw, 100vw">
+            <img src="/assets/img/projects/finguard-overview-800.webp" width="1200" height="645" alt="FinGuard overview for a demo user: a wallet balance of KSh 42,000.00, a security check panel and a list of recent transfers with masked names." loading="lazy" decoding="async">
+          </picture>
         </div>
       </article>
       <article class="card cut proj-card">
@@ -259,6 +256,25 @@
             <a class="btn btn-primary btn-sm" href="https://github.com/Trixiemacharia/tracerag"  target="_blank" rel="noopener noreferrer">GITHUB ↗<span class="visually-hidden">: Document-grounded RAG source code</span><span class="visually-hidden"> (opens in a new tab)</span></a>
             <a class="btn btn-plain btn-sm" href="/projects/tracerag/" >CASE STUDY<span class="visually-hidden">: TraceRAG</span></a>
         </p>
+      </article>
+      <article class="card cut proj-card proj-wide">
+        <div class="proj-wide-text">
+          <p class="proj-meta"><span class="ruby-text">FRONTEND</span><span class="muted" aria-hidden="true">·</span><span class="proj-status rose"><span aria-hidden="true">● </span>PROTOTYPE</span></p>
+          <h3 class="proj-title">MERIDIAN</h3>
+          <p class="proj-desc proj-desc-lg">An enterprise workspace prototype in React and TypeScript: a landing page, a five-step onboarding flow with validation at every step, and a workspace copilot that answers from seeded records with allowlisted tools and falls back to offline rules when no model is available.</p>
+          <ul class="chips chips-bg" aria-label="Meridian stack"><li class="chip">React</li><li class="chip">TypeScript</li><li class="chip">Vite</li><li class="chip">Tailwind CSS</li><li class="chip">Framer Motion</li><li class="chip">React Router</li></ul>
+          <p class="proj-actions">
+            <a class="btn btn-primary btn-sm" href="https://github.com/Trixiemacharia/Frontend-Corporate-Designs"  target="_blank" rel="noopener noreferrer">GITHUB ↗<span class="visually-hidden">: Meridian source code</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+            <a class="btn btn-plain btn-sm" href="/projects/meridian/" >CASE STUDY<span class="visually-hidden">: Meridian</span></a>
+          </p>
+        </div>
+        <div class="proj-slot proj-slot-shot">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/projects/meridian-hero-800.avif 800w, /assets/img/projects/meridian-hero-1200.avif 1200w" sizes="(min-width: 1240px) 610px, (min-width: 920px) 50vw, 100vw">
+            <source type="image/webp" srcset="/assets/img/projects/meridian-hero-800.webp 800w, /assets/img/projects/meridian-hero-1200.webp 1200w" sizes="(min-width: 1240px) 610px, (min-width: 920px) 50vw, 100vw">
+            <img src="/assets/img/projects/meridian-hero-800.webp" width="1200" height="647" alt="Meridian landing page: the headline “Intelligent Systems. Better Business.”, Get Started and Explore Platform buttons, and a photo of office towers with sample-data cards." loading="lazy" decoding="async">
+          </picture>
+        </div>
       </article>
     </div>
   </div>
@@ -323,7 +339,7 @@
     <h2 class="h2" id="education-title">ALWAYS <span class="rose">LEARNING.</span></h2>
     <div class="card-grid">
       <article class="card cut accent-card edu-card">
-        <p class="edu-type">DEGREE · COMPLETED</p>
+        <p class="edu-type">DEGREE · 2026</p>
         <h3 class="h3 h3-sm">BSc Computer Science</h3>
         <p class="muted">Egerton University, Kenya</p>
       </article>
@@ -333,7 +349,7 @@
         <p class="muted">AI Salon Accelerator</p>
       </article>
       <article class="card cut accent-card edu-card">
-        <p class="edu-type">TRAINING</p>
+        <p class="edu-type">TRAINING · IN PROGRESS</p>
         <h3 class="h3 h3-sm">SOC Analyst Programme</h3>
         <p class="muted">Cybersecurity &amp; threat detection</p>
       </article>
