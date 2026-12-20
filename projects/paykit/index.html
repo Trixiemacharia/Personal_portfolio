@@ -3,94 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PayKit: project write-up · Stacy Gathigia Macharia</title>
+<title>PayKit: case study · Stacy Macharia</title>
 <meta name="description" content="PayKit: a Django subscription-billing platform with M-Pesa STK Push, callback logging, Celery retries and scheduled subscription expiry.">
 <link rel="canonical" href="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/projects/paykit/">
 <meta name="author" content="Stacy Gathigia Macharia">
-<meta name="theme-color" content="#12233F">
+<meta name="theme-color" content="#0A0204">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Stacy Gathigia Macharia">
-<meta property="og:title" content="PayKit: project write-up · Stacy Gathigia Macharia">
+<meta property="og:title" content="PayKit: case study · Stacy Macharia">
 <meta property="og:description" content="PayKit: a Django subscription-billing platform with M-Pesa STK Push, callback logging, Celery retries and scheduled subscription expiry.">
 <meta property="og:url" content="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/projects/paykit/">
 <meta property="og:image" content="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Stacy Gathigia Macharia, Full-Stack Software Developer">
+<meta property="og:image:alt" content="Stacy Macharia: backend systems, built to be right.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PayKit: project write-up · Stacy Gathigia Macharia">
+<meta name="twitter:title" content="PayKit: case study · Stacy Macharia">
 <meta name="twitter:description" content="PayKit: a Django subscription-billing platform with M-Pesa STK Push, callback logging, Celery retries and scheduled subscription expiry.">
 <meta name="twitter:image" content="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/assets/og-image.png">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/IBMPlexSans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=1797629177952">
+<link rel="preload" href="/assets/fonts/Michroma-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=1797771974190">
+<script src="/assets/js/site.js?v=1797634760003" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="/">Stacy Gathigia Macharia</a>
-    <nav aria-label="Main">
-      <ul class="nav-list">
-        <li><a href="/#experience">Experience</a></li>
-        <li><a href="/#projects">Projects</a></li>
-        <li><a href="/#skills">Skills</a></li>
-        <li><a href="/#contact">Contact</a></li>
-        <li><a href="/Stacy-Gathigia-Macharia-CV.pdf" download="Stacy-Gathigia-Macharia-CV.pdf" type="application/pdf">CV</a></li>
-      </ul>
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <div class="header-row">
+      <a class="brand" href="/">
+        <span class="brand-mark"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span>
+        <span class="brand-text"><span class="brand-name">STACY MACHARIA</span><span class="brand-tag">BACKEND · FULL-STACK · AI</span></span>
+        <span class="visually-hidden">, home</span>
+      </a>
+      <div class="header-actions">
+        <span class="status"><span class="dot pulse" aria-hidden="true"></span>AVAILABLE FOR WORK</span>
+        <a class="pill pill-ghost" href="/Stacy-Gathigia-Macharia-CV.pdf" download="Stacy-Gathigia-Macharia-CV.pdf" type="application/pdf"><span class="pill-icon"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>CV / RESUME</a>
+        <a class="pill pill-rose" href="/#contact">LET’S TALK<span class="pill-circle"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="menu-open"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="menu-close"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="menu-label">MENU</span>
+      </button>
+    </div>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <ul class="nav-list"><li><a class="navlink" href="/#about" data-spy="about">ABOUT</a></li><li><a class="navlink" href="/#experience" data-spy="experience">EXPERIENCE</a></li><li><a class="navlink" href="/#projects" data-spy="projects">PROJECTS</a></li><li><a class="navlink" href="/#expertise" data-spy="expertise">EXPERTISE</a></li><li><a class="navlink" href="/#stack" data-spy="stack">STACK</a></li><li><a class="navlink" href="/#education" data-spy="education">EDUCATION</a></li><li><a class="navlink" href="/#services" data-spy="services">SERVICES</a></li><li><a class="navlink" href="/#contact" data-spy="contact">CONTACT</a></li></ul>
+      <div class="nav-extra"><a class="pill pill-ghost" href="/Stacy-Gathigia-Macharia-CV.pdf" download="Stacy-Gathigia-Macharia-CV.pdf" type="application/pdf"><span class="pill-icon"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>CV / RESUME</a><a class="pill pill-rose" href="/#contact">LET’S TALK<span class="pill-circle"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
     </nav>
   </div>
+  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
 </header>
 <main id="main" tabindex="-1">
-<article class="case container">
-  <p class="crumb"><a href="/#projects"><span aria-hidden="true">←</span> All projects</a></p>
-  <header class="case-head">
-    <h1>PayKit</h1>
-    <p class="case-summary">A subscription-billing backend for Kenyan businesses: plans, M-Pesa STK Push, callback handling that keeps the raw payload, and scheduled retries and expiry.</p>
-    <ul class="badges" aria-label="Project status and type"><li class="badge badge-kind">Personal</li></ul>
-    <ul class="tags" aria-label="PayKit stack"><li>Python</li><li>Django</li><li>DRF</li><li>SimpleJWT</li><li>Celery</li><li>Redis</li><li>React</li><li>M-Pesa Daraja (sandbox)</li></ul>
-    <ul class="case-links"><li><a href="https://github.com/Trixiemacharia/PayKit" target="_blank" rel="noopener noreferrer">Source code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
+<article class="case">
+  <header class="case-hero grid-bg">
+    <div class="wrap case-hero-inner">
+      <p class="crumb"><a class="u" href="/#projects"><span aria-hidden="true">←</span> ALL PROJECTS</a></p>
+      <p class="proj-meta"><span class="ruby-text">BILLING</span><span class="muted" aria-hidden="true">·</span><span class="rose">PERSONAL PROJECT</span></p>
+      <h1 class="h2 case-title" id="case-title">PAYKIT</h1>
+      <p class="lead">A subscription-billing backend for Kenyan businesses: plans, M-Pesa STK Push, callback handling that keeps the raw payload, and scheduled retries and expiry.</p>
+      <ul class="chips chips-panel2" aria-label="PayKit stack"><li class="chip">Python</li><li class="chip">Django</li><li class="chip">DRF</li><li class="chip">SimpleJWT</li><li class="chip">Celery</li><li class="chip">Redis</li><li class="chip">React</li><li class="chip">M-Pesa Daraja (sandbox)</li></ul>
+      <p class="btn-row"><a class="btn btn-primary" href="https://github.com/Trixiemacharia/PayKit"  target="_blank" rel="noopener noreferrer">SOURCE ON GITHUB ↗<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </div>
   </header>
-  
-  <div class="case-body">
+  <div class="wrap case-body">
+    
     <section class="case-section" aria-labelledby="context">
-      <h2 id="context">Context and problem</h2>
-      <p>PayKit lets a business sign up, pick a plan priced in Kenyan shillings, and pay for it with M-Pesa. The interesting part is the billing lifecycle after the payment prompt is sent, because the result arrives later as a callback, and sometimes it is a failure.</p>
+      <h2 class="case-h2" id="context"><span class="section-plus" aria-hidden="true">+</span>CONTEXT AND PROBLEM</h2>
+      <div class="case-content">
+        <p>PayKit lets a business sign up, pick a plan priced in Kenyan shillings, and pay for it with M-Pesa. The interesting part is the billing lifecycle after the payment prompt is sent, because the result arrives later as a callback, and sometimes it is a failure.</p>
+      </div>
     </section>
     <section class="case-section" aria-labelledby="role">
-      <h2 id="role">My role</h2>
-      <p>Personal project, built solo: the Django backend, Celery tasks, Daraja integration and React dashboard.</p>
+      <h2 class="case-h2" id="role"><span class="section-plus" aria-hidden="true">+</span>MY ROLE</h2>
+      <div class="case-content">
+        <p>Personal project, built solo: the Django backend, Celery tasks, Daraja integration and React dashboard.</p>
+      </div>
     </section>
     <section class="case-section" aria-labelledby="architecture">
-      <h2 id="architecture">Architecture</h2>
-      <figure class="diagram">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="PayKit diagram, scrollable"><img src="/assets/diagrams/paykit.svg" style="--w: 843px" width="843" height="714" alt="PayKit payment callback and subscription lifecycle diagram. Described in the text below." loading="lazy" decoding="async"></div>
-        <figcaption>What happens after an STK Push is sent.</figcaption>
-      </figure>
-      <p class="diagram-text">An STK Push is sent through the Daraja sandbox and the transaction is marked pending. When the Daraja callback arrives, the raw payload is stored first. If the result code is 0, the transaction is marked successful, the M-Pesa receipt is saved, and the subscription is activated or extended. Otherwise the transaction is marked failed and a Celery task retries the payment after 5 minutes, up to 3 times, if the tenant’s plan includes retries. Separately, Celery beat runs daily jobs that expire lapsed subscriptions and notify subscriptions that are close to expiry.</p>
+      <h2 class="case-h2" id="architecture"><span class="section-plus" aria-hidden="true">+</span>ARCHITECTURE</h2>
+      <div class="case-content">
+        <figure class="diagram">
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="PayKit diagram, scrollable"><img src="/assets/diagrams/paykit.svg" style="--w: 843px" width="843" height="714" alt="PayKit payment callback and subscription lifecycle diagram. Described in the text below." loading="lazy" decoding="async"></div>
+          <figcaption>What happens after an STK Push is sent.</figcaption>
+        </figure>
+        <p class="diagram-text">An STK Push is sent through the Daraja sandbox and the transaction is marked pending. When the Daraja callback arrives, the raw payload is stored first. If the result code is 0, the transaction is marked successful, the M-Pesa receipt is saved, and the subscription is activated or extended. Otherwise the transaction is marked failed and a Celery task retries the payment after 5 minutes, up to 3 times, if the tenant’s plan includes retries. Separately, Celery beat runs daily jobs that expire lapsed subscriptions and notify subscriptions that are close to expiry.</p>
+      </div>
     </section>
     <section class="case-section" aria-labelledby="decisions">
-      <h2 id="decisions">Key engineering decisions</h2>
-      <div class="decision">
-        <h3>Store the raw callback before parsing it</h3>
-        <p>Every Daraja callback is saved to a webhook log before the handler reads it, so a malformed or unexpected payload can still be inspected later. The handler acknowledges every well-formed callback, and only a successful result activates or extends a subscription.</p>
-        
-      </div>
-      <div class="decision">
-        <h3>Make retries a plan feature</h3>
-        <p>Failed payments are retried by a Celery task with a 5-minute delay and at most 3 attempts, but only when the tenant’s plan includes retries. Subscription expiry and expiry reminders run as daily Celery beat jobs.</p>
-        
-      </div>
-      <div class="decision">
-        <h3>Resolve the tenant once per request</h3>
-        <p>A middleware resolves the tenant from the Django session (for the admin) or from the JWT (for the React dashboard) and attaches it to the request.</p>
-        
-      </div>
-      <figure class="artifact artifact-wide">
-        <div class="artifact-bar"><span>Callback handling (excerpt from apps/webhooks/views.py)</span><span class="mono">python</span></div>
-        <pre class="code" tabindex="0"><code># Save raw payload immediately
+      <h2 class="case-h2" id="decisions"><span class="section-plus" aria-hidden="true">+</span>KEY ENGINEERING DECISIONS</h2>
+      <div class="case-content">
+        <div class="card cut accent-card decision">
+          <h3 class="h3 h3-sm">Store the raw callback before parsing it</h3>
+          <p>Every Daraja callback is saved to a webhook log before the handler reads it, so a malformed or unexpected payload can still be inspected later. The handler acknowledges every well-formed callback, and only a successful result activates or extends a subscription.</p>
+          
+        </div>
+        <div class="card cut accent-card decision">
+          <h3 class="h3 h3-sm">Make retries a plan feature</h3>
+          <p>Failed payments are retried by a Celery task with a 5-minute delay and at most 3 attempts, but only when the tenant’s plan includes retries. Subscription expiry and expiry reminders run as daily Celery beat jobs.</p>
+          
+        </div>
+        <div class="card cut accent-card decision">
+          <h3 class="h3 h3-sm">Resolve the tenant once per request</h3>
+          <p>A middleware resolves the tenant from the Django session (for the admin) or from the JWT (for the React dashboard) and attaches it to the request.</p>
+          
+        </div>
+        <figure class="code-figure">
+          <figcaption class="code-bar"><span>Callback handling (excerpt from apps/webhooks/views.py)</span><span class="ruby-text">PYTHON</span></figcaption>
+          <pre class="code" tabindex="0" aria-label="Callback handling (excerpt from apps/webhooks/views.py), scrollable"><code># Save raw payload immediately
 WebhookLog.objects.create(event_type=&quot;stk_callback&quot;, payload=payload)
 ...
 if result_code == 0:
@@ -104,47 +125,82 @@ else:
     transaction.save()
     retry_failed_payment.apply_async(args=[str(transaction.id)],
                                      countdown=300)  # 5 minutes</code></pre>
-        <figcaption>Shortened from the public repository.</figcaption>
-      </figure>
+          <p class="code-note">Shortened from the public repository.</p>
+        </figure>
+      </div>
     </section>
     <section class="case-section" aria-labelledby="screens">
-      <h2 id="screens">Screenshots</h2>
-      <figure class="shot">
-        <picture>
-          <source type="image/avif" srcset="/assets/img/projects/paykit-signup-800.avif 800w, /assets/img/projects/paykit-signup-1200.avif 1200w" sizes="(min-width: 960px) 880px, 100vw">
-          <source type="image/webp" srcset="/assets/img/projects/paykit-signup-800.webp 800w, /assets/img/projects/paykit-signup-1200.webp 1200w" sizes="(min-width: 960px) 880px, 100vw">
-          <img src="/assets/img/projects/paykit-signup-1200.webp" width="1200" height="602" alt="PayKit sign-up screen with a four-step progress list (Account, Business, Plan, Pay) and a form offering Google sign-in or username, email and password." loading="lazy" decoding="async">
-        </picture>
-        <figcaption>Sign-up runs through account, business, plan and payment.</figcaption>
-      </figure>
-      <figure class="shot">
-        <picture>
-          <source type="image/avif" srcset="/assets/img/projects/paykit-dashboard-800.avif 800w, /assets/img/projects/paykit-dashboard-1200.avif 1200w" sizes="(min-width: 960px) 880px, 100vw">
-          <source type="image/webp" srcset="/assets/img/projects/paykit-dashboard-800.webp 800w, /assets/img/projects/paykit-dashboard-1200.webp 1200w" sizes="(min-width: 960px) 880px, 100vw">
-          <img src="/assets/img/projects/paykit-dashboard-1200.webp" width="1200" height="320" alt="PayKit dashboard showing total revenue, revenue over the last 30 days, active subscriptions, failed payments and a 30-day revenue chart, from local sandbox testing." loading="lazy" decoding="async">
-        </picture>
-        <figcaption>Dashboard during local sandbox testing.</figcaption>
-      </figure>
+      <h2 class="case-h2" id="screens"><span class="section-plus" aria-hidden="true">+</span>SCREENSHOTS</h2>
+      <div class="case-content">
+        <figure class="shot">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/projects/paykit-signup-800.avif 800w, /assets/img/projects/paykit-signup-1200.avif 1200w" sizes="(min-width: 1000px) 920px, 100vw">
+            <source type="image/webp" srcset="/assets/img/projects/paykit-signup-800.webp 800w, /assets/img/projects/paykit-signup-1200.webp 1200w" sizes="(min-width: 1000px) 920px, 100vw">
+            <img src="/assets/img/projects/paykit-signup-1200.webp" width="1200" height="602" alt="PayKit sign-up screen with a four-step progress list (Account, Business, Plan, Pay) and a form offering Google sign-in or username, email and password." loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Sign-up runs through account, business, plan and payment.</figcaption>
+        </figure>
+        <figure class="shot">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/projects/paykit-dashboard-800.avif 800w, /assets/img/projects/paykit-dashboard-1200.avif 1200w" sizes="(min-width: 1000px) 920px, 100vw">
+            <source type="image/webp" srcset="/assets/img/projects/paykit-dashboard-800.webp 800w, /assets/img/projects/paykit-dashboard-1200.webp 1200w" sizes="(min-width: 1000px) 920px, 100vw">
+            <img src="/assets/img/projects/paykit-dashboard-1200.webp" width="1200" height="320" alt="PayKit dashboard showing total revenue, revenue over the last 30 days, active subscriptions, failed payments and a 30-day revenue chart, from local sandbox testing." loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Dashboard during local sandbox testing.</figcaption>
+        </figure>
+      </div>
     </section>
     
     
     
     
-    <section class="case-section" aria-labelledby="links">
-      <h2 id="links">Links</h2>
-      <ul class="bullets"><li><a href="https://github.com/Trixiemacharia/PayKit" target="_blank" rel="noopener noreferrer">Source code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
-    </section>
+    <nav class="case-nav" aria-labelledby="case-nav-title">
+      <h2 class="case-h2" id="case-nav-title"><span class="section-plus" aria-hidden="true">+</span>OTHER PROJECTS</h2>
+      <ul class="service-grid">
+        <li><a class="service-row" href="/projects/finguard/"><span class="service-no">01</span><span class="service-title">FinGuard</span><span class="service-arrow" aria-hidden="true">↗</span></a></li>
+        <li><a class="service-row" href="/projects/sentinel/"><span class="service-no">02</span><span class="service-title">Sentinel</span><span class="service-arrow" aria-hidden="true">↗</span></a></li>
+        <li><a class="service-row" href="/projects/faceguard/"><span class="service-no">03</span><span class="service-title">FaceGuard</span><span class="service-arrow" aria-hidden="true">↗</span></a></li>
+        <li><a class="service-row" href="/projects/tracerag/"><span class="service-no">04</span><span class="service-title">TraceRAG</span><span class="service-arrow" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
   </div>
-  <nav class="case-nav" aria-label="Other projects">
-    <h2 class="case-nav-title">Other projects</h2>
-    <ul><li><a href="/projects/finguard/">FinGuard</a></li><li><a href="/projects/sentinel/">Sentinel</a></li><li><a href="/projects/tracerag/">TraceRAG</a></li><li><a href="/projects/faceguard/">FaceGuard</a></li></ul>
-  </nav>
 </article>
 </main>
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <p>© 2026 Stacy Gathigia Macharia · Nairobi, Kenya</p>
-    <p>Static HTML and CSS, generated from a content module. <a href="https://github.com/Trixiemacharia/Personal_portfolio" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+  <div class="wrap footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="brand footer-logo"><span class="brand-mark brand-mark-sq"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><span class="brand-text"><span class="brand-name brand-name-sm">STACY MACHARIA</span><span class="brand-tag">SOFTWARE DEVELOPER</span></span></p>
+        <p class="muted">Backend systems, full-stack applications and AI-powered tools, built to be correct and secure.</p>
+        <p class="footer-loc"><svg class="rose" aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Nairobi, Kenya</p>
+      </div>
+      <nav class="footer-col" aria-label="Explore">
+        <p class="footer-head">EXPLORE</p>
+        <a class="u" href="/#about">About</a>
+        <a class="u" href="/#experience">Experience</a>
+        <a class="u" href="/#projects">Projects</a>
+        <a class="u" href="/#expertise">Expertise</a>
+        <a class="u" href="/#contact">Contact</a>
+      </nav>
+      <div class="footer-col">
+        <p class="footer-head">CONNECT</p>
+        <a class="u" href="mailto:stacymacharia08@gmail.com">stacymacharia08@gmail.com <span aria-hidden="true">↗</span></a>
+        <a class="u" href="https://github.com/Trixiemacharia" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a class="u" href="https://www.linkedin.com/in/stacy-macharia-3bb908412" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a class="u footer-cv" href="/Stacy-Gathigia-Macharia-CV.pdf" download="Stacy-Gathigia-Macharia-CV.pdf" type="application/pdf">DOWNLOAD CV <span aria-hidden="true">↗</span><span class="visually-hidden"> (PDF)</span></a>
+      </div>
+      <div class="footer-cta">
+        <p class="footer-status"><span class="dot dot-sm" aria-hidden="true"></span>AVAILABLE FOR WORK</p>
+        <p class="footer-cta-title">Hiring a backend developer?</p>
+        <p class="muted footer-cta-body">Let’s talk about what you’re building.</p>
+        <a class="footer-cta-btn" href="mailto:stacymacharia08@gmail.com">Start a conversation<span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© 2026 Stacy Gathigia Macharia. All rights reserved.</span>
+      <span>Built in Nairobi, Kenya.</span>
+      <a class="u rose footer-top" href="#main">BACK TO TOP <span aria-hidden="true">↑</span></a>
+    </div>
   </div>
 </footer>
 </body>

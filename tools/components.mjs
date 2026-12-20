@@ -465,3 +465,163 @@ export function Contact(c) {
     { cls: 'section-contact' },
   );
 }
+
+// ---------------------------------------------------------------- banner + footer
+export const Banner = (phrases) => {
+  const run = `<span class="banner-run">${phrases.map((t) => `<span>${esc(t)}</span><span class="rose">✳</span>`).join('')}</span>`;
+  return `<div class="banner" aria-hidden="true"><div class="marquee banner-track">${run}${run}</div></div>`;
+};
+
+export function Footer(f, { home }) {
+  const base = home ? '' : '/';
+  const explore = ['about', 'experience', 'projects', 'expertise', 'contact'].map((id) => sections.find((s) => s.id === id));
+  return `<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="brand footer-logo"><span class="brand-mark brand-mark-sq">${icon.mark()}</span><span class="brand-text"><span class="brand-name brand-name-sm">${esc(site.shortName.toUpperCase())}</span><span class="brand-tag">${esc(f.role)}</span></span></p>
+        <p class="muted">${esc(f.blurb)}</p>
+        <p class="footer-loc">${icon.pin()}${esc(site.location)}</p>
+      </div>
+      <nav class="footer-col" aria-label="Explore">
+        <p class="footer-head">EXPLORE</p>
+        ${explore.map((s) => `<a class="u" href="${base}#${s.id}">${esc(s.nav)}</a>`).join('\n        ')}
+      </nav>
+      <div class="footer-col">
+        <p class="footer-head">CONNECT</p>
+        <a class="u" href="mailto:${esc(site.email)}">${esc(site.email)} <span aria-hidden="true">↗</span></a>
+        <a class="u" href="${esc(site.github)}" ${extAttrs}>GitHub <span aria-hidden="true">↗</span>${NEW_TAB}</a>
+        <a class="u" href="${esc(site.linkedin)}" ${extAttrs}>LinkedIn <span aria-hidden="true">↗</span>${NEW_TAB}</a>
+        ${cvExists ? `<a class="u footer-cv" ${cvAttrs()}>DOWNLOAD CV <span aria-hidden="true">↗</span><span class="visually-hidden"> (PDF)</span></a>` : ''}
+      </div>
+      <div class="footer-cta">
+        <p class="footer-status"><span class="dot dot-sm" aria-hidden="true"></span>${esc(f.cta.status)}</p>
+        <p class="footer-cta-title">${esc(f.cta.title)}</p>
+        <p class="muted footer-cta-body">${esc(f.cta.body)}</p>
+        <a class="footer-cta-btn" href="mailto:${esc(site.email)}">${esc(f.cta.action)}<span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>${esc(f.copyright)}</span>
+      <span>${esc(f.built)}</span>
+      <a class="u rose footer-top" href="${home ? '#top' : '#main'}">BACK TO TOP <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>`;
+}
+
+// ---------------------------------------------------------------- case-study page
+const paras = (list) => list.map((p) => `<p>${esc(p)}</p>`).join('\n        ');
+const plainList = (items) => (items.length ? `<ul class="bullets">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '');
+
+function caseSection(id, title, inner) {
+  if (!inner) return '';
+  return `<section class="case-section" aria-labelledby="${id}">
+      <h2 class="case-h2" id="${id}"><span class="section-plus" aria-hidden="true">+</span>${esc(title.toUpperCase())}</h2>
+      <div class="case-content">
+        ${inner}
+      </div>
+    </section>`;
+}
+
+function shot(s) {
+  const set = (fmt) => `${s.base}-800.${fmt} 800w, ${s.base}-1200.${fmt} 1200w`;
+  return `<figure class="shot">
+          <picture>
+            <source type="image/avif" srcset="${set('avif')}" sizes="(min-width: 1000px) 920px, 100vw">
+            <source type="image/webp" srcset="${set('webp')}" sizes="(min-width: 1000px) 920px, 100vw">
+            <img src="${s.base}-1200.webp" width="${s.width}" height="${s.height}" alt="${esc(s.alt)}" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>${esc(s.caption)}</figcaption>
+        </figure>`;
+}
+
+export function CaseStudyPage(p, all) {
+  const c = p.card;
+  const others = all.filter((o) => o.slug !== p.slug);
+  const actions = [
+    p.repo ? Button({ href: p.repo, label: 'SOURCE ON GITHUB ↗', variant: 'primary', external: true }) : '',
+    p.demo ? Button({ href: p.demo, label: 'LIVE DEMO ↗', variant: 'ghost', external: true }) : '',
+  ].filter(Boolean);
+
+  const scope = p.scope
+    ? `<div class="scope-grid">
+          <div class="card cut accent-card scope-col"><h3 class="scope-h"><span class="rose">✓</span> IMPLEMENTED</h3>${plainList(p.scope.implemented)}</div>
+          ${p.scope.inProgress.length ? `<div class="card cut scope-col scope-wip"><h3 class="scope-h"><span class="dot dot-sm" aria-hidden="true"></span> IN PROGRESS</h3>${plainList(p.scope.inProgress)}</div>` : ''}
+          <div class="card cut scope-col scope-planned"><h3 class="scope-h"><span class="ruby-text" aria-hidden="true">○</span> PLANNED, NOT BUILT YET</h3>${plainList(p.scope.planned)}</div>
+        </div>`
+    : '';
+
+  const decisions = p.decisions
+    .map(
+      (d) => `<div class="card cut accent-card decision">
+          <h3 class="h3 h3-sm">${esc(d.title)}</h3>
+          <p>${esc(d.body)}</p>
+          ${d.tradeoff ? `<p class="tradeoff"><span class="scope-tag rose">TRADE-OFF&#160;&#160;</span>${esc(d.tradeoff)}</p>` : ''}
+        </div>`,
+    )
+    .join('\n        ');
+
+  const excerpt = p.excerpt
+    ? `<figure class="code-figure">
+          <figcaption class="code-bar"><span>${esc(p.excerpt.title)}</span><span class="ruby-text">${esc(p.excerpt.lang.toUpperCase())}</span></figcaption>
+          <pre class="code" tabindex="0" aria-label="${esc(p.excerpt.title)}, scrollable"><code>${esc(p.excerpt.code)}</code></pre>
+          <p class="code-note">${esc(p.excerpt.caption)}</p>
+        </figure>`
+    : '';
+
+  const diagram = p.diagram
+    ? `<figure class="diagram">
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="${esc(p.name)} diagram, scrollable"><img src="${p.diagram.src}" style="--w: ${p.diagram.width}px" width="${p.diagram.width}" height="${p.diagram.height}" alt="${esc(p.diagram.alt)}" loading="lazy" decoding="async"></div>
+          <figcaption>${esc(p.diagram.caption)}</figcaption>
+        </figure>
+        <p class="diagram-text">${esc(p.diagramText)}</p>`
+    : '';
+
+  const role = p.role.length > 1 ? `<p>${esc(p.role[0])}</p>${plainList(p.role.slice(1))}` : paras(p.role);
+
+  return `<article class="case">
+  <header class="case-hero grid-bg">
+    <div class="wrap case-hero-inner">
+      <p class="crumb"><a class="u" href="/#projects"><span aria-hidden="true">←</span> ALL PROJECTS</a></p>
+      <p class="proj-meta"><span class="ruby-text">${esc(c.category.toUpperCase())}</span><span class="muted" aria-hidden="true">·</span><span class="rose">${esc(c.status.toUpperCase())}</span></p>
+      <h1 class="h2 case-title" id="case-title">${esc(p.name.toUpperCase())}</h1>
+      <p class="lead">${esc(p.summary)}</p>
+      ${Chips(p.stack, `${p.name} stack`, 'panel2')}
+      ${actions.length ? `<p class="btn-row">${actions.join('')}</p>` : ''}
+    </div>
+  </header>
+  <div class="wrap case-body">
+    ${p.notice ? `<aside class="notice" aria-label="About this case study"><p>${esc(p.notice)}</p></aside>` : ''}
+    ${caseSection('context', 'Context and problem', paras(p.context))}
+    ${caseSection('role', 'My role', role)}
+    ${caseSection('architecture', 'Architecture', diagram)}
+    ${caseSection('decisions', 'Key engineering decisions', decisions + (excerpt ? '\n        ' + excerpt : ''))}
+    ${caseSection('screens', 'Screenshots', p.shots.map(shot).join('\n        '))}
+    ${caseSection('challenges', 'Challenges', plainList(p.challenges))}
+    ${caseSection('testing', 'Testing and quality', plainList(p.testing))}
+    ${caseSection('scope', 'Implemented vs planned', scope)}
+    ${caseSection('next', 'What I’d do next', plainList(p.next))}
+    <nav class="case-nav" aria-labelledby="case-nav-title">
+      <h2 class="case-h2" id="case-nav-title"><span class="section-plus" aria-hidden="true">+</span>OTHER PROJECTS</h2>
+      <ul class="service-grid">
+        ${others.map((o, i) => `<li><a class="service-row" href="/projects/${o.slug}/"><span class="service-no">${String(i + 1).padStart(2, '0')}</span><span class="service-title">${esc(o.name)}</span><span class="service-arrow" aria-hidden="true">↗</span></a></li>`).join('\n        ')}
+      </ul>
+    </nav>
+  </div>
+</article>`;
+}
+
+export function NotFoundBody(all) {
+  return `<section class="case-hero grid-bg not-found" aria-labelledby="nf-title">
+  <div class="wrap case-hero-inner">
+    <p class="section-label"><span class="section-plus" aria-hidden="true">+</span>404 / PAGE NOT FOUND</p>
+    <h1 class="h2" id="nf-title">NOTHING <span class="rose">HERE.</span></h1>
+    <p class="lead">There is nothing at this address. It may have moved when the site was rebuilt.</p>
+    <p class="btn-row">${Button({ href: '/', label: 'BACK TO HOME ', variant: 'primary', iconAfter: icon.arrowRight() })}</p>
+    <ul class="service-grid">
+      ${all.map((o, i) => `<li><a class="service-row" href="/projects/${o.slug}/"><span class="service-no">${String(i + 1).padStart(2, '0')}</span><span class="service-title">${esc(o.name)}</span><span class="service-arrow" aria-hidden="true">↗</span></a></li>`).join('\n      ')}
+    </ul>
+  </div>
+</section>`;
+}

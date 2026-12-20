@@ -3,137 +3,186 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TraceRAG: case study · Stacy Gathigia Macharia</title>
+<title>TraceRAG: case study · Stacy Macharia</title>
 <meta name="description" content="TraceRAG case study: a document-grounded RAG system over NIST and OWASP guidance, with page-accurate citations. What is built, what is planned, and why.">
 <link rel="canonical" href="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/projects/tracerag/">
 <meta name="author" content="Stacy Gathigia Macharia">
-<meta name="theme-color" content="#12233F">
+<meta name="theme-color" content="#0A0204">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Stacy Gathigia Macharia">
-<meta property="og:title" content="TraceRAG: case study · Stacy Gathigia Macharia">
+<meta property="og:title" content="TraceRAG: case study · Stacy Macharia">
 <meta property="og:description" content="TraceRAG case study: a document-grounded RAG system over NIST and OWASP guidance, with page-accurate citations. What is built, what is planned, and why.">
 <meta property="og:url" content="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/projects/tracerag/">
 <meta property="og:image" content="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Stacy Gathigia Macharia, Full-Stack Software Developer">
+<meta property="og:image:alt" content="Stacy Macharia: backend systems, built to be right.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TraceRAG: case study · Stacy Gathigia Macharia">
+<meta name="twitter:title" content="TraceRAG: case study · Stacy Macharia">
 <meta name="twitter:description" content="TraceRAG case study: a document-grounded RAG system over NIST and OWASP guidance, with page-accurate citations. What is built, what is planned, and why.">
 <meta name="twitter:image" content="https://portfolio-eight-gamma-xfr0320nn3.vercel.app/assets/og-image.png">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/IBMPlexSans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=1797629177952">
+<link rel="preload" href="/assets/fonts/Michroma-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=1797771974190">
+<script src="/assets/js/site.js?v=1797634760003" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="/">Stacy Gathigia Macharia</a>
-    <nav aria-label="Main">
-      <ul class="nav-list">
-        <li><a href="/#experience">Experience</a></li>
-        <li><a href="/#projects">Projects</a></li>
-        <li><a href="/#skills">Skills</a></li>
-        <li><a href="/#contact">Contact</a></li>
-        <li><a href="/Stacy-Gathigia-Macharia-CV.pdf" download="Stacy-Gathigia-Macharia-CV.pdf" type="application/pdf">CV</a></li>
-      </ul>
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <div class="header-row">
+      <a class="brand" href="/">
+        <span class="brand-mark"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span>
+        <span class="brand-text"><span class="brand-name">STACY MACHARIA</span><span class="brand-tag">BACKEND · FULL-STACK · AI</span></span>
+        <span class="visually-hidden">, home</span>
+      </a>
+      <div class="header-actions">
+        <span class="status"><span class="dot pulse" aria-hidden="true"></span>AVAILABLE FOR WORK</span>
+        <a class="pill pill-ghost" href="/Stacy-Gathigia-Macharia-CV.pdf" download="Stacy-Gathigia-Macharia-CV.pdf" type="application/pdf"><span class="pill-icon"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>CV / RESUME</a>
+        <a class="pill pill-rose" href="/#contact">LET’S TALK<span class="pill-circle"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="menu-open"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="menu-close"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="menu-label">MENU</span>
+      </button>
+    </div>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <ul class="nav-list"><li><a class="navlink" href="/#about" data-spy="about">ABOUT</a></li><li><a class="navlink" href="/#experience" data-spy="experience">EXPERIENCE</a></li><li><a class="navlink" href="/#projects" data-spy="projects">PROJECTS</a></li><li><a class="navlink" href="/#expertise" data-spy="expertise">EXPERTISE</a></li><li><a class="navlink" href="/#stack" data-spy="stack">STACK</a></li><li><a class="navlink" href="/#education" data-spy="education">EDUCATION</a></li><li><a class="navlink" href="/#services" data-spy="services">SERVICES</a></li><li><a class="navlink" href="/#contact" data-spy="contact">CONTACT</a></li></ul>
+      <div class="nav-extra"><a class="pill pill-ghost" href="/Stacy-Gathigia-Macharia-CV.pdf" download="Stacy-Gathigia-Macharia-CV.pdf" type="application/pdf"><span class="pill-icon"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>CV / RESUME</a><a class="pill pill-rose" href="/#contact">LET’S TALK<span class="pill-circle"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
     </nav>
   </div>
+  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
 </header>
 <main id="main" tabindex="-1">
-<article class="case container">
-  <p class="crumb"><a href="/#projects"><span aria-hidden="true">←</span> All projects</a></p>
-  <header class="case-head">
-    <h1>TraceRAG</h1>
-    <p class="case-summary">A retrieval-augmented question-answering system over NIST and OWASP security guidance, built so that every answer can be traced to a page.</p>
-    <ul class="badges" aria-label="Project status and type"><li class="badge badge-status status-in-development"><span class="status-icon" aria-hidden="true"></span>In development</li><li class="badge badge-kind">Personal</li></ul>
-    <ul class="tags" aria-label="TraceRAG stack"><li>Python</li><li>pypdf</li><li>sentence-transformers</li><li>Pydantic Settings</li><li>pytest</li></ul>
-    <ul class="case-links"><li><a href="https://github.com/Trixiemacharia/tracerag" target="_blank" rel="noopener noreferrer">Source code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
+<article class="case">
+  <header class="case-hero grid-bg">
+    <div class="wrap case-hero-inner">
+      <p class="crumb"><a class="u" href="/#projects"><span aria-hidden="true">←</span> ALL PROJECTS</a></p>
+      <p class="proj-meta"><span class="ruby-text">AI SYSTEMS</span><span class="muted" aria-hidden="true">·</span><span class="rose">IN DEVELOPMENT</span></p>
+      <h1 class="h2 case-title" id="case-title">TRACERAG</h1>
+      <p class="lead">A retrieval-augmented question-answering system over NIST and OWASP security guidance, built so that every answer can be traced to a page.</p>
+      <ul class="chips chips-panel2" aria-label="TraceRAG stack"><li class="chip">Python</li><li class="chip">pypdf</li><li class="chip">sentence-transformers</li><li class="chip">Pydantic Settings</li><li class="chip">pytest</li></ul>
+      <p class="btn-row"><a class="btn btn-primary" href="https://github.com/Trixiemacharia/tracerag"  target="_blank" rel="noopener noreferrer">SOURCE ON GITHUB ↗<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </div>
   </header>
-  
-  <div class="case-body">
+  <div class="wrap case-body">
+    
     <section class="case-section" aria-labelledby="context">
-      <h2 id="context">Context and problem</h2>
-      <p>Security guidance such as the NIST Cybersecurity Framework 2.0, NIST SP 800-61 (revisions 2 and 3) and the OWASP cheat sheets is long, and a useful answer has to say exactly where it came from. TraceRAG is my attempt at a RAG system that cites page numbers people can check.</p>
-      <p>The project plans hybrid retrieval, reranking, enforced citations and a faithfulness quality gate. It is early: ingestion and chunking are built and tested, embeddings are in progress, and retrieval and generation are planned. The lists further down are kept separate on purpose.</p>
+      <h2 class="case-h2" id="context"><span class="section-plus" aria-hidden="true">+</span>CONTEXT AND PROBLEM</h2>
+      <div class="case-content">
+        <p>Security guidance such as the NIST Cybersecurity Framework 2.0, NIST SP 800-61 (revisions 2 and 3) and the OWASP cheat sheets is long, and a useful answer has to say exactly where it came from. TraceRAG is my attempt at a RAG system that cites page numbers people can check.</p>
+        <p>The project plans hybrid retrieval, reranking, enforced citations and a faithfulness quality gate. It is early: ingestion and chunking are built and tested, embeddings are in progress, and retrieval and generation are planned. The lists further down are kept separate on purpose.</p>
+      </div>
     </section>
     <section class="case-section" aria-labelledby="role">
-      <h2 id="role">My role</h2>
-      <p>Personal project, built solo.</p>
+      <h2 class="case-h2" id="role"><span class="section-plus" aria-hidden="true">+</span>MY ROLE</h2>
+      <div class="case-content">
+        <p>Personal project, built solo.</p>
+      </div>
     </section>
     <section class="case-section" aria-labelledby="architecture">
-      <h2 id="architecture">Architecture</h2>
-      <figure class="diagram">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="TraceRAG diagram, scrollable"><img src="/assets/diagrams/tracerag.svg" style="--w: 1212px" width="1212" height="323" alt="TraceRAG pipeline diagram showing built and planned stages. Described in the text below." loading="lazy" decoding="async"></div>
-        <figcaption>Solid boxes are built, the blue dashed box is in progress, and grey dashed boxes are planned.</figcaption>
-      </figure>
-      <p class="diagram-text">Built so far: the corpus of NIST PDFs and OWASP Markdown goes through ingestion (page labels and header/footer stripping), then token-based chunking at 500 tokens with 100 overlap. Embeddings with bge-small-en-v1.5 are in progress. Planned: a Chroma vector store, hybrid BM25 and reciprocal-rank-fusion retrieval, a cross-encoder reranker, cited answers generated with Qwen 2.5 via Ollama, and RAGAS evaluation as a quality gate.</p>
+      <h2 class="case-h2" id="architecture"><span class="section-plus" aria-hidden="true">+</span>ARCHITECTURE</h2>
+      <div class="case-content">
+        <figure class="diagram">
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="TraceRAG diagram, scrollable"><img src="/assets/diagrams/tracerag.svg" style="--w: 1212px" width="1212" height="323" alt="TraceRAG pipeline diagram showing built and planned stages. Described in the text below." loading="lazy" decoding="async"></div>
+          <figcaption>Solid red boxes are built, the pink dashed box is in progress, and the muted dashed boxes are planned.</figcaption>
+        </figure>
+        <p class="diagram-text">Built so far: the corpus of NIST PDFs and OWASP Markdown goes through ingestion (page labels and header/footer stripping), then token-based chunking at 500 tokens with 100 overlap. Embeddings with bge-small-en-v1.5 are in progress. Planned: a Chroma vector store, hybrid BM25 and reciprocal-rank-fusion retrieval, a cross-encoder reranker, cited answers generated with Qwen 2.5 via Ollama, and RAGAS evaluation as a quality gate.</p>
+      </div>
     </section>
     <section class="case-section" aria-labelledby="decisions">
-      <h2 id="decisions">Key engineering decisions</h2>
-      <div class="decision">
-        <h3>Keep the physical page number and the printed label</h3>
-        <p>NIST PDFs print their own page labels, and they don’t match the physical page: physical page 10 of one document is labelled “2”. Each chunk stores the physical 1-based page index, which is never renumbered, and the printed label when one is found at the page edge. A citation can then show both, for example “p. 10, printed 2”.</p>
-        
-      </div>
-      <div class="decision">
-        <h3>Strip repeated headers and footers before chunking</h3>
-        <p>Running headers and printed page numbers were showing up in the extracted text, and repeated text pollutes both embeddings and BM25 scores. A conservative frequency heuristic removes lines that repeat at page edges.</p>
-        <p class="tradeoff"><strong>Trade-off:</strong> The heuristic could remove legitimate text that repeats at page edges on half or more of the pages, so documents under four text pages are left alone and the behaviour is covered by tests. This is recorded in ADR 001 in the repository.</p>
-      </div>
-      <div class="decision">
-        <h3>Measure chunks in tokens with the embedding model’s tokenizer</h3>
-        <p>Chunk size and overlap are measured in tokens, not characters, using the embedding model’s own tokenizer. The settings validator rejects an overlap that isn’t smaller than the chunk size, or a chunk that wouldn’t fit the model’s 512-token input once special tokens are reserved.</p>
-        
-      </div>
-      <div class="decision">
-        <h3>Put every tunable in one validated settings object</h3>
-        <p>Chunking, embedding model, vector store path and retrieval depth live in a single Pydantic settings class that can be overridden with RAG_* environment variables, so nothing is hard-coded deep in the pipeline.</p>
-        
+      <h2 class="case-h2" id="decisions"><span class="section-plus" aria-hidden="true">+</span>KEY ENGINEERING DECISIONS</h2>
+      <div class="case-content">
+        <div class="card cut accent-card decision">
+          <h3 class="h3 h3-sm">Keep the physical page number and the printed label</h3>
+          <p>NIST PDFs print their own page labels, and they don’t match the physical page: physical page 10 of one document is labelled “2”. Each chunk stores the physical 1-based page index, which is never renumbered, and the printed label when one is found at the page edge. A citation can then show both, for example “p. 10, printed 2”.</p>
+          
+        </div>
+        <div class="card cut accent-card decision">
+          <h3 class="h3 h3-sm">Strip repeated headers and footers before chunking</h3>
+          <p>Running headers and printed page numbers were showing up in the extracted text, and repeated text pollutes both embeddings and BM25 scores. A conservative frequency heuristic removes lines that repeat at page edges.</p>
+          <p class="tradeoff"><span class="scope-tag rose">TRADE-OFF&#160;&#160;</span>The heuristic could remove legitimate text that repeats at page edges on half or more of the pages, so documents under four text pages are left alone and the behaviour is covered by tests. This is recorded in ADR 001 in the repository.</p>
+        </div>
+        <div class="card cut accent-card decision">
+          <h3 class="h3 h3-sm">Measure chunks in tokens with the embedding model’s tokenizer</h3>
+          <p>Chunk size and overlap are measured in tokens, not characters, using the embedding model’s own tokenizer. The settings validator rejects an overlap that isn’t smaller than the chunk size, or a chunk that wouldn’t fit the model’s 512-token input once special tokens are reserved.</p>
+          
+        </div>
+        <div class="card cut accent-card decision">
+          <h3 class="h3 h3-sm">Put every tunable in one validated settings object</h3>
+          <p>Chunking, embedding model, vector store path and retrieval depth live in a single Pydantic settings class that can be overridden with RAG_* environment variables, so nothing is hard-coded deep in the pipeline.</p>
+          
+        </div>
       </div>
     </section>
     
     
     <section class="case-section" aria-labelledby="testing">
-      <h2 id="testing">Testing and quality</h2>
-      <ul class="bullets"><li>55 pytest unit test functions across ingestion, chunking, page-furniture stripping, embeddings and settings. Unit tests use fakes, with no network and no real models.</li><li>The repository tracks every component as Implemented, Tested and Verified separately. Ingestion is verified by hand against a real NIST page.</li><li>Retrieval quality hasn’t been measured yet. A human-verified golden question set and RAGAS evaluation are planned.</li></ul>
+      <h2 class="case-h2" id="testing"><span class="section-plus" aria-hidden="true">+</span>TESTING AND QUALITY</h2>
+      <div class="case-content">
+        <ul class="bullets"><li>55 pytest unit test functions across ingestion, chunking, page-furniture stripping, embeddings and settings. Unit tests use fakes, with no network and no real models.</li><li>The repository tracks every component as Implemented, Tested and Verified separately. Ingestion is verified by hand against a real NIST page.</li><li>Retrieval quality hasn’t been measured yet. A human-verified golden question set and RAGAS evaluation are planned.</li></ul>
+      </div>
     </section>
     <section class="case-section" aria-labelledby="scope">
-      <h2 id="scope">Implemented vs planned</h2>
-      <div class="scope">
-        <div class="scope-col scope-done">
-          <h3><span class="scope-mark" aria-hidden="true">✓</span> Implemented</h3>
-          <ul class="scope-list"><li>Project scaffold with validated settings and structured logging</li><li>Ingestion of PDF and Markdown, with physical page numbers, printed page labels and header/footer stripping</li><li>Token-based chunking with configurable size and overlap</li></ul>
-        </div>
-        <div class="scope-col scope-wip">
-          <h3><span class="scope-mark scope-mark-wip" aria-hidden="true"></span> In progress</h3>
-          <ul class="scope-list"><li>Embeddings with sentence-transformers (bge-small-en-v1.5). Code and unit tests exist, but the step isn’t marked complete yet.</li></ul>
-        </div>
-        <div class="scope-col scope-planned">
-          <h3><span class="scope-mark" aria-hidden="true">○</span> Planned, not built yet</h3>
-          <ul class="scope-list"><li>Chroma vector store and basic retrieval with cited answers</li><li>Hybrid retrieval: BM25 combined with reciprocal rank fusion</li><li>Cross-encoder reranking</li><li>Citation enforcement and a LangGraph workflow</li><li>Answer generation with Qwen 2.5 running locally via Ollama</li><li>A human-verified golden dataset, RAGAS evaluation and a quality gate in CI</li></ul>
+      <h2 class="case-h2" id="scope"><span class="section-plus" aria-hidden="true">+</span>IMPLEMENTED VS PLANNED</h2>
+      <div class="case-content">
+        <div class="scope-grid">
+          <div class="card cut accent-card scope-col"><h3 class="scope-h"><span class="rose">✓</span> IMPLEMENTED</h3><ul class="bullets"><li>Project scaffold with validated settings and structured logging</li><li>Ingestion of PDF and Markdown, with physical page numbers, printed page labels and header/footer stripping</li><li>Token-based chunking with configurable size and overlap</li></ul></div>
+          <div class="card cut scope-col scope-wip"><h3 class="scope-h"><span class="dot dot-sm" aria-hidden="true"></span> IN PROGRESS</h3><ul class="bullets"><li>Embeddings with sentence-transformers (bge-small-en-v1.5). Code and unit tests exist, but the step isn’t marked complete yet.</li></ul></div>
+          <div class="card cut scope-col scope-planned"><h3 class="scope-h"><span class="ruby-text" aria-hidden="true">○</span> PLANNED, NOT BUILT YET</h3><ul class="bullets"><li>Chroma vector store and basic retrieval with cited answers</li><li>Hybrid retrieval: BM25 combined with reciprocal rank fusion</li><li>Cross-encoder reranking</li><li>Citation enforcement and a LangGraph workflow</li><li>Answer generation with Qwen 2.5 running locally via Ollama</li><li>A human-verified golden dataset, RAGAS evaluation and a quality gate in CI</li></ul></div>
         </div>
       </div>
     </section>
     
-    <section class="case-section" aria-labelledby="links">
-      <h2 id="links">Links</h2>
-      <ul class="bullets"><li><a href="https://github.com/Trixiemacharia/tracerag" target="_blank" rel="noopener noreferrer">Source code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul>
-    </section>
+    <nav class="case-nav" aria-labelledby="case-nav-title">
+      <h2 class="case-h2" id="case-nav-title"><span class="section-plus" aria-hidden="true">+</span>OTHER PROJECTS</h2>
+      <ul class="service-grid">
+        <li><a class="service-row" href="/projects/finguard/"><span class="service-no">01</span><span class="service-title">FinGuard</span><span class="service-arrow" aria-hidden="true">↗</span></a></li>
+        <li><a class="service-row" href="/projects/sentinel/"><span class="service-no">02</span><span class="service-title">Sentinel</span><span class="service-arrow" aria-hidden="true">↗</span></a></li>
+        <li><a class="service-row" href="/projects/paykit/"><span class="service-no">03</span><span class="service-title">PayKit</span><span class="service-arrow" aria-hidden="true">↗</span></a></li>
+        <li><a class="service-row" href="/projects/faceguard/"><span class="service-no">04</span><span class="service-title">FaceGuard</span><span class="service-arrow" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
   </div>
-  <nav class="case-nav" aria-label="Other projects">
-    <h2 class="case-nav-title">Other projects</h2>
-    <ul><li><a href="/projects/finguard/">FinGuard</a></li><li><a href="/projects/sentinel/">Sentinel</a></li><li><a href="/projects/paykit/">PayKit</a></li><li><a href="/projects/faceguard/">FaceGuard</a></li></ul>
-  </nav>
 </article>
 </main>
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <p>© 2026 Stacy Gathigia Macharia · Nairobi, Kenya</p>
-    <p>Static HTML and CSS, generated from a content module. <a href="https://github.com/Trixiemacharia/Personal_portfolio" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+  <div class="wrap footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="brand footer-logo"><span class="brand-mark brand-mark-sq"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><span class="brand-text"><span class="brand-name brand-name-sm">STACY MACHARIA</span><span class="brand-tag">SOFTWARE DEVELOPER</span></span></p>
+        <p class="muted">Backend systems, full-stack applications and AI-powered tools, built to be correct and secure.</p>
+        <p class="footer-loc"><svg class="rose" aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Nairobi, Kenya</p>
+      </div>
+      <nav class="footer-col" aria-label="Explore">
+        <p class="footer-head">EXPLORE</p>
+        <a class="u" href="/#about">About</a>
+        <a class="u" href="/#experience">Experience</a>
+        <a class="u" href="/#projects">Projects</a>
+        <a class="u" href="/#expertise">Expertise</a>
+        <a class="u" href="/#contact">Contact</a>
+      </nav>
+      <div class="footer-col">
+        <p class="footer-head">CONNECT</p>
+        <a class="u" href="mailto:stacymacharia08@gmail.com">stacymacharia08@gmail.com <span aria-hidden="true">↗</span></a>
+        <a class="u" href="https://github.com/Trixiemacharia" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a class="u" href="https://www.linkedin.com/in/stacy-macharia-3bb908412" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a class="u footer-cv" href="/Stacy-Gathigia-Macharia-CV.pdf" download="Stacy-Gathigia-Macharia-CV.pdf" type="application/pdf">DOWNLOAD CV <span aria-hidden="true">↗</span><span class="visually-hidden"> (PDF)</span></a>
+      </div>
+      <div class="footer-cta">
+        <p class="footer-status"><span class="dot dot-sm" aria-hidden="true"></span>AVAILABLE FOR WORK</p>
+        <p class="footer-cta-title">Hiring a backend developer?</p>
+        <p class="muted footer-cta-body">Let’s talk about what you’re building.</p>
+        <a class="footer-cta-btn" href="mailto:stacymacharia08@gmail.com">Start a conversation<span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© 2026 Stacy Gathigia Macharia. All rights reserved.</span>
+      <span>Built in Nairobi, Kenya.</span>
+      <a class="u rose footer-top" href="#main">BACK TO TOP <span aria-hidden="true">↑</span></a>
+    </div>
   </div>
 </footer>
 </body>

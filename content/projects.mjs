@@ -243,7 +243,7 @@ Content-Type: application/json
       width: 1212,
       height: 323,
       alt: 'TraceRAG pipeline diagram showing built and planned stages. Described in the text below.',
-      caption: 'Solid boxes are built, the blue dashed box is in progress, and grey dashed boxes are planned.',
+      caption: 'Solid red boxes are built, the pink dashed box is in progress, and the muted dashed boxes are planned.',
     },
     diagramText:
       'Built so far: the corpus of NIST PDFs and OWASP Markdown goes through ingestion (page labels and header/footer stripping), then token-based chunking at 500 tokens with 100 overlap. Embeddings with bge-small-en-v1.5 are in progress. Planned: a Chroma vector store, hybrid BM25 and reciprocal-rank-fusion retrieval, a cross-encoder reranker, cited answers generated with Qwen 2.5 via Ollama, and RAGAS evaluation as a quality gate.',
