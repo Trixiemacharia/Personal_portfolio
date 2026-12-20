@@ -166,6 +166,15 @@ report.scrollSpy = await evaluate(`({ active: [...document.querySelectorAll('.na
   progress: getComputedStyle(document.getElementById('site-header')).getPropertyValue('--p').trim(),
   headerTop: Math.round(document.getElementById('site-header').getBoundingClientRect().top) })`);
 
+// ---- anchors land below the sticky header (sections use content-visibility, so check the real position)
+report.anchors = {};
+for (const id of ['experience', 'projects', 'education', 'contact']) {
+  await navigate(BASE + '/#' + id);
+  await sleep(600);
+  report.anchors[id] = await evaluate(`(() => { const h = document.getElementById('site-header').getBoundingClientRect().bottom;
+    const t = document.getElementById('${id}').getBoundingClientRect().top; return { headerBottom: Math.round(h), sectionTop: Math.round(t), hiddenUnderHeader: t < h - 1 }; })()`);
+}
+
 // ---- mobile menu at 390 (keyboard only)
 await setWidth(390, true);
 await navigate(BASE + '/');
@@ -198,7 +207,7 @@ const animState = () => evaluate(`({ matches: matchMedia('(prefers-reduced-motio
   marqueeRev: getComputedStyle(document.querySelector('.marquee-rev')).animationName,
   banner: getComputedStyle(document.querySelector('.banner-track')).animationName,
   orbit: getComputedStyle(document.querySelector('.spin')).animationName,
-  pulse: getComputedStyle(document.querySelector('.pulse')).animationName,
+  pulse: getComputedStyle(document.querySelector('.pulse'), '::after').animationName,
   cardTransition: getComputedStyle(document.querySelector('.card')).transitionDuration,
   running: document.getAnimations().length })`);
 await setWidth(1280);
@@ -219,6 +228,7 @@ report.deepLink = { url: '/projects/tracerag/', firstLoad: first.status, afterRe
 writeFileSync(join(outDir, 'browser-report.json'), JSON.stringify(report, null, 2));
 console.log('keyboard visible focus on all stops:', report.keyboard.allVisibleFocus, '| skip link ->', afterSkip);
 console.log('scroll-spy:', JSON.stringify(report.scrollSpy));
+console.log('anchors:', JSON.stringify(report.anchors));
 console.log('mobile menu:', JSON.stringify({ before: report.mobileMenu.beforeOpen, open: report.mobileMenu.afterOpen, escape: report.mobileMenu.afterEscape }));
 console.log('reduced motion:', JSON.stringify(report.reducedMotion));
 console.log('deep link:', JSON.stringify(report.deepLink));

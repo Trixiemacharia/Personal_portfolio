@@ -5,7 +5,6 @@
 (function () {
   'use strict';
   var doc = document.documentElement;
-  doc.classList.add('js');
 
   var header = document.getElementById('site-header');
   if (!header) return;
@@ -26,7 +25,8 @@
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
-  updateProgress();
+  // No read on load: at the top the bar is empty (the CSS default), which avoids a forced layout.
+  if (window.scrollY > 0) onScroll();
 
   // ---- 3. mobile menu
   var btn = header.querySelector('.menu-btn');

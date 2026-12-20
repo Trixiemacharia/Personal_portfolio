@@ -201,16 +201,27 @@ strong {
   border-radius: 50%;
   background: var(--rose);
 }
+/* The glowing ring is a pseudo-element animated with transform and opacity, so it runs on the compositor */
 .pulse {
+  position: relative;
+}
+.pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--rose-glow);
   animation: pulse 2.2s ease-in-out infinite;
 }
 @keyframes pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 var(--rose-glow);
+    transform: scale(1);
+    opacity: 1;
   }
   50% {
-    box-shadow: 0 0 0 6px transparent;
+    transform: scale(2.5);
+    opacity: 0;
   }
 }
 
@@ -376,15 +387,22 @@ strong {
   background: linear-gradient(90deg, var(--rose), var(--ruby) 70%, transparent);
   opacity: 1;
 }
-.js .progress {
-  background: var(--line);
-}
 .progress-bar {
   position: absolute;
   inset: 0;
   background: linear-gradient(90deg, var(--rose), var(--ruby) 70%, transparent);
   transform-origin: 0 50%;
   transform: scaleX(var(--p, 1));
+}
+/* With scripting, the line becomes a progress bar: empty at the top, filled by the script as you scroll.
+   A media query rather than a class added by JavaScript, so nothing is restyled when the script runs. */
+@media (scripting: enabled) {
+  .progress {
+    background: var(--line);
+  }
+  .progress-bar {
+    transform: scaleX(var(--p, 0));
+  }
 }
 
 /* ------------------------------------------------------------------ type */
@@ -585,10 +603,18 @@ strong {
   width: 100%;
   height: auto;
 }
+/* The rotating rings sit in their own SVG over the static one: rotating a whole element is composited */
+.orbit-rings {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+}
 .spin {
   transform-origin: 50% 50%;
-  transform-box: view-box;
   animation: spin 60s linear infinite;
+  will-change: transform;
 }
 @keyframes spin {
   from {
@@ -1554,72 +1580,74 @@ strong {
   .nav {
     margin: 14px 0 0;
   }
-  .js .menu-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    flex: none;
-    min-height: 44px;
-    padding: 0 14px;
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    cursor: pointer;
-  }
-  .js .menu-btn:hover {
-    border-color: var(--rose);
-  }
-  .menu-close,
-  .is-open .menu-open {
-    display: none;
-  }
-  .is-open .menu-close {
-    display: inline;
-  }
-  .menu-open svg,
-  .menu-close svg {
-    display: block;
-  }
-  .js .nav {
-    display: none;
-  }
-  .js .is-open .nav {
-    display: block;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    margin: 0;
-    max-height: calc(100vh - var(--header-h));
-    overflow-y: auto;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
-    padding: 12px var(--gutter) 24px;
-  }
-  .js .nav-list {
-    flex-direction: column;
-    align-items: stretch;
-    border: 0;
-    border-radius: 0;
-    padding: 0;
-    gap: 0;
-    font-size: 15px;
-  }
-  .js .nav-list .navlink {
-    border-radius: 0;
-    border-bottom: 1px solid var(--line);
-    padding: 14px 4px;
-  }
-  .js .nav-extra {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 20px;
+  @media (scripting: enabled) {
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+      min-height: 44px;
+      padding: 0 14px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+    }
+    .menu-btn:hover {
+      border-color: var(--rose);
+    }
+    .menu-close,
+    .is-open .menu-open {
+      display: none;
+    }
+    .is-open .menu-close {
+      display: inline;
+    }
+    .menu-open svg,
+    .menu-close svg {
+      display: block;
+    }
+    .nav {
+      display: none;
+    }
+    .is-open .nav {
+      display: block;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin: 0;
+      max-height: calc(100vh - var(--header-h));
+      overflow-y: auto;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      padding: 12px var(--gutter) 24px;
+    }
+    .nav-list {
+      flex-direction: column;
+      align-items: stretch;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      gap: 0;
+      font-size: 15px;
+    }
+    .nav-list .navlink {
+      border-radius: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 4px;
+    }
+    .nav-extra {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
   }
   .brand {
     min-width: 0;
@@ -1742,8 +1770,11 @@ strong {
   .marquee,
   .marquee-rev,
   .spin,
-  .pulse {
+  .pulse::after {
     animation: none;
+  }
+  .pulse::after {
+    display: none;
   }
   .btn,
   .pill,
@@ -1755,4 +1786,18 @@ strong {
   .footer-cta-btn {
     transition: none;
   }
+}
+
+/* ------------------------------------------------------------------ rendering performance
+   Sections below the hero are only laid out and painted when they come near the viewport.
+   contain-intrinsic-size keeps the scrollbar stable; "auto" remembers the real size once rendered. */
+.section,
+.banner,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+.marquee-band,
+.banner {
+  contain: layout paint;
 }

@@ -1,7 +1,7 @@
 // @ts-check
 // Experience, newest first. Dates from the CV (2026). Bullets are the approved reference copy.
 // AI Salon title chosen by Stacy (2026-12-19). Unknown dates are null and the date chip is hidden.
-// Confidentiality: client and DeepTrack work is described at the level of responsibility only.
+// Confidentiality: client and Deeptrack work is described at the level of responsibility only.
 
 /**
  * @typedef {Object} Role
@@ -33,7 +33,7 @@ export const experience = [
   {
     id: 'deeptrack',
     title: 'Backend Developer',
-    org: 'DeepTrack Inc',
+    org: 'Deeptrack Inc',
     start: 'Jul 2026',
     end: 'Sep 2026',
     bullets: [

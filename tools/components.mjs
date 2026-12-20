@@ -149,6 +149,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/Michroma-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/JetBrainsMono-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=${v('assets/css/site.css')}">
 <script src="/assets/js/site.js?v=${v('assets/js/site.js')}" defer></script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n` : ''}</head>
@@ -181,16 +182,16 @@ export function OrbitGraphic(h) {
               <ellipse cx="280" cy="280" rx="55" ry="150"/>
               <ellipse cx="280" cy="280" rx="105" ry="150"/>
             </g>
-            <g class="spin">
+            <path d="M262 262 l36 36 M298 262 l-36 36" stroke="#FF8A9B" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="280" cy="280" r="5" fill="#FF8A9B"/>
+          </svg>
+          <svg class="orbit-rings spin" viewBox="0 0 560 560" aria-hidden="true" focusable="false">
               <ellipse cx="280" cy="280" rx="255" ry="95" fill="none" stroke="#C81E3A" stroke-opacity="0.5" transform="rotate(-28 280 280)"/>
               <ellipse cx="280" cy="280" rx="235" ry="120" fill="none" stroke="#C81E3A" stroke-opacity="0.35" transform="rotate(35 280 280)"/>
               <circle cx="490" cy="150" r="6" fill="#FF8A9B"/>
               <circle cx="95" cy="360" r="5" fill="#FF8A9B"/>
               <circle cx="400" cy="470" r="4" fill="#FF8A9B"/>
               <path d="M150 130 l14 18 M430 175 l18 -12 M140 420 l18 -12" stroke="#FF8A9B" stroke-width="2" stroke-linecap="round"/>
-            </g>
-            <path d="M262 262 l36 36 M298 262 l-36 36" stroke="#FF8A9B" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="280" cy="280" r="5" fill="#FF8A9B"/>
           </svg>
           <p class="orbit-badge">${h.badge.map(esc).join('<br>')}</p>
           <dl class="orbit-status">
