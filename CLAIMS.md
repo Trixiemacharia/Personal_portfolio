@@ -2,37 +2,63 @@
 
 Source keys:
 - **CV**: `STACY GATHIGIA MACHARIA - RESUME_2026.pdf`, followed by the section it comes from.
-- **Brief**: the redesign brief, followed by the section number.
-- **Old site**: the pre-redesign `index.html`/`script.js` at commit `68b1085`. This is source priority 3; it's used only where the CV is silent and nothing contradicts it.
-- **Repo**: a public GitHub repository at the commit checked on 2026-12-18 (FinGuard `da9f036`, tracerag `ca5bc58`, PayKit `60ec12a`, FaceGuard `d22c957`), followed by the file path.
+- **Ref**: the approved design reference (`design/portfolio-design-reference.html`), with the corrections A–G approved in AUDIT.md §6.
+- **Brief**: the v2 redesign brief, followed by the section number.
+- **Stacy**: a fact Stacy gave in the conversation, with its date.
+- **Old site**: the pre-redesign site at commit `68b1085`. Used only where the CV is silent and nothing contradicts it.
+- **Repo**: a public GitHub repository at the commit checked (FinGuard `da9f036`, tracerag `ca5bc58`, PayKit `60ec12a`, FaceGuard `d22c957`, Frontend-Corporate-Designs (Meridian) `b844bd0`), followed by the file path.
 
 Claims with no source were removed rather than kept. The ones removed from the old site are listed at the end.
 
-## Identity, hero, contact (`content/site.mjs`)
+## Identity, hero, about, contact (`content/site.mjs`)
 
 | Claim | Source |
 |---|---|
-| Name, title "Full-Stack Software Developer", Nairobi, Kenya | CV header; Brief §2.1 |
-| Email `stacymacharia08@gmail.com` | CV header |
-| GitHub `github.com/Trixiemacharia`, LinkedIn `linkedin.com/in/stacy-macharia-3bb908412` | CV header |
+| Name, Nairobi, Kenya, EAT | CV header |
+| Title "Software Developer (Backend · Full-Stack · AI)" | Ref header and hero |
+| Email `stacymacharia08@gmail.com`; GitHub; LinkedIn `linkedin.com/in/stacy-macharia-3bb908412` | CV header |
 | Production origin `portfolio-eight-gamma-xfr0320nn3.vercel.app` | CV header |
-| "Backend engineering · AI integration · Secure systems" | Brief §4.1 |
-| Intro: Python, Django, React; M-Pesa payment integrations; identity-verification workflows for a compliance platform | CV skills; CV projects (FinGuard, PayKit); CV DeepTrack |
-| "Currently building a document-grounded RAG system over NIST and OWASP security guidance" | Brief §2.4 (RAG system, in development); Repo tracerag `data/corpus/` |
-| Availability statement | Brief §2.1 |
-| Positioning statement | Brief §5 (draft, awaiting your confirmation) |
-| Hero code sample: the transfer request with `Idempotency-Key` | Repo FinGuard `FRAUD_SYSTEM.md` ("API examples") |
-| "Risk-scored inside the same database transaction before any balance changes" | Repo FinGuard `FRAUD_SYSTEM.md` ("fraud rules … run before any transfer balance change … in that same database transaction") |
+| Hero: "built M-Pesa payment flows and identity verification for a compliance platform" | CV projects (FinGuard, PayKit); CV DeepTrack |
+| Hero: "I’m building document-grounded retrieval over cybersecurity documentation" | Correction D. Repo tracerag `docs/CHECKLIST.md` (retrieval not built yet) |
+| Status "OPEN TO ROLES"; availability sentence (full-time, contract, graduate programmes; remote or hybrid) | Brief §2.1; Ref contact |
+| About paragraphs and motto | Ref §01, matching the CV summary (payments, identity verification, compliance tooling, internal business systems, threat research) |
+
+## Engineering domains, stack, services (`content/site.mjs`)
+
+| Claim | Source |
+|---|---|
+| Backend & APIs: Django, DRF, Celery, Redis, WebSockets, JWT | CV skills; Repos FinGuard, PayKit |
+| Full-Stack: business apps, portals, dashboards, React on Django | CV AI Salon; Repos FinGuard, PayKit |
+| Secure Systems: authentication, RBAC, KYC/KYB, security testing | CV DeepTrack; Repo FaceGuard (roles, 18 security tests) |
+| AI Integration: chunking done; embeddings, retrieval, reranking in progress; DeepFace | Correction E; Repo tracerag `docs/CHECKLIST.md`; Repo FaceGuard |
+| Payments: STK Push and callbacks, subscription billing, retries. No C2B. | Correction F; Repo PayKit `apps/webhooks/views.py`, `tasks/payment_tasks.py` |
+| Threat Research: OSINT, Python preprocessing, SQL, reporting | CV Ampitech |
+| Stack marquee (Python … Vercel) | CV technical skills; PostgreSQL is in the CV but in no public repo (CONTENT_TODO §1 #7) |
+| Services list | Ref §07; each item is backed by an experience entry or a project above |
 
 ## Experience (`content/experience.mjs`)
 
 | Claim | Source |
 |---|---|
-| AI Salon: exact title, "AI Salon Kenya & business clients", Freelance, Sep 2026 – Present, Nairobi | CV experience |
-| AI Salon bullets: internal apps (scheduling, record tracking); retail client apps; REST APIs to databases, inventory tools and payment services; Tier-2/3 support and query fixes; specifications, API guides and UAT | CV experience, rewritten without the banned words |
-| DeepTrack: Backend Developer, Jul 2026 – Sep 2026, Nairobi | CV experience |
-| DeepTrack bullets: Convex migration with schema, queries and authenticated endpoints; schema/type mismatches causing build failures; KYC/KYB/KYI logic and liveness-data capture; data-protection controls | CV experience |
-| Ampitech: title, industrial attachment, Nairobi; OSINT; Python log cleaning; SQL cross-referencing; reports for leadership | CV experience |
+| Newest first: AI Salon, DeepTrack, Ampitech | AUDIT §6 (approved) |
+| AI Salon title "Freelance Full-Stack Developer & Technical Support", Sep 2026 – Present | Stacy, audit answer 2; CV dates |
+| AI Salon bullets and chips | CV experience; Ref §02 |
+| DeepTrack: Backend Developer, "Deeptrack Inc", Jul 2026 – Sep 2026 | CV experience; org spelling edited by Stacy in `content/experience.mjs` |
+| DeepTrack bullets: Convex schema and migration; KYC, KYB and KYI endpoints; liveness data; data protection | CV experience |
+| Ampitech: Digital Research & Cyber Threat Data Attaché, **May 2025 – Aug 2025** | CV experience; dates from Stacy (2026-12-20) |
+| Ampitech bullets: OSINT, Python and SQL, operational security, reporting | CV experience |
+
+## Project cards (`content/projects.mjs` → `card`)
+
+| Claim | Source |
+|---|---|
+| FinGuard card: MySQL (not PostgreSQL) | Correction A; Repo `fintech/settings.py` (`django.db.backends.mysql`) |
+| FinGuard card picture: overview screenshot | Stacy's screenshot, 2026-12-20, browser chrome cropped; demo user and masked names |
+| Sentinel card: "built as a team; my part was…" | CV DeepTrack; confidentiality rule (no screenshots or schema) |
+| PayKit card flow: `POST /api/payments/stk-push/`, `activate_subscription()`, retry max 3 | Repo `apps/payments/urls.py`, `apps/subscriptions/services.py`, `tasks/payment_tasks.py` |
+| FaceGuard card: 91 pytest tests, 18 security tests, 3 user roles; allow and deny zone rules, staff roles | Correction G; Repo `Backend/tests/` (31 + 21 + 21 + 18), `users/models.py` Role (Admin, Guard, Viewer) |
+| RAG card: DONE ingestion, cleaning, chunking; NEXT embeddings, hybrid retrieval, reranking, Qwen 2.5 via Ollama, faithfulness evaluation | Correction B; Repo tracerag `docs/CHECKLIST.md`; Qwen from Brief §4.3 |
+| Meridian card | See the Meridian section below |
 
 ## Projects (`content/projects.mjs`)
 
@@ -107,28 +133,35 @@ Claims with no source were removed rather than kept. The ones removed from the o
 | Zones, guard view, admin dashboard, live events over Channels, optional Redis | Repo `README.md`; `requirements.txt` (channels) |
 | Alerting | Repo `Backend/zones/tasks.py` (email/SMS sending) |
 | Memory and inference instability in long sessions; moving inference to a worker | Old site (FaceGuard "Known limitation") |
-| 91 test functions in 12 files | `find . -path ./.git -prune -o \( -name 'test_*.py' -o -name '*_test.py' -o -name 'tests.py' \) -print \| xargs grep -hE '^\s*(async )?def test_' \| wc -l` → 91; the same `find` piped to `wc -l` → 12 |
+| 91 test functions in 4 test files: recognition 31, users 21, zones 21, security 18 | Counted per file in `Backend/tests/test_*.py` with `grep -cE '^\s*def test_'` → 31, 21, 21, 18 (total 91) |
 
-## Skills (`content/skills.mjs`)
-
+### FinGuard screenshots
 | Claim | Source |
 |---|---|
-| Group membership and suggested levels | Brief §2.5, limited to skills in the CV's technical skills list or a listed project |
-| Convex: Professional | CV DeepTrack |
-| MySQL / MariaDB / PostgreSQL: Project | CV skills and projects; MySQL is also in the FinGuard and PayKit repos |
-| Embeddings: Project; vector retrieval and reranking: Familiar | Repo tracerag (embeddings code exists; retrieval and reranking aren't built yet) |
-| LLM integration with deterministic fallback: Project | Repo FinGuard `apps/assistant/language.py` |
-| DeepFace / OpenCV: Project | Repo FaceGuard; CV FaceGuard |
-| SIEM (Splunk, ELK, Wazuh), Burp Suite, Wireshark: Familiar | CV SOC programme; Brief §2.5 |
+| Five screens: landing features, overview, insights, savings, AI assistant | Stacy's screenshots, 2026-12-20 (localhost), browser and OS chrome cropped. Data is demo data: user "wanjiku", masked names. Alt text and captions describe only what is visible. |
+
+### Meridian
+| Claim | Source |
+|---|---|
+| Name, enterprise workspace, React, TypeScript, Vite | Repo `README.md`, `package.json` |
+| Tailwind CSS, Framer Motion, React Router; Node server | Repo `package.json`; `server.mjs` |
+| Personal project, built solo | GitHub contributors API → `Trixiemacharia` only |
+| Status "Prototype"; no real account created | The app's own copy ("This is a prototype, so no real account was created", screenshot 5); seeded records in `src/data/operations.ts` |
+| Five onboarding steps: account, organisation, role, workspace preferences, confirm | Repo `src/onboarding/steps.tsx`; screenshots 2, 4, 5 |
+| Per-step validation, e.g. password ≥ 10 characters with a letter and a number; optional website must parse as a URL | Repo `src/lib/validation.ts` |
+| Progress saved in the browser, passwords stripped | Repo `src/pages/Onboarding.tsx` (localStorage without `password`/`confirm`) |
+| Copilot: local intent plan, optional model refinement, only validated intents and tools, deterministic tools over seeded records, "Offline fallback" label | Repo `README.md` "Hybrid copilot"; `src/lib/agent.ts` |
+| Key read only by the Node server; 9-second timeout; offline without a key | Repo `README.md` "LLM configuration"; `server.mjs` (`setTimeout(…, 9000)`) |
+| Smoke script with 10 offline scenarios | Repo `scripts/agent-smoke.mjs` (10 cases; prints "Passed 10 offline intent and execution scenarios") |
+| Screenshots | Stacy's screenshots, 2026-12-20, browser chrome and the tab sidebar cropped |
 
 ## Education (`content/education.mjs`)
 
 | Claim | Source |
 |---|---|
-| BSc Computer Science, Egerton, Completed, coursework | CV summary and education |
-| Fellowship, AI Salon Accelerator, Jun – Dec 2026, focus areas | CV education |
-| SOC programme focus | CV education |
-| Lab repos and one-line descriptions | Repos `splunk-ssh-bruteforce-detection-lab`, `linux-network-scan-detection`, `Icmp-traffic-analysis` (`README.md`) |
+| BSc Computer Science, Egerton University, **2026** | CV education; year from Stacy (2026-12-20: "I have graduated") |
+| Fellowship, AI Salon Accelerator, 2026 | CV education |
+| SOC Analyst Programme, **In progress**; provider not shown | CV education; status from Stacy (2026-12-20) |
 
 ## Removed from the old site (no source, contradicted, or confidential)
 
@@ -139,5 +172,5 @@ Claims with no source were removed rather than kept. The ones removed from the o
 - Sentinel's previous vendor stack, an internal document name, and schema table names (confidential, Brief §0.3).
 - PayKit "Django/FastAPI", "PostgreSQL" and "Dockerized" (contradicted by the repo).
 - FaceGuard "Phase 2 complete", Moonlight Café "previously deployed on Render", FitTrack: these projects aren't in the CV or the brief.
-- "graduating November 2026" → "Completed" (CV).
+- "graduating November 2026" → "2026" (CV; Stacy confirmed graduation).
 - Skills with no source in the CV or a listed project: FastAPI, Next.js, Auth0, Vite (as a skill), Chart.js / Recharts, Docker, Bash.

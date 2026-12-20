@@ -1,77 +1,66 @@
-# CHANGES: portfolio redesign v2
+# CHANGES: the "Oxblood Interface" rebuild
 
-Branch `redesign/v2`. This file covers what changed and why, grouped by the brief's goals.
+Branch `redesign/oxblood`, built on the v2 tooling (static generator, content files, checker, browser QA). This file lists what changed, and every place the build differs from the approved reference (`design/portfolio-design-reference.html`) and why.
 
-## Positioning and content
+## What was rebuilt
 
-| Before | After | Why |
-|---|---|---|
-| Headline "…builds backend systems and is learning to break them, safely"; title "Software Engineer & SOC Analyst in Training" | "Full-Stack Software Developer" with "Backend engineering · AI integration · Secure systems" and a two-sentence concrete intro | Brief §1: read as an engineer who is available, not as a student. The title comes from the CV. |
-| "Open to any roles" / "Junior / internship / remote / On-site" | One availability sentence (Brief §2.1) in the hero and in contact | Clear, and no longer the headline |
-| Third-person "About" with a nickname | No About section; first-person intro in the hero | Brief §4 and §5 |
-| Projects: PayKit, FaceGuard, Moonlight Café, FitTrack | **Case studies:** FinGuard, Sentinel, TraceRAG. **Write-ups:** PayKit, FaceGuard | Brief §4.3. Moonlight and FitTrack aren't in the CV or brief, and are still reachable through "All repositories". |
-| Experience showed only DeepTrack ("July–Sep", no year) and an undated attachment | AI Salon (freelance), DeepTrack (Jul–Sep 2026), Ampitech, each with 4–5 verb-first bullets from the CV | CV |
-| Security labs section (7 labs) | The SOC programme under Education, linking the three public lab repos | Brief §4 IA. The repos carry the detail. |
-| Skills: six untagged columns, some without evidence | Eight groups, each skill tagged Professional / Project / Familiar | Brief §2.5. Unsupported items removed (see CLAIMS.md). |
-| Animated counters "4 / 7 / 15" | Removed | Unsourced numbers (one was wrong: the GitHub API returns 23 public repos) |
-| Placeholder email, `href="#"` LinkedIn with `alert()`, visible "placeholders" note, no CV | Real email, LinkedIn and GitHub from the CV, and a downloadable CV | Brief §0.2 and §1 success criteria |
-
-## Confidentiality and privacy
-
-- **Sentinel** now opens with a notice that it is professional, collaborative work at DeepTrack, and describes only my contributions at responsibility level. The old site named the previous vendor stack, an internal document and individual schema tables. All of that is removed (Brief §0.3). The audit was also edited so it doesn't repeat those details.
-- **Screenshots** are cropped to the app UI. The old ones showed browser tabs (inbox names, other people's names) and, in the PayKit dashboard, your phone number. The phone-number table is cropped out entirely.
-- **CV:** the public copy has the phone number and the references section (third parties' personal emails) removed with a true text redaction (PyMuPDF), verified with `pdftotext`. The brief says the phone number stays off the public site.
-- **`.vercelignore`** keeps `AUDIT.md` and the other internal docs, sources and tooling off the public domain.
-
-## Engineering evidence instead of decoration
-
-- Each case study follows the brief's template and leaves out any heading without real content:
-  1. Context and problem
-  2. Role
-  3. Architecture
-  4. Decisions with trade-offs
-  5. Code excerpt
-  6. Testing
-  7. **Implemented vs planned**, with icons *and* text labels and a separate "In progress" column for TraceRAG
-  8. Links
-- **Architecture diagrams** (FinGuard, TraceRAG, PayKit) are written in Mermaid and **pre-rendered to SVG at build time** with headless Chromium. No Mermaid code ships to the browser. Sentinel has no diagram, because drawing one would mean inventing architecture I can't verify.
-- The hero shows a real FinGuard API request (idempotent transfer) instead of a particle animation.
-- Test counts come from commands quoted in CLAIMS.md.
+- **Home page**, matching the reference section by section: sticky header with scroll progress and scroll-spy, hero with the orbit graphic, then 01 About, 02 Experience, 03 Projects, 04 Engineering domains, 05 Stack marquees, 06 Education, 07 Services, 08 Contact, the marquee banner and the footer.
+- **Case-study pages** (FinGuard, Sentinel, RAG, PayKit, FaceGuard, Meridian) and the **404 page**, in the same design system.
+- **Social card and icons:** a new 1200×630 OG image, a crosshair favicon (SVG and ICO) and an Apple touch icon.
+- **SEO:** JSON-LD `Person` with `sameAs`, canonical URLs, `sitemap.xml` and `robots.txt`. The 404 page is `noindex`.
 
 ## Design system
 
-- **Palette:** off-white `#FAFAF7` page, navy `#12233F` headings and surfaces, charcoal `#25282D` text, and one blue accent `#1F5FBF` for links, focus and the primary CTA. Every pairing meets WCAG AA (the ratios are commented in `assets/css/site.css`, and axe and Lighthouse confirm them).
-- **Type:** IBM Plex Sans (one variable WOFF2) for everything, and IBM Plex Mono only for tags and code. Both are self-hosted with `font-display: swap`, on a defined type scale, with prose capped at 68ch.
-- **Layout:** an 8px spacing grid, a single container width, and one repeated primitive (the bordered "record" panel) for experience, projects and education.
-- **Motion:** a single 180 ms transform on link arrows, switched off under `prefers-reduced-motion`.
-- **Removed:**
-  - glassmorphism and backdrop blur
-  - radial gradients and the dot grid
-  - the canvas particle network
-  - animated counters
-  - the mouse-follow glow
-  - the filter bar
-  - Space Grotesk and the Google Fonts CDN
-  - the lightbox
-  - all JavaScript
+- **Palette:** near-black oxblood background `#0A0204`, panels `#13050A` and `#1E0810`, lines `#3A1019`, rose `#FF8A9B` accent, text `#F8E6E9`, muted `#C29AA2`.
+- **Fonts:** Michroma (display), Space Grotesk (body) and JetBrains Mono (labels), all self-hosted WOFF2 under the OFL (`assets/fonts/OFL.txt`). No Google Fonts request.
+- **No framework and no npm dependency** on the site. One small deferred script (`assets/js/site.js`) adds the progress line, scroll-spy, mobile menu and anchor fix. The page is complete without it.
 
-## Technical
+## Deviations from the reference
 
-- **A static generator with no dependencies** (`tools/build.mjs`) renders everything from `content/*.mjs`. Before, content was built in the browser by `script.js`, so it was empty without JS and invisible to crawlers that don't run JS.
-- **Routes:** `/projects/<slug>/` is a directory index, so deep links work on refresh with no rewrites. There's also a styled `404.html`.
-- **SEO:** each route has a unique title and description, plus canonical, Open Graph and Twitter tags. There's a 1200×630 OG image, a favicon set (SVG, ICO, apple-touch), `sitemap.xml`, `robots.txt`, and JSON-LD `Person` with `sameAs` set to GitHub and LinkedIn.
-- **Accessibility:** a skip link, one `h1` per page, ordered headings, a visible `:focus-visible` outline, alt text, labelled badge lists, "(opens in a new tab)" text on external links, and keyboard-focusable scroll regions for code and diagrams.
-- **Images:** WebP and AVIF at 800 and 1200 widths with explicit dimensions and lazy loading.
-- **Vercel settings are unchanged.** Tooling lives in `tools/`, so the root has no `package.json`, which would otherwise make Vercel start running a build.
-- `.dockerignore` was updated so the nginx image serves only the site.
-
-## Deviations from the brief
-
-| Brief | What I did | Why |
+| Reference | Build | Why |
 |---|---|---|
-| §7 "CV: a PDF in `public/`" | CV at the repo root: `/Stacy-Gathigia-Macharia-CV.pdf` | In a zero-config static Vercel project, a `public/` folder **becomes the output directory**, which would change production settings (§0.5). |
-| §7 content in `src/content/*.ts` or JSON | `content/*.mjs` with JSDoc types and `// @ts-check` | There's no TypeScript toolchain in a dependency-free static site. Editors still type-check these files. |
-| §8.1 `build` and `lint` commands | `node tools/build.mjs`, and `node tools/check.mjs` as the linter | `npm install` failed repeatedly here (ECONNRESET), so `html-validate` couldn't be installed. `check.mjs` covers the structural rules and is tested against injected faults (QA_REPORT.md). |
-| §8.4 Playwright | Chromium over the DevTools Protocol (`tools/qa-browser.mjs`) | Same result (full-page screenshots at 360/768/1280/1440) with no dependencies |
-| §4.2 "employment type" for every role | Shown only where the CV gives it | DeepTrack's type isn't in the CV (CONTENT_TODO) |
-| Case study "alternative I considered" | The trade-off documented in your repos | Your repos don't record the rejected alternatives, so I didn't invent them (CONTENT_TODO §3) |
+| Ruby `#C81E3A` used for small text | `#E23C58` for text; ruby kept for borders and icons | Ruby text was 3.4–3.6:1, below WCAG AA (4.5:1). The lighter tint is 4.91:1 on the background and 4.58:1 on panels. |
+| A header setting that breaks `position: sticky` | Replaced | The header has to stay at the top while scrolling |
+| Mobile layout switches at 768px | The compact header and menu switch below **960px** | Between 768 and 960px the full nav wrapped onto three lines |
+| No mobile menu | A real `<button aria-expanded>`; Escape closes it and returns focus; a link click closes it | Accessible navigation on phones |
+| 20px side margins on phones | 16px below 420px | More line length on small phones |
+| Copy that the repos don't support | Corrections A–G (AUDIT.md §6) | Never claim what isn't built |
+| FinGuard "VIEW PROJECT" | GITHUB and CASE STUDY | There's no live demo |
+| No buttons on the RAG card | GITHUB and CASE STUDY | The repo is public |
+| FinGuard picture slot (placeholder) | FinGuard's overview screenshot | Real screenshots arrived (2026-12-20) |
+| Five project cards | Six: **Meridian** added as a wide card with a screenshot | New project, added 2026-12-20 |
+| Experience: DeepTrack first | Newest first: AI Salon, DeepTrack, Ampitech | Reverse date order (approved) |
+| The reference's own email and placeholder links | Real email, GitHub, LinkedIn and the redacted CV | Real contact details |
+
+## Performance
+
+The first Lighthouse runs scored 72–91 on mobile performance. Profiling showed the browser laying out the whole page, off-screen parts included, about three times on load: around 800ms of layout under 4× CPU throttling. Fixes:
+
+- `content-visibility: auto` on the sections, banner and footer, so off-screen parts are laid out only when they come near the viewport.
+- The status-dot pulse animates a separate ring with `transform` and `opacity`, so it never re-lays out the page. The orbit rings spin on their own layer.
+- `@media (scripting: enabled)` replaces a JavaScript-added class, avoiding a full restyle when the script loads.
+- JetBrains Mono is preloaded with the other two fonts.
+
+Layout work on load fell to about 75ms. Current scores are in QA_REPORT.md §5.
+
+**Side effect, fixed:** `content-visibility` makes the browser estimate the height of sections it hasn't rendered, so `#anchor` links landed in the wrong place. `site.js` now renders the sections for real before any anchor scroll. It does this when the page is opened with a `#fragment` and when a same-page link is clicked, so a normal first load keeps the speed benefit. A doubled scroll offset was also removed; sections now land 10px below the header.
+
+## Screenshots
+
+- Ten screenshots (FinGuard and Meridian, five each) were cropped to the app area. Your browser tab bar, tab sidebar and taskbar were removed; one sidebar showed two inbox titles with your email names.
+- They were converted to 800px and 1200px wide AVIF and WebP, from about 6 to 52 KB each, and served with `<picture>`, explicit width and height (no layout shift) and lazy loading.
+- The original PNGs are excluded from git and from the deployment.
+
+## Content changes this round
+
+- Ampitech dates May 2025 – Aug 2025; BSc 2026; SOC programme in progress; DeepTrack shown as "Deeptrack Inc".
+- Meridian card and case study, sourced from its public repo (CLAIMS.md).
+
+## Tooling
+
+- `tools/qa-browser.mjs`:
+  - covers all 8 routes
+  - captures full-page screenshots with off-screen sections and lazy images forced to render
+  - checks anchor landings and nav-link clicks
+- A hang in the anchor test was fixed (a same-page navigation never fires a load event).
+- `tools/check.mjs` passes with 8 pages.

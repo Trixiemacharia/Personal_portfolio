@@ -106,6 +106,8 @@ These don't hold up:
 | A | FinGuard chip **POSTGRESQL** | `django.db.backends.mysql`; the README says MySQL. (The CV says PostgreSQL.) | Chip **MYSQL** |
 | B | RAG "✓ DONE: ingestion, cleaning, chunking, **embeddings, retrieval and reranking**" | At `ca5bc58`: ingestion, page cleaning and chunking are done. Embeddings code exists but is unchecked in `docs/CHECKLIST.md`. Retrieval and reranking aren't started. | DONE: ingestion, cleaning, chunking. NEXT: embeddings, hybrid retrieval, reranking, cited answers, faithfulness evaluation. |
 | C | RAG NEXT "**Qwen 2.5 through Ollama**" | Not mentioned anywhere in the repo | Drop it, unless you confirm it's the plan |
+
+> **Correction (2026-12-20):** C was wrong. Qwen 2.5 through Ollama *is* sourced: the v2 brief §4.3 names it as the planned generator. It stays under NEXT on the RAG card and case study, and isn't presented as built.
 | D | Hero: "I've built … **document-grounded retrieval** for cybersecurity teams" | Retrieval isn't built yet | "…and I'm building document-grounded retrieval over cybersecurity documentation." |
 | E | Domain 04: "…embeddings, **retrieval and reranking**" | Same as B | "…document processing and chunking, with retrieval and reranking in progress." |
 | F | Domain 05: "STK Push, **C2B callbacks**" | No C2B code in PayKit (the CV claims it) | Drop "C2B callbacks", unless you built it elsewhere |
@@ -169,3 +171,10 @@ Each component is a render function in the generator, fed only from content file
 6. **This is the first JavaScript on the site.** It's small, deferred and optional, so Lighthouse impact should be minimal. To be measured in Phase 3.
 7. **Placeholders in the design folder.** `design/` is excluded from deployment and from `check.mjs`, so the placeholder scan stays meaningful for the real site.
 8. **Animation.** The marquees and orbit run continuously. Everything stops under `prefers-reduced-motion`, and no content starts hidden.
+
+## 10. After approval (2026-12-20)
+
+Stacy's later facts and additions, applied after this audit was approved:
+- Ampitech May 2025 – Aug 2025; BSc 2026; SOC programme in progress.
+- FinGuard and Meridian screenshots. Meridian is a sixth project card and case study, sourced from `Trixiemacharia/Frontend-Corporate-Designs` (CLAIMS.md).
+

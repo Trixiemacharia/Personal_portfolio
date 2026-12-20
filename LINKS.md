@@ -1,6 +1,6 @@
 # LINKS: every external link on the built site
 
-Command (run from the repo root on 2026-12-18 at 21:22 UTC):
+Command (run from the repo root on 2026-12-20 at 14:30 UTC, branch `redesign/oxblood`):
 
 ```sh
 cat index.html 404.html projects/*/index.html | grep -oE 'href="https?://[^"]+"' \
@@ -11,34 +11,22 @@ cat index.html 404.html projects/*/index.html | grep -oE 'href="https?://[^"]+"'
 
 | Status | URL | Where it's used | Note |
 |---|---|---|---|
-| 200 | https://github.com/Trixiemacharia | Hero, contact, JSON-LD `sameAs` | |
-| 200 | https://github.com/Trixiemacharia?tab=repositories | Projects ("All repositories") | |
+| 200 | https://github.com/Trixiemacharia | Contact channel, footer, JSON-LD `sameAs` | |
 | 200 | https://github.com/Trixiemacharia/https-github.com-Trixiemacharia-FinGuard | FinGuard card and case study | Works, but the repo name should be fixed (REPO_RECOMMENDATIONS §2) |
-| 200 | https://github.com/Trixiemacharia/tracerag | TraceRAG card and case study | |
-| 200 | https://github.com/Trixiemacharia/PayKit | PayKit card and write-up | |
-| 200 | https://github.com/Trixiemacharia/FaceGuard | FaceGuard card and write-up | |
-| 200 | https://github.com/Trixiemacharia/splunk-ssh-bruteforce-detection-lab | Education (SOC programme) | |
-| 200 | https://github.com/Trixiemacharia/linux-network-scan-detection | Education (SOC programme) | |
-| 200 | https://github.com/Trixiemacharia/Icmp-traffic-analysis | Education (SOC programme) | |
-| 200 | https://github.com/Trixiemacharia/Personal_portfolio | Footer ("Source on GitHub") | |
-| 999 | https://www.linkedin.com/in/stacy-macharia-3bb908412 | Hero, contact, JSON-LD `sameAs` | **Not verified.** LinkedIn returns 999 to all automated requests. The URL is copied exactly from the CV. Open it once in a browser to confirm. |
-| 200 | https://portfolio-eight-gamma-xfr0320nn3.vercel.app/ | `<link rel="canonical">`, `og:url` | |
-| 404 | https://portfolio-eight-gamma-xfr0320nn3.vercel.app/projects/{finguard,sentinel,tracerag,paykit,faceguard}/ | Canonical and `og:url` of each case study | **Expected until the redesign is deployed.** These pages don't exist on production yet. Re-check after promoting (see DEPLOY.md). |
+| 200 | https://github.com/Trixiemacharia/tracerag | RAG card and case study | |
+| 200 | https://github.com/Trixiemacharia/PayKit | PayKit card and case study | |
+| 200 | https://github.com/Trixiemacharia/FaceGuard | FaceGuard card and case study | |
+| 200 | https://github.com/Trixiemacharia/Frontend-Corporate-Designs | Meridian card and case study | New in this round |
+| 999 | https://www.linkedin.com/in/stacy-macharia-3bb908412 | Contact channel, footer, JSON-LD `sameAs` | **Not verified.** LinkedIn returns 999 to every automated request. The URL is copied exactly from the CV. Open it once in a browser to confirm. |
+| 200 | https://portfolio-eight-gamma-xfr0320nn3.vercel.app/ | `<link rel="canonical">`, `og:url` on the home page | |
+| 404 | https://portfolio-eight-gamma-xfr0320nn3.vercel.app/projects/{finguard,sentinel,tracerag,paykit,faceguard,meridian}/ | Canonical and `og:url` of each case study | **Expected until the redesign is deployed.** These pages don't exist on production yet. Re-check after promoting (DEPLOY.md §4). |
 
-`mailto:stacymacharia08@gmail.com` is a mailto link, so it can't be requested. Its format is validated by `tools/check.mjs`.
+`mailto:stacymacharia08@gmail.com` (6 links on the home page) can't be requested. `tools/check.mjs` validates its format.
 
 ## Internal routes and anchors
 
-`node tools/check.mjs` resolves every internal `href` to a file, and every `#fragment` to an `id` in the target page. Result: **All checks passed** (see QA_REPORT.md).
+`node tools/check.mjs` resolves every internal `href` to a file, and every `#fragment` to an `id` in the target page. Result on 2026-12-20: `Checked 8 pages and 13 deployable text files. All checks passed.`
 
-Every external link has `target="_blank" rel="noopener noreferrer"` and a visually hidden "(opens in a new tab)" label. This is enforced by `tools/check.mjs`.
+The browser QA also checks that anchors land below the sticky header, both when the page is opened with a `#fragment` and when a nav link is clicked (QA_REPORT.md §3).
 
-## Links removed from the old site
-
-| Old link | Why |
-|---|---|
-| `mailto:your.email@example.com` ×3 | Placeholder |
-| `href="#"` LinkedIn ×3, with `alert()` | Placeholder |
-| https://github.com/Trixiemacharia/url-shortener | 200, but the repository is empty |
-| Laundry-managent-system, egerton_laundry, Demo, movieApp, CRM, Moonlight-Website, Fitness_project | Projects that aren't in the CV or the brief; still reachable through "All repositories" |
-| fonts.googleapis.com / fonts.gstatic.com | Fonts are now self-hosted |
+Every external link opens in a new tab with `rel="noopener noreferrer"` and a visually hidden "(opens in a new tab)" label. `tools/check.mjs` enforces this.
